@@ -14,7 +14,7 @@
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#0c2857" name="theme-color"/>
-<title>DulonBet - Dépôt &amp; Retrait 1XBET en Afrique francophone</title>
+<title>DulonBet | Dépôt et Retrait 1xBet via Mobile Money</title>
 <meta name="application-name" content="DulonBet">
 <meta name="description" content="DulonBet : une plateforme automatisée pour effectuer vos dépôts et retraits 1xBet via Mobile Money, simplement et rapidement.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -24,7 +24,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DulonBet">
-<meta property="og:title" content="DulonBet - Dépôt &amp; Retrait 1XBET en Afrique francophone">
+<meta property="og:title" content="DulonBet | Dépôt et Retrait 1xBet via Mobile Money">
 <meta property="og:description" content="DulonBet : une plateforme automatisée pour effectuer vos dépôts et retraits 1xBet via Mobile Money, simplement et rapidement.">
 <meta property="og:url" content="https://www.dulonbet.com/">
 <meta property="og:image" content="https://images.weserv.nl/?url=raw.githubusercontent.com%2FDulonBet%2FDulonBet%2Fmain%2Ficons%2Fdulonbet-app.svg&amp;output=jpg&amp;w=1200&amp;h=630&amp;fit=contain&amp;bg=071b70">
@@ -33,9 +33,31 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DulonBet - Dépôt &amp; Retrait 1XBET en Afrique francophone">
+<meta name="twitter:title" content="DulonBet | Dépôt et Retrait 1xBet via Mobile Money">
 <meta name="twitter:description" content="DulonBet : une plateforme automatisée pour effectuer vos dépôts et retraits 1xBet via Mobile Money, simplement et rapidement.">
 <meta name="twitter:image" content="https://images.weserv.nl/?url=raw.githubusercontent.com%2FDulonBet%2FDulonBet%2Fmain%2Ficons%2Fdulonbet-app.svg&amp;output=jpg&amp;w=1200&amp;h=630&amp;fit=contain&amp;bg=071b70">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.dulonbet.com/#website",
+      "url": "https://www.dulonbet.com/",
+      "name": "DulonBet",
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.dulonbet.com/#organization",
+      "name": "DulonBet",
+      "url": "https://www.dulonbet.com/",
+      "logo": "https://www.dulonbet.com/icons/dulonbet-google.svg",
+      "description": "Plateforme automatisée facilitant les demandes de dépôt et de retrait sur un compte 1xBet via Mobile Money, selon les pays et réseaux disponibles."
+    }
+  ]
+}
+</script>
 
 
 <style>
@@ -5374,6 +5396,508 @@ html[data-theme="dark"] #admin .visitor-panel{background:#172338!important;borde
 html[data-theme="dark"] #admin .visitor-panel h4,html[data-theme="dark"] #admin .visitor-row strong,html[data-theme="dark"] #admin .visitor-day b{color:#f2f6ff!important}
 html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[data-theme="dark"] #admin .visitor-day-bar-wrap{background:#263852!important}
 </style>
+<style id="dulonbet-admin-operations-organization">
+#adminOperationsView .admin-tools{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:9px;align-items:center;margin:14px 0}
+#adminOperationsView .admin-tools input,#adminOperationsView .admin-tools select{min-height:44px;border:1px solid #cbdaf0;border-radius:10px;background:#fff;color:#17345f;font-size:13px}
+#adminOperationsView .admin-tools button{min-height:44px;background:#164c9b;color:#fff;border-radius:10px}
+#adminOperationsView .admin-table th{background:#102d60;color:#fff;font-weight:750;white-space:nowrap}
+#adminOperationsView .admin-table tbody tr:nth-child(even){background:#f0f6ff}
+#adminOperationsView .admin-table tbody tr:hover{background:#e3efff}
+#adminOperationsView .operation-type-badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap}
+#adminOperationsView .type-deposit{background:#dcecff;color:#1454a1}
+#adminOperationsView .type-withdraw{background:#dcf7e9;color:#087344}
+#adminOperationsView .admin-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 2px;margin:4px 0}
+#adminOperationsView .admin-page-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#adminOperationsView .admin-page-size{display:flex;align-items:center;gap:6px;color:#536985;font-size:12px;font-weight:700}
+#adminOperationsView .admin-page-size select{min-height:36px;padding:5px 9px;border:1px solid #c4d8f5;border-radius:8px;background:#fff;color:#174c94;font-weight:800}
+#adminOperationsView .admin-page-count{font-size:12px;font-weight:700;color:#536985}
+#adminOperationsView .admin-page-buttons{display:flex;align-items:center;gap:9px;color:#183b6d;font-size:12px;font-weight:800}
+#adminOperationsView .admin-page-buttons button{padding:8px 12px;border-radius:9px;background:#e5efff;color:#174c94;border:1px solid #c4d8f5;font-size:12px}
+#adminOperationsView .admin-page-buttons button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:680px){#adminOperationsView .admin-tools{grid-template-columns:1fr 1fr}#adminOperationsView .admin-tools input{grid-column:1/-1}#adminOperationsView .admin-tools button{grid-column:1/-1}#adminOperationsView .admin-pagination{align-items:stretch;flex-direction:column}#adminOperationsView .admin-page-top{width:100%;justify-content:space-between}#adminOperationsView .admin-page-buttons{width:100%;justify-content:space-between;gap:5px}#adminOperationsView .admin-page-buttons button{padding:9px 10px;min-height:40px}}
+</style>
+<style id="dulonbet-dashboard-color-zones">
+/* Habillage professionnel des zones principales du tableau de bord */
+.admin-main > .admin-heading{
+  background:linear-gradient(135deg,#102d60 0%,#174c91 100%);
+  color:#fff;border:1px solid #244f89;border-radius:16px;
+  padding:16px 14px;margin:0 0 14px;box-shadow:0 5px 16px rgba(16,45,96,.14);
+  gap:12px;
+}
+.admin-main > .admin-heading h2{color:#fff;margin:0 0 5px;font-size:clamp(18px,4vw,23px);font-weight:800}
+.admin-main > .admin-heading #adminSignedInAs{color:#dceaff!important;margin:0;font-size:12px}
+.admin-main > .admin-heading #adminSignOut{background:#fff;color:#173d70;border:1px solid #d7e5f7;border-radius:10px;font-weight:750;min-height:40px;padding:8px 12px}
+.admin-main > .admin-heading .admin-menu-toggle{background:#fff;border-color:#d7e5f7}
+.admin-main > .notice{
+  background:#fff4df!important;border:1px solid #f0cf91!important;
+  border-left:5px solid #e39a22!important;color:#704b16!important;
+  border-radius:13px;padding:13px 14px;margin:0 0 14px;
+  font-size:13px;line-height:1.55;box-shadow:0 3px 10px rgba(123,82,18,.06)
+}
+.admin-main > .notice b{color:#87520b}
+.admin-main > #adminStats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px
+}
+.admin-main > #adminStats > .network{
+  min-width:0;border-radius:14px;padding:14px 13px;
+  border:1px solid #dce6f2;box-shadow:0 3px 11px rgba(25,55,92,.055);
+  font-size:13px;font-weight:750;line-height:1.4;color:#334b69;
+  background:#edf4ff
+}
+.admin-main > #adminStats > .network:nth-child(1){background:#eaf2ff;border-color:#cbdcf5;border-left:4px solid #3478d4;color:#24518d}
+.admin-main > #adminStats > .network:nth-child(2){background:#fff4df;border-color:#f1dfba;border-left:4px solid #e5a12d;color:#895b12}
+.admin-main > #adminStats > .network:nth-child(3){background:#e8f6ff;border-color:#c8e8f8;border-left:4px solid #1697cb;color:#12688d}
+.admin-main > #adminStats > .network:nth-child(4){background:#e8f7ef;border-color:#ccebd9;border-left:4px solid #21a366;color:#147347}
+.admin-main > #adminStats > .network strong{display:block;margin-top:9px;font-size:clamp(20px,5vw,26px);font-weight:850;line-height:1.2;overflow-wrap:anywhere;color:#17365e}
+.admin-main > #adminStats > .network:nth-child(2) strong{color:#895b12}
+.admin-main > #adminStats > .network:nth-child(3) strong{color:#12688d}
+.admin-main > #adminStats > .network:nth-child(4) strong{color:#147347}
+@media(max-width:680px){
+ .admin-main > .admin-heading{padding:13px 11px;border-radius:13px;align-items:center}
+ .admin-main > .admin-heading h2{font-size:18px}
+ .admin-main > .admin-heading #adminSignOut{font-size:12px;padding:7px 9px;min-height:38px}
+ .admin-main > .notice{font-size:12px;padding:12px;line-height:1.5}
+ .admin-main > #adminStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .admin-main > #adminStats > .network{padding:12px 10px;border-radius:12px;font-size:12px}
+ .admin-main > #adminStats > .network strong{font-size:21px;margin-top:7px}
+}
+</style>
+<style id="dulonbet-dashboard-color-zones-v2">
+/* Correctif visuel renforcé : priorité sur les anciens styles globaux */
+#admin .admin-main .admin-heading{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:12px!important;
+  padding:15px!important;margin:0 0 14px!important;
+  border:1px solid #24518c!important;border-radius:16px!important;
+  background:linear-gradient(120deg,#102d60 0%,#174c91 58%,#1769ad 100%)!important;
+  box-shadow:0 8px 22px rgba(16,45,96,.18)!important;
+}
+#admin .admin-main .admin-heading h2{
+  color:#ffffff!important;font-size:clamp(17px,4.4vw,22px)!important;
+  font-weight:850!important;line-height:1.2!important;margin:0 0 5px!important;
+  letter-spacing:-.25px!important;
+}
+#admin .admin-main .admin-heading #adminSignedInAs{
+  color:#dbeafe!important;font-size:12px!important;line-height:1.35!important;margin:0!important;
+  overflow-wrap:anywhere;
+}
+#admin .admin-main .admin-heading .admin-menu-toggle{
+  width:42px!important;height:42px!important;border-radius:12px!important;
+  background:#ffffff!important;border:1px solid #d8e7fb!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.12)!important;
+}
+#admin .admin-main .admin-heading .admin-menu-toggle span{background:#1857a6!important}
+#admin .admin-main .admin-heading #adminSignOut{
+  background:#ffffff!important;color:#173d70!important;border:1px solid #d8e7fb!important;
+  border-radius:10px!important;font-size:12px!important;font-weight:800!important;
+  min-height:40px!important;padding:8px 12px!important;white-space:nowrap;
+}
+#admin .admin-main > .notice{
+  background:#fff3dc!important;border:1px solid #f0d39e!important;
+  border-left:5px solid #e59a22!important;color:#704b19!important;
+  border-radius:14px!important;padding:13px 14px!important;margin:0 0 14px!important;
+  font-size:13px!important;line-height:1.55!important;
+  box-shadow:0 4px 13px rgba(126,83,20,.07)!important;
+}
+#admin .admin-main > .notice b{color:#87520b!important;font-weight:850!important}
+#admin #adminStats{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;margin:0 0 16px!important;
+}
+#admin #adminStats > .network{
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  min-width:0!important;min-height:100px!important;padding:13px!important;
+  border-radius:14px!important;border:1px solid transparent!important;
+  font-size:12px!important;font-weight:800!important;line-height:1.35!important;
+  box-shadow:0 4px 12px rgba(24,54,90,.07)!important;
+}
+#admin #adminStats > .network:nth-child(1){background:#eaf2ff!important;border-color:#cbdcf5!important;border-left:4px solid #3478d4!important;color:#24518d!important}
+#admin #adminStats > .network:nth-child(2){background:#fff4df!important;border-color:#f1dfba!important;border-left:4px solid #e5a12d!important;color:#895b12!important}
+#admin #adminStats > .network:nth-child(3){background:#e8f6ff!important;border-color:#c8e8f8!important;border-left:4px solid #1697cb!important;color:#12688d!important}
+#admin #adminStats > .network:nth-child(4){background:#e8f7ef!important;border-color:#ccebd9!important;border-left:4px solid #21a366!important;color:#147347!important}
+#admin #adminStats > .network strong{
+  display:block!important;margin-top:9px!important;font-size:clamp(20px,5vw,25px)!important;
+  font-weight:900!important;line-height:1.15!important;overflow-wrap:anywhere!important;color:#17365e!important;
+}
+#admin #adminStats > .network:nth-child(2) strong{color:#895b12!important}
+#admin #adminStats > .network:nth-child(3) strong{color:#12688d!important}
+#admin #adminStats > .network:nth-child(4) strong{color:#147347!important}
+#admin #adminOperationsView .admin-tools input,
+#admin #adminOperationsView .admin-tools select{
+  min-height:44px!important;border:1px solid #c7d8ed!important;border-radius:11px!important;
+  background:#ffffff!important;color:#18385f!important;font-size:13px!important;
+  box-shadow:0 2px 7px rgba(20,50,90,.04)!important;
+}
+#admin #adminOperationsView .admin-tools button{
+  min-height:44px!important;border-radius:11px!important;background:#174c91!important;
+  border:1px solid #174c91!important;color:#ffffff!important;font-weight:800!important;
+}
+#admin #adminOperationsView .admin-table th{
+  background:#123568!important;color:#ffffff!important;border-color:#244c80!important;
+  font-weight:800!important;white-space:nowrap;
+}
+#admin #adminOperationsView .admin-table tbody tr:nth-child(even){background:#f0f6ff!important}
+#admin #adminOperationsView .admin-table tbody tr:hover td{background:#e2efff!important}
+@media(max-width:680px){
+  #admin .admin-main .admin-heading{
+    grid-template-columns:42px minmax(0,1fr)!important;
+    gap:10px!important;padding:12px!important;border-radius:14px!important;
+  }
+  #admin .admin-main .admin-heading h2{font-size:17px!important}
+  #admin .admin-main .admin-heading #adminSignedInAs{font-size:11px!important}
+  #admin .admin-main .admin-heading #adminSignOut{
+    grid-column:2!important;justify-self:start!important;min-height:38px!important;
+    padding:7px 11px!important;
+  }
+  #admin #adminStats{gap:8px!important}
+  #admin #adminStats > .network{min-height:94px!important;padding:11px!important;border-radius:12px!important}
+  #admin #adminStats > .network strong{font-size:21px!important;margin-top:7px!important}
+  #admin .admin-main > .notice{font-size:12px!important;padding:11px 12px!important}
+}
+</style>
+<style id="dulonbet-sidebar-blue-compact">
+/* Navigation admin DulonBet : bleu profond assorti à la marque, format mobile compact */
+#admin .admin-sidebar{
+  background:linear-gradient(155deg,#123e78 0%,#0e3263 58%,#102b50 100%)!important;
+  color:#f8fbff!important;border-right:1px solid #1d5795!important;
+  box-shadow:8px 0 26px rgba(12,42,82,.16)!important;
+  padding:16px 12px!important;
+}
+#admin .admin-side-brand{
+  border-bottom:1px solid rgba(219,235,255,.2)!important;
+  padding:2px 7px 14px!important;gap:10px!important;
+}
+#admin .admin-side-mark{
+  width:36px!important;height:36px!important;border-radius:11px!important;
+  background:linear-gradient(135deg,#42a5ff,#1764d8)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
+}
+#admin .admin-side-word{font-size:17px!important;color:#fff!important}
+#admin .admin-side-word span{color:#8cc8ff!important}
+#admin .admin-side-caption{
+  color:#b9d8fb!important;font-size:9px!important;letter-spacing:1.35px!important;
+  padding:16px 9px 8px!important;
+}
+#admin .admin-tabs{gap:4px!important}
+#admin .admin-tabs button{
+  min-height:42px!important;padding:9px 10px!important;border-radius:10px!important;
+  color:#e8f2ff!important;font-size:12.5px!important;font-weight:650!important;
+  background:rgba(255,255,255,.045)!important;border:1px solid transparent!important;
+}
+#admin .admin-tabs button:before{font-size:15px!important;color:#b9dcff!important}
+#admin .admin-tabs button:hover{
+  background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.12)!important;
+}
+#admin .admin-tabs button.btn-blue{
+  background:linear-gradient(110deg,#3288f4,#1760d1)!important;
+  border:1px solid #78b6ff!important;color:#fff!important;
+  box-shadow:0 5px 14px rgba(3,24,65,.25)!important;
+}
+#admin .admin-tabs button.btn-blue:before{color:#fff!important}
+#admin .admin-tabs button:nth-child(5){margin-top:9px!important;position:relative}
+#admin .admin-tabs button:nth-child(5):after{
+  content:"";position:absolute;left:0;right:0;top:-7px;
+  border-top:1px solid rgba(219,235,255,.2);
+}
+#admin .admin-side-footer{
+  border-color:rgba(219,235,255,.2)!important;color:#c6ddf7!important;
+  padding:12px 8px 2px!important;font-size:10px!important;
+}
+@media(max-width:760px){
+  #admin .admin-sidebar{
+    position:absolute!important;left:10px!important;right:auto!important;top:10px!important;bottom:auto!important;
+    width:min(278px,82vw)!important;max-height:calc(100dvh - 150px)!important;
+    height:fit-content!important;overflow-y:auto!important;overscroll-behavior:contain;
+    border:1px solid rgba(151,197,248,.42)!important;border-radius:18px!important;
+    padding:13px 11px!important;
+    box-shadow:0 18px 42px rgba(5,28,61,.34)!important;
+  }
+  #admin .admin-sidebar .admin-side-brand{padding-bottom:11px!important}
+  #admin .admin-sidebar .admin-side-caption{padding:12px 8px 6px!important}
+  #admin .admin-tabs{gap:3px!important}
+  #admin .admin-tabs button{min-height:39px!important;padding:8px 9px!important;font-size:12px!important}
+  #admin .admin-tabs button:nth-child(5){margin-top:7px!important}
+  #admin .admin-tabs button:nth-child(5):after{top:-6px}
+  #admin .admin-side-footer{padding-top:9px!important}
+}
+</style>
+<style id="dulonbet-operations-two-axis-scroll">
+/* Zone des opérations : défilement dans les deux directions */
+#admin #adminOperationsView .admin-operations-table-wrap{
+  width:100%;max-width:100%;max-height:62vh;overflow:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  border:1px solid #d5e1ef;border-radius:12px;
+  background:#fff;scrollbar-width:thin;scrollbar-color:#3978bd #e8f0fa;
+}
+#admin #adminOperationsView .admin-operations-table-wrap table{
+  margin:0;min-width:850px;
+}
+#admin #adminOperationsView .admin-operations-table-wrap thead th{
+  position:sticky;top:0;z-index:3;
+}
+#admin #adminOperationsView .admin-operations-table-wrap::-webkit-scrollbar{
+  width:9px;height:9px;
+}
+#admin #adminOperationsView .admin-operations-table-wrap::-webkit-scrollbar-track{
+  background:#e8f0fa;border-radius:10px;
+}
+#admin #adminOperationsView .admin-operations-table-wrap::-webkit-scrollbar-thumb{
+  background:#3978bd;border:2px solid #e8f0fa;border-radius:10px;
+}
+#admin #adminOperationsView .admin-operations-table-wrap:focus-visible{
+  outline:2px solid #3985d8;outline-offset:2px;
+}
+@media(max-width:680px){
+  #admin #adminOperationsView .admin-operations-table-wrap{
+    max-height:55vh;border-radius:10px;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap table{min-width:820px}
+}
+</style>
+
+<style id="dulonbet-mobile-operations-table">
+/* Téléphone : conserver le vrai tableau en lignes et colonnes */
+@media(max-width:680px){
+  #admin #adminOperationsView .admin-operations-table-wrap{
+    width:100%!important;max-width:100%!important;
+    max-height:62vh!important;overflow:auto!important;
+    border:1px solid #d5e1ef!important;border-radius:10px!important;
+    background:#fff!important;box-shadow:none!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap table{
+    display:table!important;width:max-content!important;min-width:820px!important;
+    table-layout:auto!important;border-collapse:separate!important;
+    border-spacing:0!important;margin:0!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap thead{display:table-header-group!important}
+  #admin #adminOperationsView .admin-operations-table-wrap tbody{display:table-row-group!important}
+  #admin #adminOperationsView .admin-operations-table-wrap tr{display:table-row!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th,
+  #admin #adminOperationsView .admin-operations-table-wrap td{
+    display:table-cell!important;width:auto!important;min-width:0!important;
+    padding:8px 9px!important;white-space:normal!important;
+    font-size:11px!important;line-height:1.35!important;
+    vertical-align:top!important;overflow-wrap:anywhere!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap td:before{content:none!important;display:none!important}
+  #admin #adminOperationsView .admin-operations-table-wrap thead th{
+    position:sticky!important;top:0!important;z-index:3!important;
+    white-space:nowrap!important;font-size:11px!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap::-webkit-scrollbar{width:7px;height:7px}
+  #admin #adminOperationsView .admin-operations-table-wrap::-webkit-scrollbar-thumb{background:#3978bd;border-radius:8px}
+}
+</style>
+<style id="dulonbet-mobile-operations-natural-scroll">
+@media(max-width:680px){
+  #admin #adminOperationsView .admin-operations-table-wrap{
+    max-height:none!important;
+    height:auto!important;
+    overflow-y:visible!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+}
+</style>
+<style id="dulonbet-mobile-operations-full-width">
+/* Mobile : tableau des opérations étendu, sans petit cadre ni scroll vertical interne */
+@media(max-width:680px){
+  #admin .admin-main{
+    min-width:0!important;width:100%!important;max-width:100%!important;
+    padding:12px 10px!important;box-sizing:border-box!important;
+  }
+  #admin #adminOperationsView{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;overflow:visible!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;height:auto!important;max-height:none!important;
+    overflow-x:auto!important;overflow-y:visible!important;
+    border:0!important;border-radius:0!important;padding:0!important;
+    margin:10px 0 0!important;background:transparent!important;
+    box-shadow:none!important;overscroll-behavior-x:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap table{
+    display:table!important;width:max-content!important;min-width:100%!important;
+    table-layout:auto!important;margin:0!important;border-collapse:separate!important;
+    border-spacing:0!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap th,
+  #admin #adminOperationsView .admin-operations-table-wrap td{
+    display:table-cell!important;padding:12px 11px!important;
+    font-size:12px!important;line-height:1.45!important;
+    vertical-align:middle!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(1),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(1){min-width:175px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(2),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(2){min-width:88px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(3),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(3){min-width:145px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(4),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(4){min-width:90px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(5),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(5){min-width:125px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(6),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(6){min-width:145px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap th:nth-child(7),
+  #admin #adminOperationsView .admin-operations-table-wrap td:nth-child(7){min-width:165px!important}
+  #admin #adminOperationsView .admin-operations-table-wrap thead th{
+    position:sticky!important;top:0!important;z-index:3!important;
+    white-space:nowrap!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap td:before{display:none!important;content:none!important}
+}
+</style>
+<style id="dulonbet-mobile-horizontal-scrollbar">
+@media(max-width:680px){
+  #admin #adminOperationsView .dulonbet-hscroll-control{
+    display:flex;align-items:center;width:100%;height:24px;margin:3px 0 12px;
+    padding:0 3px;box-sizing:border-box;background:#e8f0fa;border-radius:20px;
+  }
+  #admin #adminOperationsView .dulonbet-hscroll-control input{
+    display:block;width:100%;height:20px;margin:0;cursor:ew-resize;
+    accent-color:#1d5fae;touch-action:pan-y;
+  }
+}
+</style>
+<style id="dulonbet-admin-refresh-desktop-visibility">
+/* Garder le bouton Actualiser visible en mode ordinateur, y compris sur petit écran */
+#admin #adminOperationsView .admin-tools{
+  display:grid!important;
+  grid-template-columns:minmax(150px,2fr) repeat(3,minmax(105px,1fr)) minmax(108px,auto)!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;gap:8px!important;align-items:stretch!important;
+}
+#admin #adminOperationsView .admin-tools>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#admin #adminOperationsView #adminRefresh{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:108px!important;white-space:nowrap!important;
+  position:relative!important;inset:auto!important;overflow:visible!important;
+}
+@media(min-width:681px) and (max-width:1100px){
+  #admin #adminOperationsView .admin-tools{
+    grid-template-columns:minmax(130px,1.6fr) repeat(2,minmax(105px,1fr)) minmax(105px,1fr)!important;
+  }
+  #admin #adminOperationsView .admin-tools #adminRefresh{grid-column:4;grid-row:2}
+}
+</style>
+<style id="dulonbet-admin-filters-fit-row">
+/* Les 5 commandes tiennent sur une seule rangée dans l'espace disponible */
+#admin #adminOperationsView .admin-tools{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr)) minmax(92px,.72fr)!important;
+  gap:7px!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;box-sizing:border-box!important;
+  align-items:stretch!important;
+}
+#admin #adminOperationsView .admin-tools>*{
+  min-width:0!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#admin #adminOperationsView .admin-tools input,
+#admin #adminOperationsView .admin-tools select{
+  padding:9px 7px!important;font-size:12px!important;
+  text-overflow:ellipsis!important;
+}
+#admin #adminOperationsView #adminRefresh{
+  min-width:0!important;width:100%!important;padding:8px 7px!important;
+  white-space:nowrap!important;font-size:12px!important;
+}
+@media(min-width:681px) and (max-width:1100px){
+  #admin #adminOperationsView .admin-tools{
+    grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(86px,.7fr)!important;
+  }
+  #admin #adminOperationsView .admin-tools #adminRefresh{
+    grid-column:auto!important;grid-row:auto!important;
+  }
+}
+</style>
+<style id="dulonbet-admin-filters-balanced-width">
+/* Filtres bureau : répartir toute la largeur disponible sans laisser de vide */
+@media(min-width:761px){
+  #admin #adminOperationsView .admin-tools{
+    display:grid!important;
+    grid-template-columns:minmax(240px,2.1fr) minmax(145px,1.2fr) minmax(145px,1.2fr) minmax(145px,1.2fr) minmax(112px,.9fr)!important;
+    width:100%!important;max-width:none!important;
+    gap:10px!important;align-items:stretch!important;
+  }
+  #admin #adminOperationsView .admin-tools>*{
+    width:100%!important;min-width:0!important;max-width:none!important;
+    box-sizing:border-box!important;
+  }
+  #admin #adminOperationsView .admin-tools input,
+  #admin #adminOperationsView .admin-tools select{
+    font-size:13px!important;padding-left:10px!important;padding-right:24px!important;
+    text-overflow:clip!important;
+  }
+  #admin #adminOperationsView #adminRefresh{
+    min-width:112px!important;width:100%!important;
+    justify-content:center!important;white-space:nowrap!important;
+  }
+}
+@media(min-width:681px) and (max-width:1100px){
+  #admin #adminOperationsView .admin-tools{
+    grid-template-columns:minmax(190px,1.8fr) repeat(3,minmax(120px,1.1fr)) minmax(105px,.9fr)!important;
+    gap:7px!important;
+  }
+}
+</style>
+
+<style id="dulonbet-admin-filters-readable-labels">
+/* Garder les libellés des filtres lisibles sans ouvrir les listes */
+@media(min-width:761px){
+  #admin #adminOperationsView .admin-tools select{
+    display:block!important;
+    min-width:0!important;
+    width:100%!important;
+    height:42px!important;
+    padding:9px 34px 9px 11px!important;
+    color:#10264a!important;
+    background-color:#fff!important;
+    font-size:13px!important;
+    font-weight:600!important;
+    line-height:normal!important;
+    text-align:left!important;
+    text-overflow:clip!important;
+    white-space:nowrap!important;
+    opacity:1!important;
+    -webkit-text-fill-color:#10264a!important;
+  }
+  #admin #adminOperationsView .admin-tools select option{
+    color:#10264a!important;
+    background:#fff!important;
+  }
+}
+@media(min-width:761px) and (max-width:1100px){
+  #admin #adminOperationsView .admin-tools{
+    grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(150px,1fr)) minmax(108px,.8fr)!important;
+    gap:8px!important;
+  }
+}
+</style>
+
+
+<style id="dulonbet-admin-filters-wider-selects">
+/* Élargir les trois listes pour afficher leurs intitulés en entier */
+@media(min-width:761px){
+  #admin #adminOperationsView .admin-tools{
+    grid-template-columns:minmax(180px,1.4fr) repeat(3,minmax(170px,1fr)) minmax(112px,.8fr)!important;
+    gap:8px!important;
+  }
+  #admin #adminOperationsView .admin-tools select{
+    min-width:170px!important;
+    padding-left:12px!important;
+    padding-right:34px!important;
+    font-size:13px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="dulon-header-hd">
@@ -5700,12 +6224,12 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div class="notice" style="background:#fff7e6;border-color:#f1d49b;color:#76520b"><b>Mode gestion manuelle :</b> tu peux enregistrer, contrôler et changer le statut des demandes. Aucun paiement ou transfert Mobile Money réel n'est exécuté automatiquement.</div>
 <div class="admin-stats" id="adminStats"><div class="network">Total demandes : <strong id="statTotal">0</strong></div><div class="network">En attente : <strong id="statPending">0</strong></div><div class="network">Dépôts : <strong id="statDeposits">0 F</strong></div><div class="network">Retraits : <strong id="statWithdrawals">0 F</strong></div></div>
 
-<div id="adminOperationsView"><div class="admin-tools"><input id="adminSearch" placeholder="Rechercher référence, ID 1XBET, téléphone…" type="search"/><select id="adminStatusFilter"><option value="all">Tous les statuts</option><option value="pending">En attente</option><option value="processing">En traitement</option><option value="verification_required">À vérifier</option><option value="cancelled">Annulées</option><option value="approved">Validées</option><option value="rejected">Refusées / expirées</option></select><select id="adminTypeFilter"><option value="all">Dépôts et retraits</option><option value="Dépôt">Dépôts</option><option value="Retrait">Retraits</option></select><button class="btn-light" id="adminRefresh" type="button">Actualiser</button></div>
-<div class="small" id="adminFeedback" role="status"></div><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Référence / Date</th><th>Opération</th><th>Client / ID 1XBET</th><th>Montant</th><th>Réseau / Pays</th><th>Détails</th><th>Statut / Actions</th></tr></thead><tbody id="adminTxRows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div></div>
+<div id="adminOperationsView"><div class="admin-tools"><input id="adminSearch" placeholder="Rechercher référence, ID 1XBET, téléphone…" type="search"/><select id="adminDateFilter" aria-label="Période"><option value="all">Toutes les dates</option><option value="today">Aujourd’hui</option><option value="yesterday">Hier</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option></select><select id="adminStatusFilter"><option value="all">Tous les statuts</option><option value="pending">En attente</option><option value="processing">En traitement</option><option value="verification_required">À vérifier</option><option value="cancelled">Annulées</option><option value="approved">Validées</option><option value="rejected">Refusées / expirées</option></select><select id="adminTypeFilter"><option value="all">Dépôts et retraits</option><option value="Dépôt">Dépôts</option><option value="Retrait">Retraits</option></select><button class="btn-light" id="adminRefresh" type="button">Actualiser</button></div>
+<div class="small" id="adminFeedback" role="status"></div><div class="admin-pagination" id="adminPagination" aria-live="polite"></div><div class="admin-operations-table-wrap" tabindex="0" role="region" aria-label="Liste des opérations, défilement horizontal et vertical"><table class="admin-table"><thead><tr><th>Référence / Date</th><th>Opération</th><th>Client / ID 1XBET</th><th>Montant</th><th>Réseau / Pays</th><th>Détails</th><th>Statut / Actions</th></tr></thead><tbody id="adminTxRows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div></div>
 <div hidden="" id="adminUsersView"><h3>Utilisateurs ayant effectué une demande</h3><p class="small">Liste générée à partir des numéros et ID 1XBET présents dans les demandes. Aucun compte client indépendant n'est encore créé.</p><div style="overflow-x:auto"><table><thead><tr><th>ID 1XBET</th><th>Téléphone</th><th>Pays</th><th>Demandes</th><th>Total dépôts</th><th>Total retraits</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></div>
 <div hidden id="adminStatsView"><h3>Statistiques détaillées</h3><div class="admin-stats"><div class="network">Dépôts validés<strong id="statApprovedDeposits">0 F</strong></div><div class="network">Retraits validés<strong id="statApprovedWithdrawals">0 F</strong></div><div class="network">Demandes refusées<strong id="statRejected">0</strong></div></div><p class="small">Les totaux de volume sont calculés uniquement sur les opérations validées.</p></div>
 <div hidden id="adminVisitorsView">
- <div class="visitor-heading"><div><h3>Audience de DulonBet</h3><p class="small">Visiteurs estimés et consultations des pages publiques.</p></div><button class="btn-light" id="adminVisitorsRefresh" type="button">Actualiser</button></div>
+ <div class="visitor-heading"><div><h3>Audience de DulonBet</h3><p class="small">Visiteurs estimés et consultations des pages publiques.</p></div><div class="visitor-heading-actions"><button class="btn-light" id="adminVisitorsRefresh" type="button">Actualiser</button><button class="visitor-close" id="adminVisitorsClose" type="button">Fermer</button></div></div>
  <div class="admin-stats visitor-kpis">
   <div class="network">Visiteurs aujourd'hui<strong id="visitorToday">—</strong></div>
   <div class="network">Visiteurs sur 7 jours<strong id="visitor7d">—</strong></div>
@@ -6733,15 +7257,15 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script id="dulonbet-admin-functional-script">
 (()=>{
- const $=id=>document.getElementById(id);let rows=[];let activeTab='operations';
+ const $=id=>document.getElementById(id);let rows=[];let activeTab='operations';let currentPage=1;let pageSize=10;
  const money=n=>(Number(n)||0).toLocaleString('fr-FR')+' F';
  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function feedback(t){$('adminFeedback').textContent=t||'';}
- function statusLabel(s,r){if(s==='rejected'&&r&&String(r.last_error||'').startsWith('AUTO_EXPIRATION_5M:'))return 'Expirée';if(r&&r.operation_type==='Dépôt'&&r.xbet_credit_status==='credited')return 'ID-1XBET-Crédité';if(s==='verification_required'&&r&&r.operation_type==='Dépôt'&&r.provider_status==='SUCCESSFUL')return 'ID-1XBET non crédité — caisse à vérifier';return ({pending:'En attente',processing:'En traitement',verification_required:'À vérifier manuellement',cancelled:'Annulée',approved:'Validée',xbet_validated:'Validée par 1XBET',paid:'Payée',rejected:'Refusée',failed:'Échouée'})[s]||s;}
+ function statusLabel(s,r){if(s==='rejected'&&r&&String(r.last_error||'').startsWith('AUTO_EXPIRATION_5M:'))return 'Expirée';if(r&&r.operation_type==='Dépôt'&&r.xbet_credit_status==='credited')return 'ID-1XBET - CRÉDITÉ';if(s==='verification_required'&&r&&r.operation_type==='Dépôt'&&r.provider_status==='SUCCESSFUL')return 'ID-1XBET non crédité — caisse à vérifier';return ({pending:'En attente',processing:'En traitement',verification_required:'À vérifier manuellement',cancelled:'Annulée',approved:'Validée',xbet_validated:'RETRAIT - VALIDÉ',paid:'Payée',rejected:'Refusée',failed:'Échouée'})[s]||s;}
 
- function filtered(){const q=($('adminSearch').value||'').toLowerCase();const st=$('adminStatusFilter').value;const ty=$('adminTypeFilter').value;return rows.filter(r=>(st==='all'||r.status===st)&&(ty==='all'||r.operation_type===ty)&&(!q||[r.reference,r.xbet_id,r.phone,r.customer_name,r.network].some(v=>String(v||'').toLowerCase().includes(q))));}
- function renderOperationRow(r){return `<tr><td><b>${safe(r.reference)}</b><br><span class="small">${new Date(r.created_at).toLocaleString('fr-FR')}</span></td><td>${safe(r.operation_type)}</td><td>${safe(r.customer_name||'—')}<br>ID : ${safe(r.xbet_id)}</td><td><b>${money(r.amount_fcfa)}</b></td><td>${safe(r.network)}<br>${safe(r.country)}</td><td>Tél. : ${safe(r.phone)}</td><td><span class="status-pill status-${safe(r.status)}">${statusLabel(r.status,r)}</span><div class="admin-actions">${r.operation_type==='Dépôt'&&r.status==='pending'?`<span class="small">Demande de dépôt en attente de traitement manuel.</span>`:''}${r.operation_type==='Retrait'&&r.status==='pending'?`<span class="small">Retrait : paiement Mobile Money à confirmer séparément</span>`:''}${r.status==='pending'?`<button class="act-process" data-id="${r.id}" data-status="processing">Traiter</button>`:''}${r.status==='pending'?`<button class="act-reject" data-id="${r.id}" data-status="rejected">Refuser</button>`:''}</div></td></tr>`;}
-  function draw(){let list=filtered();if(activeTab==='pending')list=list.filter(r=>['pending','processing','verification_required'].includes(r.status));if(activeTab==='approved')list=list.filter(r=>r.status==='approved');if(activeTab==='failed')list=list.filter(r=>['rejected','failed'].includes(r.status));$('adminTxRows').innerHTML=list.length?list.map(renderOperationRow).join(''):'<tr><td colspan="7">Aucune demande trouvée.</td></tr>';}
+ function filtered(){const q=($('adminSearch').value||'').toLowerCase();const st=$('adminStatusFilter').value;const ty=$('adminTypeFilter').value;const period=$('adminDateFilter').value;const now=new Date();const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());return rows.filter(r=>{const d=new Date(r.created_at);let dateOk=true;if(period==='today')dateOk=d>=start;else if(period==='yesterday'){const y=new Date(start);y.setDate(y.getDate()-1);dateOk=d>=y&&d<start;}else if(period==='7'||period==='30'){const from=new Date(start);from.setDate(from.getDate()-Number(period)+1);dateOk=d>=from;}return dateOk&&(st==='all'||r.status===st)&&(ty==='all'||r.operation_type===ty)&&(!q||[r.reference,r.xbet_id,r.phone,r.customer_name,r.network].some(v=>String(v||'').toLowerCase().includes(q)));});}
+ function renderOperationRow(r){return `<tr class="${r.operation_type==='Dépôt'?'operation-deposit-row':'operation-withdraw-row'}"><td><b>${safe(r.reference)}</b><br><span class="small">${new Date(r.created_at).toLocaleString('fr-FR')}</span></td><td><span class="operation-type-badge ${r.operation_type==='Dépôt'?'type-deposit':'type-withdraw'}">${safe(r.operation_type)}</span></td><td>${safe(r.customer_name||'—')}<br>ID : ${safe(r.xbet_id)}</td><td><b>${money(r.amount_fcfa)}</b></td><td>${safe(r.network)}<br>${safe(r.country)}</td><td>Tél. : ${safe(r.phone)}</td><td><span class="status-pill status-${safe(r.status)}">${statusLabel(r.status,r)}</span><div class="admin-actions">${r.operation_type==='Dépôt'&&r.status==='pending'?`<span class="small">Demande de dépôt en attente de traitement manuel.</span>`:''}${r.operation_type==='Retrait'&&r.status==='pending'?`<span class="small">Retrait : paiement Mobile Money à confirmer séparément</span>`:''}${r.status==='pending'?`<button class="act-process" data-id="${r.id}" data-status="processing">Traiter</button>`:''}${r.status==='pending'?`<button class="act-reject" data-id="${r.id}" data-status="rejected">Refuser</button>`:''}</div></td></tr>`;}
+  function draw(){let list=filtered();if(activeTab==='pending')list=list.filter(r=>['pending','processing','verification_required'].includes(r.status));if(activeTab==='approved')list=list.filter(r=>r.status==='approved');if(activeTab==='failed')list=list.filter(r=>['rejected','failed'].includes(r.status));const total=list.length;const pages=Math.max(1,Math.ceil(total/pageSize));currentPage=Math.min(currentPage,pages);const start=(currentPage-1)*pageSize;const shown=list.slice(start,start+pageSize);$('adminTxRows').innerHTML=shown.length?shown.map(renderOperationRow).join(''):'<tr><td colspan="7">Aucune demande trouvée.</td></tr>';const pager=$('adminPagination');if(pager)pager.innerHTML=total?'<div class="admin-page-top"><span class="admin-page-count">Affichage '+(start+1)+'–'+Math.min(start+pageSize,total)+' sur '+total+' opération(s)</span><label class="admin-page-size">Par page <select id="adminPageSize" aria-label="Nombre d’opérations par page"><option value="10" '+(pageSize===10?'selected':'')+'>10</option><option value="20" '+(pageSize===20?'selected':'')+'>20</option></select></label></div><div class="admin-page-buttons"><button type="button" data-page="prev" '+(currentPage===1?'disabled':'')+'>‹ Précédent</button><span>Page '+currentPage+' / '+pages+'</span><button type="button" data-page="next" '+(currentPage===pages?'disabled':'')+'>Suivant ›</button></div>':'<span class="admin-page-count">Aucune opération à afficher</span>';}
   let activeStatusModal=null;
   const statusModalTitles={pending:'Demandes en attente / à vérifier',approved:'Demandes validées',failed:'Demandes échouées / refusées'};
   function drawStatusModal(){
@@ -6824,7 +7348,7 @@ function drawUsers(){const m=new Map();rows.forEach(r=>{const k=(r.xbet_id||'')+
   const a=e.target.closest('[data-status][data-id]');
   if(a){const label=statusLabel(a.dataset.status);if(confirm('Confirmer le changement du statut en « '+label+' » ?'))update(a.dataset.id,a.dataset.status);}
  });
- ['adminSearch','adminStatusFilter','adminTypeFilter'].forEach(id=>$(id).addEventListener('input',draw));$('adminRefresh').addEventListener('click',load);
+ ['adminSearch','adminDateFilter','adminStatusFilter','adminTypeFilter'].forEach(id=>$(id).addEventListener('input',()=>{currentPage=1;draw();}));$('adminPagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;currentPage+=b.dataset.page==='next'?1:-1;draw();});$('adminPagination').addEventListener('change',e=>{if(e.target.id==='adminPageSize'){pageSize=Number(e.target.value)===20?20:10;currentPage=1;draw();}});$('adminRefresh').addEventListener('click',load);
 })();
 </script>
 <script id="dulonbet-sidebar-controls">
@@ -9870,5 +10394,148 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
  window.setTimeout(()=>window.dulonbetTrackPageView('/'),1500);
 })();
 </script>
+<script id="dulonbet-mobile-horizontal-scrollbar-script">
+(function(){
+  function attachOperationsScrollbar(){
+    document.querySelectorAll('#admin #adminOperationsView .admin-operations-table-wrap').forEach(function(wrap){
+      if(wrap.dataset.dulonbetHscrollReady==='1')return;
+      wrap.dataset.dulonbetHscrollReady='1';
+      var bar=document.createElement('div');
+      bar.className='dulonbet-hscroll-control';
+      bar.setAttribute('aria-label','Défilement horizontal du tableau des opérations');
+      var range=document.createElement('input');
+      range.type='range';range.min='0';range.max='0';range.step='1';
+      range.value='0';range.setAttribute('aria-label','Faire défiler les colonnes de gauche à droite');
+      bar.appendChild(range);
+      wrap.insertAdjacentElement('afterend',bar);
+      function sync(){
+        var max=Math.max(0,wrap.scrollWidth-wrap.clientWidth);
+        range.max=String(max);
+        range.value=String(Math.min(max,Math.max(0,wrap.scrollLeft)));
+        bar.style.display=max>2?'flex':'none';
+      }
+      range.addEventListener('input',function(){wrap.scrollLeft=Number(range.value)||0;});
+      wrap.addEventListener('scroll',sync,{passive:true});
+      if(window.ResizeObserver){new ResizeObserver(sync).observe(wrap);}
+      sync();
+    });
+  }
+  attachOperationsScrollbar();
+  new MutationObserver(attachOperationsScrollbar).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('resize',attachOperationsScrollbar,{passive:true});
+})();
+</script>
 </body>
 </html>
+
+
+<style id="dulonbet-admin-filters-mobile-fix">
+/* Mobile : afficher les trois filtres en entier dans une grille compacte */
+@media(max-width:760px){
+  #admin #adminOperationsView .admin-tools{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #admin #adminOperationsView .admin-tools>*{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #admin #adminOperationsView #adminSearch{
+    grid-column:1/-1!important;
+  }
+  #admin #adminOperationsView .admin-tools select{
+    display:block!important;
+    min-width:0!important;
+    width:100%!important;
+    height:42px!important;
+    padding:8px 23px 8px 8px!important;
+    font-size:11px!important;
+    font-weight:700!important;
+    white-space:nowrap!important;
+    text-overflow:clip!important;
+    color:#10264a!important;
+    background:#fff!important;
+  }
+  #admin #adminOperationsView #adminRefresh{
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    white-space:nowrap!important;
+    font-size:12px!important;
+  }
+}
+</style>
+
+
+<style id="dulonbet-mobile-operations-page-scroll">
+/* Sur la liste, réserver le geste vertical au défilement de toute la page.
+   Le déplacement horizontal du tableau reste disponible via sa barre dédiée. */
+@media(max-width:680px){
+  #admin #adminOperationsView .admin-operations-table-wrap{
+    touch-action:pan-x pan-y pinch-zoom!important;
+    overscroll-behavior-y:auto!important;
+    overflow-y:hidden!important;
+    max-height:none!important;
+    height:auto!important;
+  }
+  #admin #adminOperationsView .admin-operations-table-wrap table{
+    touch-action:pan-x pan-y pinch-zoom!important;
+  }
+}
+</style>
+
+
+<style id="dulonbet-operation-type-color-correction">
+/* Couleurs cohérentes par type d'opération dans la liste Opérations */
+#adminOperationsView .type-deposit{
+  background:#dcfce7!important;color:#087443!important;
+}
+#adminOperationsView .type-withdraw{
+  background:#dbeafe!important;color:#1454a1!important;
+}
+#adminOperationsView tbody tr.operation-deposit-row td:last-child{
+  background:#f0fdf4!important;color:#087443!important;
+}
+#adminOperationsView tbody tr.operation-withdraw-row td:last-child{
+  background:#eff6ff!important;color:#1454a1!important;
+}
+#adminOperationsView tbody tr.operation-deposit-row td:last-child .status-pill,
+#adminOperationsView tbody tr.operation-deposit-row td:last-child .admin-actions button{
+  background:#dcfce7!important;color:#087443!important;border-color:#86efac!important;
+}
+#adminOperationsView tbody tr.operation-withdraw-row td:last-child .status-pill,
+#adminOperationsView tbody tr.operation-withdraw-row td:last-child .admin-actions button{
+  background:#dbeafe!important;color:#1454a1!important;border-color:#93c5fd!important;
+}
+#adminOperationsView tbody tr.operation-deposit-row td:last-child .small{color:#087443!important}
+#adminOperationsView tbody tr.operation-withdraw-row td:last-child .small{color:#1454a1!important}
+</style>
+
+<style id="dulonbet-visitors-fullscreen-page">
+/* Page Audience plein écran avec thème bleu nuit */
+#admin #adminVisitorsView:not([hidden]){position:fixed!important;inset:0!important;z-index:10050!important;display:block!important;overflow-y:auto!important;overflow-x:hidden!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;margin:0!important;padding:clamp(16px,3vw,32px)!important;background:#0b1730!important;color:#f8fbff!important;border-radius:0!important}
+#admin #adminVisitorsView .visitor-heading{position:sticky!important;top:calc(-1 * clamp(16px,3vw,32px))!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 0!important;background:#0b1730!important;border-bottom:1px solid #29466e!important}
+#admin #adminVisitorsView .visitor-heading h3{color:#fff!important}
+#admin #adminVisitorsView .visitor-heading p,#admin #adminVisitorsView .visitor-updated{color:#b9cbe3!important}
+#admin #adminVisitorsView .visitor-heading-actions{display:flex!important;align-items:center!important;gap:10px!important}
+#admin #adminVisitorsView .visitor-close{min-height:42px!important;padding:0 22px!important;border:1px solid #38bdf8!important;border-radius:10px!important;background:#38bdf8!important;color:#08213c!important;font-size:14px!important;line-height:1.2!important;font-weight:800!important;cursor:pointer!important}
+#admin #adminVisitorsView .visitor-panel{background:#13294b!important;border:1px solid #294b78!important;color:#eaf3ff!important}
+#admin #adminVisitorsView .visitor-panel h4{color:#fff!important}
+#admin #adminVisitorsView .visitor-kpis .network{background:#13294b!important;border:1px solid #294b78!important;color:#c9dcf4!important}
+#admin #adminVisitorsView .visitor-kpis .network strong{color:#fff!important}
+#admin #adminVisitorsView .visitor-day{color:#d7e7fa!important}
+#admin #adminVisitorsView .small{color:#b9cbe3!important}
+@media(max-width:600px){#admin #adminVisitorsView:not([hidden]){padding:14px!important}#admin #adminVisitorsView .visitor-heading{top:-14px!important;align-items:flex-start!important}#admin #adminVisitorsView .visitor-heading-actions{gap:6px!important}#admin #adminVisitorsView .visitor-close{min-height:38px!important;padding:0 16px!important}}
+</style>
+<script id="dulonbet-visitors-close-page">
+document.addEventListener('click',function(e){if(!e.target.closest('#adminVisitorsClose'))return;const v=document.getElementById('adminVisitorsView');if(v)v.hidden=true;const ops=document.getElementById('adminOperationsView');if(ops)ops.hidden=false;['adminStatsView','adminUsersView'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});document.querySelectorAll('[data-admin-tab]').forEach(b=>{b.className=b.dataset.adminTab==='operations'?'btn-blue':'btn-light';});});
+</script>

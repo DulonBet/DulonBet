@@ -826,9 +826,33 @@ body.operation-view #withdraw .withdraw-location-item span{
 }
 
 
-html.dulon-route-pending body{display:none!important}
-html.dulon-route-pending #home-view{display:none!important}
-html.dulon-route-pending .panel{visibility:hidden!important}
+/* Écran de chargement visible pendant la restauration de la session et du panneau */
+html.dulon-route-pending body{display:block!important;background:#0c2857!important}
+html.dulon-route-pending body > :not(#dulon-route-loader){visibility:hidden!important}
+html.dulon-route-pending #dulon-route-loader{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:18px!important;padding:24px!important;
+  background:linear-gradient(145deg,#071b3d 0%,#0c2857 58%,#173f78 100%)!important;
+  color:#fff!important;text-align:center!important;visibility:visible!important;
+}
+#dulon-route-loader{display:none}
+#dulon-route-loader .dulon-loader-logo{
+  display:block;width:82px;height:82px;object-fit:contain;border-radius:20px;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.22));
+}
+#dulon-route-loader .dulon-loader-title{
+  margin:0;color:#fff;font-size:23px;line-height:1.2;font-weight:900;letter-spacing:.2px
+}
+#dulon-route-loader .dulon-loader-copy{
+  margin:0;color:#d7e6ff;font-size:14px;font-weight:600
+}
+#dulon-route-loader .dulon-loader-spinner{
+  width:34px;height:34px;border:3px solid rgba(255,255,255,.25);
+  border-top-color:#fff;border-radius:50%;animation:dulonRouteSpin .8s linear infinite
+}
+@keyframes dulonRouteSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#dulon-route-loader .dulon-loader-spinner{animation:none}}
 </style>
 <style id="dulonbet-operation-brand">
 .operations-brand{display:none;align-items:center;gap:18px;padding:26px 28px;margin:0 auto 18px;max-width:1100px;background:#fff;border:1px solid #dce6f5;border-radius:0 0 18px 18px;box-shadow:0 8px 28px rgba(16,35,68,.06)}
@@ -5911,6 +5935,12 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
 </style>
 </head>
 <body>
+<div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement du tableau de bord DulonBet">
+  <img class="dulon-loader-logo" src="/icons/dulonbet-app.svg" alt="Logo DulonBet">
+  <p class="dulon-loader-title">DulonBet</p>
+  <span class="dulon-loader-spinner" aria-hidden="true"></span>
+  <p class="dulon-loader-copy">Chargement de votre tableau de bord…</p>
+</div>
 <header class="dulon-header-hd">
 <button id="dulon-mobile-menu-open" class="dulon-mobile-menu-open" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
 <div class="brand dulon-hd-brand"><span class="mark"><img src="/icons/dulonbet-app.svg" alt="Logo DulonBet"></span><span class="dulon-hd-brand-copy"><span class="brand-name"><span class="dulon">Dulon</span><span class="bet">Bet</span></span><span class="dulon-hd-tagline">Pariez • Gagnez • Retirez</span></span></div>

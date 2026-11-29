@@ -7140,6 +7140,8 @@ document.addEventListener('DOMContentLoaded',function(){
  const loginForm=document.getElementById('adminLoginForm');
  let client=null;
  window.dulonAdminAuthorized=false;
+ let resolveDulonAdminAuthReady;
+ window.dulonAdminAuthReady=new Promise(resolve=>{resolveDulonAdminAuthReady=resolve;});
 
  const IDLE_TIMEOUT_MS=180000;
  const IDLE_ACTIVITY_KEY='dulonbet-admin-last-activity';
@@ -7235,13 +7237,20 @@ document.addEventListener('DOMContentLoaded',function(){
   return true;
  }
  async function init(){
-  if(!window.supabase||!window.supabase.createClient){message('Le module de connexion ne s’est pas chargé. Recharge la page.');return;}
-  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.dulonSupabaseClient=client;
-  const {data:{session}}=await client.auth.getSession();
-  if(session && await verifyAdmin(session)){if(startIdleMonitor())showPanel('admin');}
-  client.auth.onAuthStateChange(async(event,sessionNow)=>{
-   if(event==='SIGNED_OUT'){window.dulonAdminAuthorized=false;clearIdleTimer();try{localStorage.removeItem(IDLE_ACTIVITY_KEY);}catch(e){}}
-  });
+  try{
+   if(!window.supabase||!window.supabase.createClient){message('Le module de connexion ne s’est pas chargé. Recharge la page.');return;}
+   client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.dulonSupabaseClient=client;
+   const {data:{session}}=await client.auth.getSession();
+   if(session && await verifyAdmin(session)){if(startIdleMonitor())showPanel('admin');}
+   client.auth.onAuthStateChange(async(event,sessionNow)=>{
+    if(event==='SIGNED_OUT'){window.dulonAdminAuthorized=false;clearIdleTimer();try{localStorage.removeItem(IDLE_ACTIVITY_KEY);}catch(e){}}
+   });
+  }catch(err){
+   console.error('Initialisation de la session administrateur :',err);
+   message('Impossible de vérifier la session. Vérifie ta connexion puis actualise.');
+  }finally{
+   resolveDulonAdminAuthReady();
+  }
  }
  loginForm.addEventListener('submit',async function(e){
   e.preventDefault();if(!client){message('Connexion Supabase indisponible. Recharge la page.');return;}
@@ -10292,6 +10301,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   if (typeof originalShowPanel !== 'function' || typeof originalGoHome !== 'function') return;
 
   let restoringFromHistory = false;
+  let restoreSequence = 0;
 
   function getActivePanel(){
     return ['deposit','withdraw','login','admin'].find(function(id){
@@ -10321,15 +10331,22 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
     writePanelUrl(null, restoringFromHistory);
   };
 
-  function restorePanelFromUrl(){
+  async function restorePanelFromUrl(){
+    const sequence = ++restoreSequence;
     const requested = window.location.hash.slice(1).toLowerCase();
+
+    // Pour #admin, attendre la vérification de Supabase avant d'afficher une page.
+    if(requested==='admin' && window.dulonAdminAuthReady){
+      await window.dulonAdminAuthReady;
+    }
+    if(sequence!==restoreSequence)return;
+
     restoringFromHistory = true;
     try {
       if (validPanels.has(requested)) originalShowPanel(requested);
       else originalGoHome();
 
-      // Un accès direct à l'administration reste soumis à la vérification
-      // de session déjà présente dans DulonBet.
+      // L'accès à l'administration reste protégé par la vérification de session.
       writePanelUrl(getActivePanel(), true);
     } finally {
       restoringFromHistory = false;

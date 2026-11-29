@@ -10553,24 +10553,18 @@ document.addEventListener('click',function(e){if(!e.target.closest('#adminVisito
 
 
 <style id="dulonbet-dashboard-red-alert-statuses">
-/* Rouge pour tous les statuts d'alerte dans la liste des opérations */
-#adminOperationsView .status-pill.status-verification_required,
-#adminOperationsView .status-pill.status-rejected,
-#adminOperationsView .status-pill.status-failed,
-#adminStatusModal .status-pill.status-verification_required,
-#adminStatusModal .status-pill.status-rejected,
-#adminStatusModal .status-pill.status-failed {
+/* Statuts d'alerte en rouge partout, y compris dans Opérations pour dépôts et retraits */
+.status-pill.status-verification_required,
+.status-pill.status-rejected,
+.status-pill.status-failed {
   background-color: #fee2e2 !important;
   color: #991b1b !important;
   border: 1px solid #fca5a5 !important;
   font-weight: 400 !important;
 }
-html[data-theme="dark"] #adminOperationsView .status-pill.status-verification_required,
-html[data-theme="dark"] #adminOperationsView .status-pill.status-rejected,
-html[data-theme="dark"] #adminOperationsView .status-pill.status-failed,
-html[data-theme="dark"] #adminStatusModal .status-pill.status-verification_required,
-html[data-theme="dark"] #adminStatusModal .status-pill.status-rejected,
-html[data-theme="dark"] #adminStatusModal .status-pill.status-failed {
+html[data-theme="dark"] .status-pill.status-verification_required,
+html[data-theme="dark"] .status-pill.status-rejected,
+html[data-theme="dark"] .status-pill.status-failed {
   background-color: #ffc4c0 !important;
   color: #7a1712 !important;
   border-color: #fca5a5 !important;

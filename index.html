@@ -10550,3 +10550,29 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
 <script id="dulonbet-visitors-close-page">
 document.addEventListener('click',function(e){if(!e.target.closest('#adminVisitorsClose'))return;const v=document.getElementById('adminVisitorsView');if(v)v.hidden=true;const ops=document.getElementById('adminOperationsView');if(ops)ops.hidden=false;['adminStatsView','adminUsersView'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});document.querySelectorAll('[data-admin-tab]').forEach(b=>{b.className=b.dataset.adminTab==='operations'?'btn-blue':'btn-light';});});
 </script>
+
+
+<style id="dulonbet-dashboard-red-alert-statuses">
+/* Rouge pour tous les statuts d'alerte dans la liste des opérations */
+#admin #adminOperationsView .status-pill.status-verification_required,
+#admin #adminOperationsView .status-pill.status-rejected,
+#admin #adminOperationsView .status-pill.status-failed,
+#adminStatusModal .status-pill.status-verification_required,
+#adminStatusModal .status-pill.status-rejected,
+#adminStatusModal .status-pill.status-failed {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fca5a5 !important;
+  font-weight: 850 !important;
+}
+html[data-theme="dark"] #admin #adminOperationsView .status-pill.status-verification_required,
+html[data-theme="dark"] #admin #adminOperationsView .status-pill.status-rejected,
+html[data-theme="dark"] #admin #adminOperationsView .status-pill.status-failed,
+html[data-theme="dark"] #adminStatusModal .status-pill.status-verification_required,
+html[data-theme="dark"] #adminStatusModal .status-pill.status-rejected,
+html[data-theme="dark"] #adminStatusModal .status-pill.status-failed {
+  background-color: #ffc4c0 !important;
+  color: #7a1712 !important;
+  border-color: #fca5a5 !important;
+}
+</style>

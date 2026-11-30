@@ -10464,7 +10464,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
  function renderRows(id,items,labelKey,valueKey,formatLabel){
   const root=document.getElementById(id);if(!root)return;root.replaceChildren();
   if(!Array.isArray(items)||!items.length){const p=document.createElement('p');p.className='small';p.textContent='Aucune donnée disponible pour le moment.';root.appendChild(p);return;}
-  items.forEach(item=>{const row=document.createElement('div');row.className='visitor-row';const label=document.createElement('span');label.textContent=formatLabel?formatLabel(item[labelKey]):String(item[labelKey]||'Inconnu');const value=document.createElement('strong');value.textContent=String(item[valueKey]||0);row.append(label,value);root.appendChild(row);});
+  items.forEach(item=>{const row=document.createElement('div');row.className='visitor-row';const label=document.createElement('span');label.textContent=formatLabel?formatLabel(item[labelKey]):String(item[labelKey]||'Inconnu');const value=document.createElement('strong');value.textContent=String(item[valueKey]||0);value.style.setProperty('color','#ffffff','important');value.style.setProperty('-webkit-text-fill-color','#ffffff','important');value.style.setProperty('opacity','1','important');value.style.setProperty('font-size','18px','important');value.style.setProperty('font-weight','900','important');row.append(label,value);root.appendChild(row);});
  }
  function renderDaily(items){
   const root=document.getElementById('visitorDailyChart');if(!root)return;root.replaceChildren();

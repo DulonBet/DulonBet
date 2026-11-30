@@ -6638,7 +6638,7 @@ async function submitTx(e,type){
   let result={};
   try{result=await response.json();}catch(_){}
   if(type==='Retrait'){
-   const loadingRemaining=1000-(Date.now()-withdrawalLoadingStartedAt);
+   const loadingRemaining=3000-(Date.now()-withdrawalLoadingStartedAt);
    if(loadingRemaining>0)await new Promise(resolve=>setTimeout(resolve,loadingRemaining));
   }
   if(result.reference){
@@ -6670,7 +6670,7 @@ async function submitTx(e,type){
  }catch(err){
   console.error('onexbet-payout network error',String(err));
   if(type==='Retrait'){
-   const loadingRemaining=1000-(Date.now()-withdrawalLoadingStartedAt);
+   const loadingRemaining=3000-(Date.now()-withdrawalLoadingStartedAt);
    if(loadingRemaining>0)await new Promise(resolve=>setTimeout(resolve,loadingRemaining));
    showWithdrawalStatus('warning','',amount,'La réponse du service de validation n’est pas disponible. Le résultat peut être incertain. Ne soumets pas à nouveau ce code; contacte l’administrateur.');
   }

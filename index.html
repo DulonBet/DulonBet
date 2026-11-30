@@ -6607,9 +6607,9 @@ async function submitTx(e,type){
  const anonKey='sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd';
  if(submit){submit.disabled=true;submit.textContent='Vérification 1XBET…';}
  box.style.display='none';
+ const withdrawalLoadingStartedAt=type==='Retrait'?Date.now():0;
  if(type==='Retrait'){
-  // Afficher le chargement pendant l'appel API, puis remplacer cette fenêtre
-  // par le résultat final (validé, code incorrect ou vérification nécessaire).
+  // Le chargement reste visible au moins une seconde, même si l'API répond très vite.
   showWithdrawalStatus('pending','',amount);
  }else{
   box.style.display='block';
@@ -6637,6 +6637,10 @@ async function submitTx(e,type){
   });
   let result={};
   try{result=await response.json();}catch(_){}
+  if(type==='Retrait'){
+   const loadingRemaining=1000-(Date.now()-withdrawalLoadingStartedAt);
+   if(loadingRemaining>0)await new Promise(resolve=>setTimeout(resolve,loadingRemaining));
+  }
   if(result.reference){
    const status=String(result.status||'processing').toLowerCase();
    const confirmedAmount=Number(result.amount_fcfa||amount);
@@ -6665,7 +6669,11 @@ async function submitTx(e,type){
   }
  }catch(err){
   console.error('onexbet-payout network error',String(err));
-  if(type==='Retrait')showWithdrawalStatus('warning','',amount,'La réponse du service de validation n’est pas disponible. Le résultat peut être incertain. Ne soumets pas à nouveau ce code; contacte l’administrateur.');
+  if(type==='Retrait'){
+   const loadingRemaining=1000-(Date.now()-withdrawalLoadingStartedAt);
+   if(loadingRemaining>0)await new Promise(resolve=>setTimeout(resolve,loadingRemaining));
+   showWithdrawalStatus('warning','',amount,'La réponse du service de validation n’est pas disponible. Le résultat peut être incertain. Ne soumets pas à nouveau ce code; contacte l’administrateur.');
+  }
  }finally{
   if(type==='Retrait'&&window.turnstile){try{window.turnstile.reset();}catch(_){}}
   if(submit){submit.disabled=false;submit.textContent='Retirer';}

@@ -4106,28 +4106,22 @@ body.operation-view #withdraw .operations-promo strong{
 
 
 <style id="dulon-payment-tracking-modal-style">
-#dulon-payment-tracking-modal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(3,12,35,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:12px}
+#dulon-payment-tracking-modal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,30,55,.62);align-items:center;justify-content:center;padding:18px}
 #dulon-payment-tracking-modal.is-open{display:flex}
-#dulon-payment-tracking-modal .payment-modal-card{position:relative;overflow:hidden;width:min(100%,560px);max-height:calc(100dvh - 24px);overflow-y:auto;background:radial-gradient(ellipse at 50% 45%,rgba(0,89,255,.2),transparent 48%),linear-gradient(155deg,#061b50,#07143a 58%,#061d57);border:2px solid #1688ff;border-radius:25px;padding:25px 22px 23px;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.08);color:#fff}
-#dulon-payment-tracking-modal .payment-modal-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#ffe02b,#087cff,#12b9ff,#ffe02b)}
-#dulon-payment-tracking-modal .payment-modal-card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#ffd629,#087cff,#ffd629);pointer-events:none}
-#dulon-payment-tracking-modal .payment-modal-brand{display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 42px 21px 0;font-size:clamp(30px,7vw,42px);font-weight:950;font-style:italic;letter-spacing:-2px;line-height:1}
-#dulon-payment-tracking-modal .dulon-word{color:#fff}#dulon-payment-tracking-modal .bet-word{color:#20a5ff}#dulon-payment-tracking-modal .brand-star{color:#ffd52e;font-size:.68em;align-self:flex-start;margin:-5px 0 0 2px}
-#dulon-payment-tracking-modal .payment-modal-close{position:absolute;right:13px;top:13px;z-index:2;background:rgba(2,10,34,.7);border:1px solid rgba(255,255,255,.14);color:#fff;padding:0;width:38px;height:38px;border-radius:50%;font-size:27px;line-height:1}
-#dulon-payment-tracking-modal .payment-spinner{width:78px;height:78px;margin:0 auto 17px;border-radius:50%;background:rgba(18,112,255,.15);border:2px solid rgba(68,164,255,.65);display:grid;place-items:center;box-shadow:0 0 26px rgba(0,126,255,.25)}
-#dulon-payment-tracking-modal .payment-spinner:before{content:"";width:42px;height:42px;border:5px solid rgba(141,190,255,.25);border-top-color:#36a5ff;border-radius:50%;animation:dulonPaymentSpin .9s linear infinite}
-#dulon-payment-tracking-modal.is-approved .payment-spinner{width:104px;height:104px;background:radial-gradient(circle,#35ed22,#0b9e25 62%,#07591d);border:4px solid #a2ff51;box-shadow:0 0 18px #18ed32,0 0 42px rgba(24,237,50,.55),inset 0 0 0 5px rgba(255,255,255,.12)}
-#dulon-payment-tracking-modal.is-approved .payment-spinner:before{content:"✓";display:grid;place-items:center;width:100%;height:100%;border:0;color:#fff;font-size:68px;font-weight:900;animation:none}
-#dulon-payment-tracking-modal.is-failed .payment-spinner:before{content:"×";display:grid;place-items:center;width:42px;height:42px;border:0;color:#ff7777;font-size:48px;font-weight:800;animation:none}
-#dulon-payment-tracking-modal [data-payment-title]{display:inline-block;font-size:clamp(21px,5vw,30px);line-height:1.15;margin:0 0 17px;padding:11px 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:linear-gradient(100deg,#0757c9,#073b9c);color:#fff;font-weight:950;letter-spacing:.02em;text-transform:uppercase}
-#dulon-payment-tracking-modal.is-approved [data-payment-title]{background:linear-gradient(100deg,#087b22,#0bbd30);border:2px solid #80ff36;box-shadow:0 0 22px rgba(31,240,45,.35)}
-#dulon-payment-tracking-modal [data-payment-intro]{font-size:clamp(16px,3.8vw,21px);line-height:1.45;margin:0 0 20px;color:#f5f8ff;font-weight:550}
-#dulon-payment-tracking-modal [data-payment-detail]{font-size:15px;line-height:1.5;margin:0 0 20px;color:#d5e4ff;display:none}
-#dulon-payment-tracking-modal .payment-modal-dismiss{position:relative;z-index:1;width:100%;min-height:56px;border:2px solid #30aaff;border-radius:999px;background:linear-gradient(105deg,#087cff,#0646c9 72%,#073aa5);box-shadow:0 5px 18px rgba(0,91,255,.35),inset 0 1px 0 rgba(255,255,255,.25);color:#fff;font-size:19px;font-weight:900}
-#dulon-payment-tracking-modal .payment-modal-dismiss:after{content:"›";margin-left:12px;font-size:29px;vertical-align:-2px}
-#dulon-payment-tracking-modal .payment-modal-dismiss:focus-visible,#dulon-payment-tracking-modal .payment-modal-close:focus-visible{outline:3px solid #ffda32;outline-offset:3px}
+#dulon-payment-tracking-modal .payment-modal-card{position:relative;width:min(100%,620px);background:#fff;border-radius:28px;padding:42px 30px 28px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.22);color:#14284b}
+#dulon-payment-tracking-modal .payment-modal-close{position:absolute;right:20px;top:17px;background:transparent;color:#64748b;padding:0;width:30px;height:30px;font-size:31px;line-height:1}
+#dulon-payment-tracking-modal .payment-spinner{width:80px;height:80px;margin:8px auto 28px;border-radius:50%;background:#eaf1ff;display:grid;place-items:center}
+#dulon-payment-tracking-modal .payment-spinner:before{content:"";width:42px;height:42px;border:5px solid #c8d8f5;border-top-color:#2459b7;border-radius:50%;animation:dulonPaymentSpin .9s linear infinite}
+#dulon-payment-tracking-modal.is-approved .payment-spinner:before{content:"✓";display:grid;place-items:center;width:42px;height:42px;border:0;color:#16845d;font-size:44px;font-weight:900;animation:none}
+#dulon-payment-tracking-modal.is-failed .payment-spinner:before{content:"×";display:grid;place-items:center;width:42px;height:42px;border:0;color:#b42318;font-size:48px;font-weight:800;animation:none}
+#dulon-payment-tracking-modal [data-payment-title]{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:0 0 28px;color:#14284b;font-weight:850}
+#dulon-payment-tracking-modal [data-payment-intro]{font-size:clamp(17px,3.4vw,23px);line-height:1.5;margin:0 0 25px;color:#35445a}
+#dulon-payment-tracking-modal [data-payment-detail]{font-size:clamp(15px,3vw,20px);line-height:1.55;margin:0 0 30px;color:#6b7280}
+#dulon-payment-tracking-modal [data-payment-detail]{display:none}
+#dulon-payment-tracking-modal .payment-modal-dismiss{width:100%;min-height:64px;border-radius:14px;background:#2459b7;color:#fff;font-size:19px}
+#dulon-payment-tracking-modal .payment-modal-dismiss:focus-visible,#dulon-payment-tracking-modal .payment-modal-close:focus-visible{outline:3px solid #9dbcf5;outline-offset:3px}
 @keyframes dulonPaymentSpin{to{transform:rotate(360deg)}}
-@media(max-width:480px){#dulon-payment-tracking-modal .payment-modal-card{width:min(100%,430px);padding:23px 17px 21px;border-radius:22px}#dulon-payment-tracking-modal .payment-modal-brand{margin-bottom:18px;font-size:34px}#dulon-payment-tracking-modal .payment-spinner{width:70px;height:70px;margin-bottom:15px}#dulon-payment-tracking-modal.is-approved .payment-spinner{width:92px;height:92px}#dulon-payment-tracking-modal.is-approved .payment-spinner:before{font-size:60px}#dulon-payment-tracking-modal [data-payment-title]{font-size:clamp(19px,5.2vw,25px);padding:10px 13px;margin-bottom:14px}#dulon-payment-tracking-modal [data-payment-intro]{font-size:16px;margin-bottom:18px}#dulon-payment-tracking-modal .payment-modal-dismiss{min-height:53px;font-size:18px}}
+@media(max-width:480px){#dulon-payment-tracking-modal{padding:16px}#dulon-payment-tracking-modal .payment-modal-card{padding:48px 20px 22px;border-radius:25px}#dulon-payment-tracking-modal .payment-spinner{width:76px;height:76px;margin-bottom:26px}#dulon-payment-tracking-modal .payment-modal-dismiss{min-height:60px}}
 @media(prefers-reduced-motion:reduce){#dulon-payment-tracking-modal .payment-spinner:before{animation:none}}
 </style>
 
@@ -8374,13 +8368,12 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
 
 <div id="dulon-payment-tracking-modal" role="dialog" aria-modal="true" aria-labelledby="dulon-payment-modal-title">
  <div class="payment-modal-card">
-  <div class="payment-modal-brand" aria-label="DulonBet"><span class="dulon-word">Dulon</span><span class="bet-word">Bet</span><span class="brand-star" aria-hidden="true">★</span></div>
   <button class="payment-modal-close" type="button" aria-label="Fermer le suivi du paiement">×</button>
   <div class="payment-spinner" aria-hidden="true"></div>
   <h2 id="dulon-payment-modal-title" data-payment-title>Paiement en cours</h2>
   <p data-payment-intro>En attente de confirmation du paiement et du crédit.</p>
   <p data-payment-detail>Demande transmise. Le paiement doit encore être confirmé. Garde ton téléphone à proximité et suis les éventuelles instructions de paiement. Ne relance pas le dépôt.</p>
-  <button class="payment-modal-dismiss" type="button">Fermer</button>
+  <button class="payment-modal-dismiss" type="button">Suivi</button>
  </div>
 </div>
 <script id="dulon-payment-tracking-modal-script">

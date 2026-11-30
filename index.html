@@ -10413,7 +10413,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   return visitorId;
  }
  function cleanParam(value,max){
-  return typeof value==='string'?value.trim().replace(/[<>\\u0000-\\u001f]/g,'').slice(0,max):'';
+  return typeof value==='string'?value.trim().replace(/[<>\u0000-\u001f]/g,'').slice(0,max):'';
  }
  function getAttribution(){
   let saved={};
@@ -10430,9 +10430,9 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
    source=/facebook|fb|meta/.test(normalized)?'Facebook':/instagram/.test(normalized)?'Instagram':/tiktok/.test(normalized)?'TikTok':/google/.test(normalized)?'Google':/whatsapp/.test(normalized)?'WhatsApp':utmSource.slice(0,40);
    saved={source,utm_source:utmSource,utm_medium:utmMedium,utm_campaign:utmCampaign,referrer_host:referrerHost||cleanParam(saved.referrer_host,180)};
    try{localStorage.setItem('dulonbet_traffic_attribution',JSON.stringify(saved));}catch(e){}
-  }else if(referrerHost && !/^(www\\.)?dulonbet\\.com$/i.test(referrerHost)){
-   const host=referrerHost.replace(/^www\\./,'');
-   source=/facebook\\.com$|fb\\.com$|m\\.facebook\\.com$/.test(host)?'Facebook':/instagram\\.com$/.test(host)?'Instagram':/tiktok\\.com$/.test(host)?'TikTok':/google\\./.test(host)?'Google':/whatsapp\\./.test(host)?'WhatsApp':'Autres';
+  }else if(referrerHost && !/^(www\.)?dulonbet\.com$/i.test(referrerHost)){
+   const host=referrerHost.replace(/^www\./,'');
+   source=/facebook\.com$|fb\.com$|m\.facebook\.com$/.test(host)?'Facebook':/instagram\.com$/.test(host)?'Instagram':/tiktok\.com$/.test(host)?'TikTok':/google\./.test(host)?'Google':/whatsapp\./.test(host)?'WhatsApp':'Autres';
    saved={...saved,source,referrer_host:referrerHost};
    try{localStorage.setItem('dulonbet_traffic_attribution',JSON.stringify(saved));}catch(e){}
   }else if(!source){

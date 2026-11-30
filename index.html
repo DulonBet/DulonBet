@@ -6279,6 +6279,7 @@ body.operation-view #dulon-install-banner{display:none!important}
  </div>
  <p class="small visitor-updated" id="visitorUpdatedAt" aria-live="polite">Les statistiques apparaîtront après les premières visites enregistrées.</p>
  <section class="visitor-panel"><h4>Visiteurs par jour — 30 derniers jours</h4><div class="visitor-chart" id="visitorDailyChart"><p class="small">Chargement des statistiques…</p></div></section>
+ <section class="visitor-panel"><h4>Origine des visiteurs — 30 derniers jours</h4><div id="visitorSources"><p class="small">Aucune donnée disponible.</p></div></section>
  <div class="visitor-breakdowns">
   <section class="visitor-panel"><h4>Pays des visiteurs</h4><div id="visitorCountries"><p class="small">Aucune donnée disponible.</p></div></section>
   <section class="visitor-panel"><h4>Appareils utilisés</h4><div id="visitorDevices"><p class="small">Aucune donnée disponible.</p></div></section>
@@ -10411,6 +10412,42 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   }catch(e){return '';}
   return visitorId;
  }
+ function cleanParam(value,max){
+  return typeof value==='string'?value.trim().replace(/[<>\\u0000-\\u001f]/g,'').slice(0,max):'';
+ }
+ function getAttribution(){
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem('dulonbet_traffic_attribution')||'{}')||{};}catch(e){}
+  const params=new URLSearchParams(window.location.search);
+  const utmSource=cleanParam(params.get('utm_source'),100);
+  const utmMedium=cleanParam(params.get('utm_medium'),100);
+  const utmCampaign=cleanParam(params.get('utm_campaign'),120);
+  let referrerHost='';
+  try{if(document.referrer)referrerHost=new URL(document.referrer).hostname.toLowerCase();}catch(e){}
+  let source=cleanParam(saved.source,40)||'';
+  if(utmSource){
+   const normalized=utmSource.toLowerCase();
+   source=/facebook|fb|meta/.test(normalized)?'Facebook':/instagram/.test(normalized)?'Instagram':/tiktok/.test(normalized)?'TikTok':/google/.test(normalized)?'Google':/whatsapp/.test(normalized)?'WhatsApp':utmSource.slice(0,40);
+   saved={source,utm_source:utmSource,utm_medium:utmMedium,utm_campaign:utmCampaign,referrer_host:referrerHost||cleanParam(saved.referrer_host,180)};
+   try{localStorage.setItem('dulonbet_traffic_attribution',JSON.stringify(saved));}catch(e){}
+  }else if(referrerHost && !/^(www\\.)?dulonbet\\.com$/i.test(referrerHost)){
+   const host=referrerHost.replace(/^www\\./,'');
+   source=/facebook\\.com$|fb\\.com$|m\\.facebook\\.com$/.test(host)?'Facebook':/instagram\\.com$/.test(host)?'Instagram':/tiktok\\.com$/.test(host)?'TikTok':/google\\./.test(host)?'Google':/whatsapp\\./.test(host)?'WhatsApp':'Autres';
+   saved={...saved,source,referrer_host:referrerHost};
+   try{localStorage.setItem('dulonbet_traffic_attribution',JSON.stringify(saved));}catch(e){}
+  }else if(!source){
+   source='Accès direct';
+   saved={source};
+   try{localStorage.setItem('dulonbet_traffic_attribution',JSON.stringify(saved));}catch(e){}
+  }
+  return {
+   traffic_source:source||'Non identifié',
+   utm_source:cleanParam(saved.utm_source,100)||null,
+   utm_medium:cleanParam(saved.utm_medium,100)||null,
+   utm_campaign:cleanParam(saved.utm_campaign,120)||null,
+   referrer_host:cleanParam(saved.referrer_host||referrerHost,180)||null
+  };
+ }
  window.dulonbetTrackPageView=function(target){
   if(window.dulonAdminAuthorized)return;
   let page='/';
@@ -10419,7 +10456,8 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   else if(typeof target==='string'&&target.startsWith('/')&&target.length<=180)page=target.split(/[?#]/)[0]||'/';
   if(lastTrackedPage===page)return;lastTrackedPage=page;
   const id=getVisitorId();if(!id)return;
-  fetch(endpoint,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json','apikey':publicKey},body:JSON.stringify({action:'track',visitor_id:id,page_path:page})}).catch(function(){});
+  const attribution=getAttribution();
+  fetch(endpoint,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json','apikey':publicKey},body:JSON.stringify({action:'track',visitor_id:id,page_path:page,...attribution})}).catch(function(){});
  };
  function countryName(code){const names={BJ:'Bénin',TG:'Togo',CI:"Côte d’Ivoire",BF:'Burkina Faso',NE:'Niger',SN:'Sénégal',ML:'Mali',GN:'Guinée',CM:'Cameroun',GA:'Gabon',CD:'RD Congo',CG:'Congo',FR:'France',NG:'Nigeria',GH:'Ghana'};return names[code]||code;}
  function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=String(value);}
@@ -10443,7 +10481,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
    const {data,error}=await client.rpc('dulonbet_visitor_analytics_summary');if(error)throw error;
    if(!data||typeof data!=='object'||!Number.isFinite(Number(data.visitors_today))||!Array.isArray(data.daily))throw new Error(data&&data.error?data.error:'Réponse de statistiques invalide.');
    setText('visitorToday',data.visitors_today??0);setText('visitor7d',data.visitors_7d??0);setText('visitor30d',data.visitors_30d??0);setText('visitorViews30d',data.page_views_30d??0);
-   renderDaily(data.daily||[]);renderRows('visitorCountries',data.countries||[],'country','visitors',countryName);renderRows('visitorDevices',data.devices||[],'device','visitors');renderRows('visitorPages',data.pages||[],'page','views');
+   renderDaily(data.daily||[]);renderRows('visitorSources',data.sources||[],'source','visitors');renderRows('visitorCountries',data.countries||[],'country','visitors',countryName);renderRows('visitorDevices',data.devices||[],'device','visitors');renderRows('visitorPages',data.pages||[],'page','views');
    if(updated){const date=data.updated_at?new Date(data.updated_at):new Date();updated.textContent='Dernière mise à jour : '+date.toLocaleString('fr-FR',{timeZone:'Africa/Porto-Novo'});}
   }catch(error){if(updated)updated.textContent='Impossible de charger les statistiques : '+(error.message||'erreur inconnue');}
   finally{if(button){button.disabled=false;button.textContent='Actualiser';}}

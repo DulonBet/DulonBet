@@ -9940,6 +9940,44 @@ html:not([data-theme="dark"]) body.home-view .home-help-cta{
  background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;cursor:pointer;
  box-shadow:0 6px 15px rgba(185,28,28,.18);
 }
+/* Version compacte pour mobile : fenêtre code incorrect moins haute et moins large. */
+.withdrawal-status-modal.is-rejected .withdrawal-status-card{
+ width:min(100%,360px)!important;
+ padding:20px 18px 16px!important;
+ border-radius:20px!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-symbol{
+ width:60px!important;height:60px!important;margin:0 auto 11px!important;
+ box-shadow:0 5px 13px rgba(185,28,28,.10)!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-symbol span{
+ font-size:42px!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-card h2{
+ margin:0 0 7px!important;font-size:20px!important;line-height:1.2!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-intro{
+ margin:0 auto 7px!important;padding:5px 10px!important;font-size:10px!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-detail{
+ margin:8px 0!important;padding:10px 11px!important;
+ font-size:13px!important;line-height:1.45!important;
+}
+.withdrawal-status-modal.is-rejected .withdrawal-status-close{
+ min-height:43px!important;margin-top:11px!important;
+ padding:9px 12px!important;border-radius:11px!important;font-size:14px!important;
+}
+@media(max-width:420px){
+ .withdrawal-status-modal.is-rejected{padding:14px!important}
+ .withdrawal-status-modal.is-rejected .withdrawal-status-card{
+  width:min(100%,340px)!important;padding:18px 16px 14px!important;
+ }
+ .withdrawal-status-modal.is-rejected .withdrawal-status-symbol{
+  width:54px!important;height:54px!important;margin-bottom:9px!important;
+ }
+ .withdrawal-status-modal.is-rejected .withdrawal-status-card h2{font-size:19px!important}
+ .withdrawal-status-modal.is-rejected .withdrawal-status-detail{font-size:12px!important}
+}
 /* Priorité renforcée : le style code incorrect doit dominer le style générique "échec". */
 .withdrawal-status-modal.is-failed.is-rejected .withdrawal-status-symbol span{
  width:auto!important;height:auto!important;border:0!important;

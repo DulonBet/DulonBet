@@ -6471,7 +6471,7 @@ function showWithdrawalStatus(state, reference='', amount=0, message=''){
  const ref=modal.querySelector('[data-withdrawal-reference]');
  const sum=modal.querySelector('[data-withdrawal-amount]');
  const button=modal.querySelector('[data-withdrawal-close]');
- modal.classList.remove('is-pending','is-approved','is-warning','is-failed');
+ modal.classList.remove('is-pending','is-approved','is-warning','is-failed','is-rejected');
  if(state==='approved'){
   modal.classList.add('is-approved');
   title.textContent='Retrait validé';
@@ -6480,7 +6480,7 @@ function showWithdrawalStatus(state, reference='', amount=0, message=''){
   button.textContent='VALIDÉ';
   button.disabled=false;
  }else if(state==='rejected'){
-  modal.classList.add('is-failed');
+  modal.classList.add('is-failed','is-rejected');
   title.textContent='Code de retrait incorrect';
   intro.textContent='1XBET ne reconnaît pas ce code de retrait.';
   detail.textContent=message||'Vérifie le code reçu depuis 1XBET, puis saisis-le à nouveau.';

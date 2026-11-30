@@ -9940,6 +9940,24 @@ html:not([data-theme="dark"]) body.home-view .home-help-cta{
  background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;cursor:pointer;
  box-shadow:0 6px 15px rgba(185,28,28,.18);
 }
+/* Priorité renforcée : le style code incorrect doit dominer le style générique "échec". */
+.withdrawal-status-modal.is-failed.is-rejected .withdrawal-status-symbol span{
+ width:auto!important;height:auto!important;border:0!important;
+ animation:none!important;color:#b91c1c!important;
+ font-size:54px!important;line-height:1!important;font-weight:800!important;
+ transform:none!important;margin:0!important;
+}
+.withdrawal-status-modal.is-failed.is-rejected .withdrawal-status-symbol span:before{
+ content:"×"!important;color:#b91c1c!important;
+}
+.withdrawal-status-modal.is-failed.is-rejected .withdrawal-status-close{
+ background:linear-gradient(135deg,#991b1b,#dc2626)!important;
+ color:#fff!important;cursor:pointer!important;
+ box-shadow:0 6px 15px rgba(185,28,28,.18)!important;
+}
+.withdrawal-status-modal.is-failed.is-rejected .withdrawal-status-card h2{
+ color:#991b1b!important;
+}
 </style>
 
 <style id="dulonbet-admin-status-action-typography">

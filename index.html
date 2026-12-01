@@ -4113,6 +4113,8 @@ body.operation-view #withdraw .operations-promo strong{
 #dulon-payment-tracking-modal .payment-spinner{width:80px;height:80px;margin:8px auto 28px;border-radius:50%;background:#eaf1ff;display:grid;place-items:center}
 #dulon-payment-tracking-modal .payment-spinner:before{content:"";width:42px;height:42px;border:5px solid #c8d8f5;border-top-color:#2459b7;border-radius:50%;animation:dulonPaymentSpin .9s linear infinite}
 #dulon-payment-tracking-modal.is-credited .payment-spinner{background:#e8f8ef}
+#dulon-payment-tracking-modal.is-failed .payment-spinner{background:#fde8e8}
+#dulon-payment-tracking-modal.is-failed .payment-spinner:before{content:"×";width:42px;height:42px;border:0;border-radius:50%;background:#dc3f4d;color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;animation:none}
 #dulon-payment-tracking-modal.is-credited .payment-spinner:before{content:"✓";width:42px;height:42px;border:0;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;animation:none}
 #dulon-payment-tracking-modal.is-credited .payment-modal-dismiss{background:#15803d}
 #dulon-payment-tracking-modal.is-xbet-failed .payment-modal-card{background:#07172f;color:#fff}

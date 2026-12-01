@@ -6530,7 +6530,7 @@ async function submitTx(e,type){
   const trackingModal=document.getElementById('dulon-payment-tracking-modal');
   const trackingReady=new Promise(resolve=>setTimeout(()=>{
    if(trackingModal){
-    trackingModal.classList.remove('is-approved','is-failed');
+    trackingModal.classList.remove('is-approved','is-credited','is-failed');
     trackingModal.classList.add('is-pending','is-open');
     const trackingTitle=trackingModal.querySelector('[data-payment-title]');
     const trackingIntro=trackingModal.querySelector('[data-payment-intro]');

@@ -4126,6 +4126,51 @@ body.operation-view #withdraw .operations-promo strong{
 @keyframes dulonPaymentSpin{to{transform:rotate(360deg)}}
 @media(max-width:480px){#dulon-payment-tracking-modal{padding:16px}#dulon-payment-tracking-modal .payment-modal-card{padding:48px 20px 22px;border-radius:25px}#dulon-payment-tracking-modal .payment-spinner{width:76px;height:76px;margin-bottom:26px}#dulon-payment-tracking-modal .payment-modal-dismiss{min-height:60px}}
 @media(prefers-reduced-motion:reduce){#dulon-payment-tracking-modal .payment-spinner:before{animation:none}}
+
+</style>
+
+<style id="dulon-payment-not-confirmed-style">
+/* Style dédié au statut d'échec du dépôt uniquement. */
+#dulon-payment-tracking-modal.is-failed .payment-modal-card{
+  background:linear-gradient(145deg,#071a3b 0%,#102d5c 58%,#07162f 100%);
+  color:#f8fafc;
+  border:1px solid rgba(248,113,113,.55);
+  box-shadow:0 24px 80px rgba(2,8,23,.55),0 0 28px rgba(239,68,68,.16);
+}
+#dulon-payment-tracking-modal.is-failed [data-payment-title]{
+  color:#ff555d;
+  white-space:nowrap;
+  font-size:clamp(17px,4.8vw,30px);
+  line-height:1.2;
+  letter-spacing:.15px;
+  margin-bottom:24px;
+}
+#dulon-payment-tracking-modal.is-failed [data-payment-intro]{
+  color:#f8fafc;
+  font-size:clamp(16px,3.8vw,21px);
+}
+#dulon-payment-tracking-modal.is-failed [data-payment-detail]{
+  color:#cbd5e1;
+}
+#dulon-payment-tracking-modal.is-failed .payment-modal-close{
+  color:#cbd5e1;
+}
+#dulon-payment-tracking-modal.is-failed .payment-modal-dismiss{
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 8px 22px rgba(220,38,38,.28);
+}
+#dulon-payment-tracking-modal.is-failed .payment-modal-dismiss:focus-visible,
+#dulon-payment-tracking-modal.is-failed .payment-modal-close:focus-visible{
+  outline-color:#fca5a5;
+}
+@media(max-width:380px){
+  #dulon-payment-tracking-modal.is-failed [data-payment-title]{
+    font-size:16px;
+    letter-spacing:0;
+  }
+}
 </style>
 
 <style id="dulon-mobile-drawer-style">

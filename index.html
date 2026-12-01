@@ -4188,9 +4188,12 @@ body.operation-view #withdraw .operations-promo strong{
 </style>
 
 <style id="dulon-credit-failed-message-style">
-/* Message ID-1XBET non crédité : présentation centrée, rouge et blanche. */
+/* Message ID-1XBET non crédité : titres différenciés et croix rouge cerclée. */
 #dulon-payment-tracking-modal.is-credit-failed .payment-modal-card{background:#fff;color:#111827;text-align:center}
-#dulon-payment-tracking-modal.is-credit-failed [data-payment-title]{color:#dc2626;white-space:pre-line;text-align:center;font-size:clamp(21px,4.8vw,32px);line-height:1.3}
+#dulon-payment-tracking-modal.is-credit-failed .payment-modal-card::before{content:"×";display:grid;place-items:center;width:38px;height:38px;margin:0 auto 18px;border:2px solid #dc2626;border-radius:50%;color:#dc2626;font-size:30px;font-weight:500;line-height:1}
+#dulon-payment-tracking-modal.is-credit-failed [data-payment-title]{color:#111827;white-space:normal;text-align:center;font-size:clamp(21px,4.8vw,32px);line-height:1.3}
+#dulon-payment-tracking-modal.is-credit-failed .credit-failed-confirmed{display:block;color:#15803d}
+#dulon-payment-tracking-modal.is-credit-failed .credit-failed-not-credited{display:block;color:#dc2626}
 #dulon-payment-tracking-modal.is-credit-failed [data-payment-intro],
 #dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{color:#111827;text-align:center;white-space:pre-line}
 #dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{display:block}
@@ -6496,7 +6499,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  }else if(creditFailed){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-failed','is-credit-failed');
-  title.textContent='🔴 PAIEMENT CONFIRMÉ\nID-1XBET NON CRÉDITÉ';
+  title.innerHTML='<span class="credit-failed-confirmed">PAIEMENT CONFIRMÉ</span><span class="credit-failed-not-credited">ID-1XBET NON CRÉDITÉ</span>';
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
   intro.textContent='Votre paiement Mobile Money est confirmé, mais le crédit 1XBET n’a pas abouti.';
   detail.textContent='Veuillez contacter notre service client pour vérification.\n\nMerci pour votre confiance.';

@@ -4130,36 +4130,51 @@ body.operation-view #withdraw .operations-promo strong{
 </style>
 
 <style id="dulon-payment-not-confirmed-style">
-/* Style dédié au statut d'échec du dépôt uniquement. */
+/* Style blanc réservé au statut PAIEMENT NON CONFIRMÉ des dépôts. */
 #dulon-payment-tracking-modal.is-failed .payment-modal-card{
-  background:linear-gradient(145deg,#071a3b 0%,#102d5c 58%,#07162f 100%);
-  color:#f8fafc;
-  border:1px solid rgba(248,113,113,.55);
-  box-shadow:0 24px 80px rgba(2,8,23,.55),0 0 28px rgba(239,68,68,.16);
+  background:#fff;
+  color:#111827;
+  border:1px solid rgba(220,38,38,.28);
+  box-shadow:0 24px 70px rgba(2,8,23,.28);
 }
 #dulon-payment-tracking-modal.is-failed [data-payment-title]{
-  color:#ff555d;
+  color:#dc2626;
+  display:block;
   white-space:nowrap;
   font-size:clamp(17px,4.8vw,30px);
   line-height:1.2;
   letter-spacing:.15px;
-  margin-bottom:24px;
+  margin-bottom:22px;
 }
-#dulon-payment-tracking-modal.is-failed [data-payment-intro]{
-  color:#f8fafc;
+#dulon-payment-tracking-modal.is-failed [data-payment-title]::before{
+  content:"×";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  box-sizing:border-box;
+  margin:0 auto 12px;
+  border:2px solid #dc2626;
+  border-radius:50%;
+  color:#dc2626;
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
+#dulon-payment-tracking-modal.is-failed [data-payment-intro],
+#dulon-payment-tracking-modal.is-failed [data-payment-detail]{
+  color:#111827;
   font-size:clamp(16px,3.8vw,21px);
 }
-#dulon-payment-tracking-modal.is-failed [data-payment-detail]{
-  color:#cbd5e1;
-}
 #dulon-payment-tracking-modal.is-failed .payment-modal-close{
-  color:#cbd5e1;
+  color:#4b5563;
 }
 #dulon-payment-tracking-modal.is-failed .payment-modal-dismiss{
   background:linear-gradient(135deg,#ef4444,#b91c1c);
   color:#fff;
   font-weight:800;
-  box-shadow:0 8px 22px rgba(220,38,38,.28);
+  box-shadow:0 8px 22px rgba(220,38,38,.22);
 }
 #dulon-payment-tracking-modal.is-failed .payment-modal-dismiss:focus-visible,
 #dulon-payment-tracking-modal.is-failed .payment-modal-close:focus-visible{

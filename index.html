@@ -6338,6 +6338,12 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
  else if(box.dataset.paymentReference!==reference)return;
  box.replaceChildren();
  const normalized=String(status||'processing').toLowerCase();
+ if(['xbet_credit_failed','credit_failed','not_credited'].includes(normalized)){
+  const failed=document.createElement('p');
+  failed.textContent='Paiement Mobile Money confirmé, mais le compte 1XBET n’a pas été crédité.';
+  box.appendChild(failed);
+  return;
+ }
  if(normalized==='credited'){
   const done=document.createElement('p');
   done.textContent='Paiement confirmé et compte 1XBET rechargé avec succès.';

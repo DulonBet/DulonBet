@@ -6380,7 +6380,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
   note.textContent='Consultez votre téléphone pour autoriser le paiement Mobile Money.';
   box.appendChild(note);
  }
- if(attempt<1){
+ if(attempt<20){
   const timer=window.setTimeout(async()=>{
    try{
     const result=await callFeexPay('verify',{reference,token});
@@ -6391,7 +6391,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
     // Continue les vérifications automatiques même si un contrôle ponctuel échoue.
     showDepositVerification(box,reference,token,'processing','',attempt+1);
    }
-  },10000);
+  },3000);
   box.dataset.pollTimer=String(timer);
   return;
  }
@@ -6415,19 +6415,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  const xbetCreditFailed=normalized==='xbet_credit_failed';
  const xbetCreditUnknown=normalized==='xbet_credit_unknown';
  const failed=['rejected','failed','failure','cancelled','canceled','expired','declined','refused','unsuccessful','not_paid','payment_failed'].includes(normalized);
- if(attempt===0){
-  if(modal.dataset.paymentTimeout)window.clearTimeout(Number(modal.dataset.paymentTimeout));
-  modal.dataset.paymentFinalized='false';
-  modal.dataset.paymentTimeout=String(window.setTimeout(function(){
-   if(modal.dataset.paymentFinalized==='true'||!modal.classList.contains('is-open'))return;
-   modal.dataset.paymentFinalized='true';
-   modal.classList.remove('is-pending','is-approved');
-   modal.classList.add('is-failed');
-   title.textContent='Paiement non confirmé';
-   intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
-   detail.textContent='Si ton compte a été débité, contacte le support avant de refaire un dépôt.';
-  },15000));
- }
+ if(attempt===0)modal.dataset.paymentFinalized='false';
  modal.classList.remove('is-approved','is-credited','is-failed','is-pending','is-xbet-failed','is-xbet-unknown');
  if(credited){
   modal.dataset.paymentFinalized='true';
@@ -6468,13 +6456,14 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   title.textContent='Paiement non confirmé';
   intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
   detail.textContent='Veuillez réessayer votre dépôt.';
- }else if(attempt>=1){
+ }else if(attempt>=20){
   modal.dataset.paymentFinalized='true';
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-failed');
-  title.textContent='Paiement non confirmé';
-  intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
-  detail.textContent='Veuillez réessayer votre dépôt.';
+  title.textContent='Vérification nécessaire';
+  modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
+  intro.textContent='Le statut du paiement n’a pas pu être confirmé automatiquement.';
+  detail.textContent='Si votre compte a été débité, contactez le support avant de refaire un dépôt.';
  }else{
   modal.classList.add('is-pending');
   title.textContent='Paiement en cours';

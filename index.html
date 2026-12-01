@@ -4187,6 +4187,16 @@ body.operation-view #withdraw .operations-promo strong{
 }
 </style>
 
+<style id="dulon-credit-failed-message-style">
+/* Message ID-1XBET non crédité : présentation centrée, rouge et blanche. */
+#dulon-payment-tracking-modal.is-credit-failed .payment-modal-card{background:#fff;color:#111827;text-align:center}
+#dulon-payment-tracking-modal.is-credit-failed [data-payment-title]{color:#dc2626;white-space:pre-line;text-align:center;font-size:clamp(21px,4.8vw,32px);line-height:1.3}
+#dulon-payment-tracking-modal.is-credit-failed [data-payment-intro],
+#dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{color:#111827;text-align:center;white-space:pre-line}
+#dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{display:block}
+#dulon-payment-tracking-modal.is-credit-failed .payment-modal-dismiss{background:#dc2626;color:#fff}
+</style>
+
 <style id="dulon-mobile-drawer-style">
 .dulon-mobile-menu-open{display:none;background:#2459b7;color:#fff;width:44px;height:44px;flex:0 0 44px;padding:0;border-radius:13px;font-size:23px;line-height:1}
 #dulon-mobile-drawer-backdrop{position:fixed;inset:0;background:rgba(18,39,70,.42);z-index:10000;opacity:0;visibility:hidden;transition:opacity .2s ease}
@@ -6475,7 +6485,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
   },40000));
  }
- modal.classList.remove('is-approved','is-credited','is-failed','is-pending','is-not-confirmed');
+ modal.classList.remove('is-approved','is-credited','is-failed','is-pending','is-not-confirmed','is-credit-failed');
  if(credited){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-credited');
@@ -6485,11 +6495,11 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   detail.textContent='ID-1XBET - CRÉDITÉ';
  }else if(creditFailed){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
-  modal.classList.add('is-failed');
-  title.textContent='PAIEMENT CONFIRMÉ';
+  modal.classList.add('is-failed','is-credit-failed');
+  title.textContent='🔴 PAIEMENT CONFIRMÉ\nID-1XBET NON CRÉDITÉ';
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
-  intro.textContent='Votre paiement Mobile Money a été confirmé, mais votre compte 1XBET n’a pas été crédité.';
-  detail.textContent='ID-1XBET NON CRÉDITÉ. Veuillez contacter le support DulonBet.';
+  intro.textContent='Votre paiement Mobile Money est confirmé, mais le crédit 1XBET n’a pas abouti.';
+  detail.textContent='Veuillez contacter notre service client pour vérification.\n\nMerci pour votre confiance.';
  }else if(failed){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-failed','is-not-confirmed');

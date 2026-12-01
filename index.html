@@ -6410,9 +6410,9 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    modal.dataset.paymentTimedOut='1';
    modal.classList.remove('is-pending','is-approved','is-credited');
    modal.classList.add('is-failed');
-   title.textContent='Vérification nécessaire';
-   intro.textContent='Aucun résultat définitif reçu après 40 secondes.';
-   detail.textContent='Le paiement peut encore être en cours de traitement chez FeexPay. Aucun crédit 1XBET n’est annoncé sans confirmation fiable. Si votre compte Mobile Money a été débité, contactez le support avant toute nouvelle tentative.';
+   title.textContent='PAIEMENT NON CONFIRMÉ';
+   intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
+   detail.textContent='Veuillez réessayer votre dépôt.';
    modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
   },40000));
  }
@@ -6441,10 +6441,10 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  }else if(attempt>=13){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-failed');
-  title.textContent='VÉRIFICATION NÉCESSAIRE';
+  title.textContent='PAIEMENT NON CONFIRMÉ';
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
-  intro.textContent='Aucun résultat définitif reçu après 40 secondes.';
-  detail.textContent='Le paiement peut encore être en cours de traitement chez FeexPay. Si votre compte Mobile Money a été débité, contactez le support DulonBet avant toute nouvelle tentative.';
+  intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
+  detail.textContent='Veuillez réessayer votre dépôt.';
  }else{
   modal.classList.add('is-pending');
   title.textContent='PAIEMENT ENCOURS';
@@ -6488,7 +6488,7 @@ function showWithdrawalStatus(state, reference='', amount=0, message=''){
   button.disabled=false;
  }else if(state==='warning'){
   modal.classList.add('is-warning');
-  title.textContent='Vérification nécessaire';
+  title.textContent='PAIEMENT NON CONFIRMÉ';
   intro.textContent='Le résultat de la validation 1XBET est incertain.';
   detail.textContent=message||'Ne recommence pas le retrait. Contacte l’administrateur en donnant cette référence.';
   button.textContent='COMPRIS';

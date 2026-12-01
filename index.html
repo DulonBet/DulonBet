@@ -6542,34 +6542,17 @@ async function submitTx(e,type){
    box.style.display='block';box.textContent='Saisis un numéro Mobile Money béninois de 10 chiffres commençant par 01.';return;
   }
   if(submit){submit.disabled=true;submit.textContent='Envoi…';}
-  // La demande FeexPay démarre immédiatement, mais la fenêtre de suivi apparaît après 2 secondes.
-  // Le délai concerne uniquement l'affichage et ne confirme pas le paiement.
+  // Un seul tableau de suivi est affiché : celui des statuts du dépôt.
+  // Aucun tableau provisoire en minuscules ni délai artificiel de 2 secondes.
   box.style.display='none';box.dataset.paymentReference='initiating-'+newDulonBetKey();box.textContent='';
-  const trackingModal=document.getElementById('dulon-payment-tracking-modal');
-  const trackingReady=new Promise(resolve=>setTimeout(()=>{
-   if(trackingModal){
-    trackingModal.classList.remove('is-approved','is-failed');
-    trackingModal.classList.add('is-pending','is-open');
-    const trackingTitle=trackingModal.querySelector('[data-payment-title]');
-    const trackingIntro=trackingModal.querySelector('[data-payment-intro]');
-    const trackingDetail=trackingModal.querySelector('[data-payment-detail]');
-    if(trackingTitle)trackingTitle.textContent='Paiement en cours';
-    if(trackingIntro)trackingIntro.textContent='En attente de confirmation du paiement et du crédit.';
-    if(trackingDetail)trackingDetail.textContent='Envoi de la demande au service de paiement. La confirmation dépend de FeexPay et de votre réseau Mobile Money. Ne relance pas le dépôt.';
-   }
-   resolve();
-  },2000));
   try{
    const result=await callFeexPay('initiate',{
     amount_fcfa:amount,xbet_id:xbetId,phone,network:chosen,country,
     idempotency_key:newDulonBetKey()
    });
-   await trackingReady;
    if(!result.reference||!result.token){
-    if(trackingModal){
-     const trackingDetail=trackingModal.querySelector('[data-payment-detail]');
-     if(trackingDetail)trackingDetail.textContent='La réponse de FeexPay ne permet pas encore de vérifier le statut. Si ton compte Mobile Money a été débité, contacte le support. Ne relance pas le dépôt.';
-    }
+    box.style.display='block';
+    box.textContent='La réponse de FeexPay ne permet pas encore de vérifier le statut. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.';
     return;
    }
    try{sessionStorage.setItem('dulonbet-pending-payment',JSON.stringify({reference:result.reference,token:result.token}));}catch(_){}
@@ -6577,11 +6560,8 @@ async function submitTx(e,type){
    f.reset();
   }catch(err){
    console.error('FeexPay initiate:',err);
-   await trackingReady;
-   if(trackingModal){
-    const trackingDetail=trackingModal.querySelector('[data-payment-detail]');
-    if(trackingDetail)trackingDetail.textContent='La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative. Ne relance pas le dépôt.';
-   }
+   box.style.display='block';
+   box.textContent='La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.';
   }finally{
    if(submit){submit.disabled=false;submit.textContent='Payer et recharger';}
   }

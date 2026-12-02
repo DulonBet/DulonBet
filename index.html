@@ -5987,11 +5987,13 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
     <span class="dulon-install-copy"><strong>Installer <em>maintenant</em></strong><small>Accédez plus rapidement à DulonBet&nbsp;!</small></span>
   </button>
   <a id="dulon-share-button" href="https://wa.me/2290149674331" target="_blank" rel="noopener noreferrer" aria-label="Contacter le support DulonBet sur WhatsApp" title="Support DulonBet">
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 11a9 9 0 0 1 18 0"/>
-      <rect x="2" y="11" width="5" height="8" rx="2"/>
-      <rect x="17" y="11" width="5" height="8" rx="2"/>
-      <path d="M19 19a7 7 0 0 1-7 3h-2"/>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="31" height="31" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 16a12 12 0 0 1 24 0"/>
+      <rect x="3" y="15" width="6" height="10" rx="3"/>
+      <rect x="23" y="15" width="6" height="10" rx="3"/>
+      <path d="M26 24a8 8 0 0 1-8 6h-3"/>
+      <path d="M19 3.5h8a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3.5l-3.5 2v-2a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3Z" fill="#e8fbff" stroke="#08aeea" stroke-width="1.5"/>
+      <path d="M20.5 8h5" stroke="#078bd5" stroke-width="1.5"/>
     </svg>
   </a>
 </section>
@@ -10902,4 +10904,28 @@ body.home-view #dulon-install-banner a#dulon-share-button:focus-visible{
   body:not(.operation-view) #dulon-install-banner a#dulon-share-button,
   body.home-view #dulon-install-banner a#dulon-share-button{animation:none!important;transition:none!important}
 }
+</style>
+
+<style id="dulonbet-home-support-modern-v2">
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button,body.home-view #dulon-install-banner a#dulon-share-button{
+position:relative!important;isolation:isolate!important;overflow:visible!important;box-sizing:border-box!important;
+flex:0 0 66px!important;width:66px!important;height:72px!important;min-height:72px!important;max-height:72px!important;
+display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:7px 4px 5px!important;
+border:1.5px solid #42e4ff!important;border-radius:20px!important;background:linear-gradient(145deg,#f7fdff 0%,#d8f5ff 35%,#91d4ff 100%)!important;
+color:#0758c9!important;text-decoration:none!important;box-shadow:0 5px 0 #0751ae,0 8px 15px rgba(0,45,130,.30),0 0 13px rgba(20,203,255,.72),inset 0 2px 2px #fff,inset 0 -3px 7px rgba(0,94,190,.18)!important;
+transition:transform .18s ease,box-shadow .18s ease!important;animation:dulonSupportModernPulseV2 2.5s ease-in-out infinite!important}
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button svg,body.home-view #dulon-install-banner a#dulon-share-button svg{display:block!important;flex:0 0 auto!important;width:32px!important;height:32px!important;filter:drop-shadow(0 2px 3px rgba(0,65,170,.28))!important}
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button::before,body.home-view #dulon-install-banner a#dulon-share-button::before{
+content:"";position:absolute!important;top:5px!important;right:5px!important;width:10px!important;height:10px!important;border-radius:50%!important;
+background:radial-gradient(circle at 35% 30%,#ff9b9b 0%,#ff303b 48%,#c90019 100%)!important;border:1.5px solid #fff!important;
+box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 9px rgba(255,34,54,.85)!important;z-index:2!important}
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button::after,body.home-view #dulon-install-banner a#dulon-share-button::after{
+content:"Support";display:block!important;color:#073b91!important;font-size:11px!important;line-height:1.1!important;font-weight:850!important;letter-spacing:.2px!important;text-shadow:0 1px 0 #fff!important}
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button:active,body.home-view #dulon-install-banner a#dulon-share-button:active{
+transform:translateY(3px)!important;box-shadow:0 2px 0 #0751ae,0 4px 8px rgba(0,45,130,.25),0 0 10px rgba(20,203,255,.6),inset 0 2px 5px rgba(0,94,190,.15)!important}
+body:not(.operation-view) #dulon-install-banner a#dulon-share-button:focus-visible,body.home-view #dulon-install-banner a#dulon-share-button:focus-visible{outline:3px solid #ffcf33!important;outline-offset:3px!important}
+@keyframes dulonSupportModernPulseV2{0%,100%{filter:brightness(1);box-shadow:0 5px 0 #0751ae,0 8px 15px rgba(0,45,130,.30),0 0 10px rgba(20,203,255,.55),inset 0 2px 2px #fff,inset 0 -3px 7px rgba(0,94,190,.18)}50%{filter:brightness(1.04);box-shadow:0 5px 0 #0751ae,0 8px 17px rgba(0,45,130,.32),0 0 18px rgba(20,203,255,.88),inset 0 2px 2px #fff,inset 0 -3px 7px rgba(0,94,190,.18)}}
+@media(max-width:520px){body:not(.operation-view) #dulon-install-banner a#dulon-share-button,body.home-view #dulon-install-banner a#dulon-share-button{flex-basis:64px!important;width:64px!important;height:70px!important;min-height:70px!important;max-height:70px!important}}
+@media(max-width:380px){body:not(.operation-view) #dulon-install-banner a#dulon-share-button,body.home-view #dulon-install-banner a#dulon-share-button{flex-basis:60px!important;width:60px!important;height:68px!important;min-height:68px!important;max-height:68px!important}body:not(.operation-view) #dulon-install-banner a#dulon-share-button svg,body.home-view #dulon-install-banner a#dulon-share-button svg{width:29px!important;height:29px!important}}
+@media(prefers-reduced-motion:reduce){body:not(.operation-view) #dulon-install-banner a#dulon-share-button,body.home-view #dulon-install-banner a#dulon-share-button{animation:none!important;transition:none!important}}
 </style>

@@ -5993,6 +5993,7 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
       <rect x="17" y="11" width="5" height="8" rx="2"/>
       <path d="M19 19a7 7 0 0 1-7 3h-2"/>
     </svg>
+    <span class="dulon-support-red-dot" aria-hidden="true"></span>
   </a>
 </section>
 <style id="dulon-pwa-install-style">
@@ -10821,3 +10822,11 @@ html[data-theme="dark"] #adminOperationsView tbody tr.operation-alert-row .opera
 </style>
 
 
+
+<style id="dulonbet-support-red-blinking-dot">
+#dulon-install-banner a#dulon-share-button{position:relative!important;overflow:visible!important}
+#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{position:absolute!important;top:7px!important;right:7px!important;z-index:8!important;display:block!important;width:12px!important;height:12px!important;min-width:12px!important;border-radius:50%!important;background:#ff182b!important;border:2px solid #fff!important;box-shadow:0 0 0 2px rgba(255,35,55,.18),0 0 9px rgba(255,20,40,.9)!important;pointer-events:none!important;animation:dulonSupportRedBlink 1.15s ease-in-out infinite!important}
+@keyframes dulonSupportRedBlink{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 0 2px rgba(255,35,55,.2),0 0 10px rgba(255,20,40,.95)}50%{opacity:.28;transform:scale(.78);box-shadow:0 0 0 5px rgba(255,35,55,.05),0 0 2px rgba(255,20,40,.25)}}
+@media(max-width:680px){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{top:6px!important;right:5px!important;width:11px!important;height:11px!important;min-width:11px!important}}
+@media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{animation:none!important;opacity:1!important}}
+</style>

@@ -5987,15 +5987,19 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
     <span class="dulon-install-copy"><strong>Installer <em>maintenant</em></strong><small>Accédez plus rapidement à DulonBet&nbsp;!</small></span>
   </button>
   <a id="dulon-share-button" href="https://wa.me/2290149674331" target="_blank" rel="noopener noreferrer" aria-label="Contacter le support DulonBet sur WhatsApp" title="Support DulonBet">
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" width="80" height="80" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 31a20 20 0 0 1 40 0"/>
-      <rect x="9" y="29" width="9" height="17" rx="4.5" fill="white" stroke="white"/>
-      <rect x="46" y="29" width="9" height="17" rx="4.5" fill="white" stroke="white"/>
-      <path d="M50 45c0 8-7 13-16 13h-5" />
-      <rect x="24" y="52" width="9" height="5" rx="2.5" fill="white" stroke="white"/>
-      <path d="M22 20h22a8 8 0 0 1 8 8v3a8 8 0 0 1-8 8H34l-8 5v-5h-4a8 8 0 0 1-8-8v-3a8 8 0 0 1 8-8Z" fill="white" stroke="white" stroke-width="1.5"/>
-      <circle cx="27" cy="29.5" r="1.8" fill="#0648c9" stroke="none"/><circle cx="34" cy="29.5" r="1.8" fill="#0648c9" stroke="none"/><circle cx="41" cy="29.5" r="1.8" fill="#0648c9" stroke="none"/>
-    </svg>
+    <span class="dulon-support-medallion" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 31a21 21 0 0 1 42 0" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="7" y="29" width="11" height="19" rx="5.5" fill="#fff"/>
+        <rect x="46" y="29" width="11" height="19" rx="5.5" fill="#fff"/>
+        <path d="M52 46c0 8-7 13-16 13h-5" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="24" y="55" width="10" height="6" rx="3" fill="#fff"/>
+        <path d="M21 18h23a9 9 0 0 1 9 9v5a9 9 0 0 1-9 9H34l-9 6v-6h-4a9 9 0 0 1-9-9v-5a9 9 0 0 1 9-9Z" fill="#fff"/>
+        <circle cx="26" cy="29.5" r="2" fill="#0648C9"/><circle cx="33" cy="29.5" r="2" fill="#0648C9"/><circle cx="40" cy="29.5" r="2" fill="#0648C9"/>
+      </svg>
+    </span>
+    <span class="dulon-support-alert" aria-hidden="true"></span>
+    <span class="dulon-support-label">Support</span>
   </a>
 </section>
 <style id="dulon-pwa-install-style">
@@ -10958,6 +10962,67 @@ body.home-view #dulon-install-banner a#dulon-share-button:focus-visible{
  #dulon-install-banner a#dulon-share-button svg{left:4px!important;width:74px!important;height:74px!important;padding:14px!important}
  #dulon-install-banner a#dulon-share-button::after{height:31px!important;font-size:15px!important}
  #dulon-install-banner a#dulon-share-button::before{width:15px!important;height:15px!important}
+}
+@media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button{transition:none!important}}
+</style>
+<style id="dulonbet-support-button-layout-fix-v4">
+/* Fix robuste : éléments réels au lieu du texte et de l'icône en pseudo-éléments */
+#dulon-install-banner a#dulon-share-button{
+ position:relative!important;display:block!important;flex:0 0 146px!important;
+ width:146px!important;min-width:146px!important;height:128px!important;
+ min-height:128px!important;max-height:128px!important;box-sizing:border-box!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;box-shadow:none!important;
+ overflow:visible!important;text-decoration:none!important;line-height:normal!important;
+ animation:none!important;
+}
+#dulon-install-banner a#dulon-share-button::before,
+#dulon-install-banner a#dulon-share-button::after{content:none!important;display:none!important}
+#dulon-install-banner a#dulon-share-button .dulon-support-medallion{
+ position:absolute!important;top:0!important;left:23px!important;width:100px!important;height:100px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;border-radius:50%!important;border:2px solid #8af8ff!important;
+ background:radial-gradient(circle at 32% 22%,#1684ff 0%,#0750df 43%,#061b86 100%)!important;
+ box-shadow:0 0 0 4px rgba(0,207,255,.22),0 0 14px 6px rgba(0,207,255,.8),
+ 0 0 30px 9px rgba(0,103,255,.55),inset 0 4px 10px rgba(255,255,255,.42),
+ inset 0 -8px 14px rgba(0,0,75,.55)!important;
+}
+#dulon-install-banner a#dulon-share-button .dulon-support-medallion svg{
+ display:block!important;width:70px!important;height:70px!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,80,.25))!important;
+}
+#dulon-install-banner a#dulon-share-button .dulon-support-alert{
+ position:absolute!important;z-index:4!important;top:1px!important;right:5px!important;
+ width:19px!important;height:19px!important;border-radius:50%!important;
+ border:2px solid #fff!important;
+ background:radial-gradient(circle at 34% 28%,#ffaaaa 0%,#ff3030 38%,#d90016 78%,#9c0011 100%)!important;
+ box-shadow:0 0 10px rgba(255,30,30,.85),inset 0 2px 3px rgba(255,255,255,.65)!important;
+}
+#dulon-install-banner a#dulon-share-button .dulon-support-label{
+ position:absolute!important;z-index:5!important;left:0!important;right:0!important;bottom:0!important;
+ height:45px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;border:1.5px solid #20cfff!important;border-radius:25px!important;
+ background:linear-gradient(180deg,#075eff 0%,#073dcc 58%,#061f9c 100%)!important;
+ color:#fff!important;font-family:inherit!important;font-size:22px!important;font-weight:850!important;
+ line-height:1!important;letter-spacing:.1px!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+ box-shadow:0 5px 0 #042b91,0 7px 14px rgba(0,53,160,.35),0 0 14px rgba(0,196,255,.85),
+ inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,90,.3)!important;
+}
+#dulon-install-banner a#dulon-share-button:active{transform:translateY(3px)!important}
+#dulon-install-banner a#dulon-share-button:active .dulon-support-label{
+ box-shadow:0 2px 0 #042b91,0 3px 7px rgba(0,53,160,.3),0 0 9px rgba(0,196,255,.7),inset 0 2px 3px rgba(255,255,255,.45)!important;
+}
+@media(max-width:680px){
+ #dulon-install-banner{align-items:center!important}
+ #dulon-install-banner a#dulon-share-button{flex-basis:146px!important;width:146px!important;min-width:146px!important;height:128px!important;min-height:128px!important;max-height:128px!important}
+}
+@media(max-width:380px){
+ #dulon-install-banner a#dulon-share-button{flex-basis:124px!important;width:124px!important;min-width:124px!important;height:116px!important;min-height:116px!important;max-height:116px!important}
+ #dulon-install-banner a#dulon-share-button .dulon-support-medallion{left:19px!important;width:86px!important;height:86px!important}
+ #dulon-install-banner a#dulon-share-button .dulon-support-medallion svg{width:61px!important;height:61px!important}
+ #dulon-install-banner a#dulon-share-button .dulon-support-label{height:41px!important;font-size:19px!important}
+ #dulon-install-banner a#dulon-share-button .dulon-support-alert{width:17px!important;height:17px!important}
 }
 @media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button{transition:none!important}}
 </style>

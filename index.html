@@ -10833,3 +10833,76 @@ html[data-theme="dark"] #adminOperationsView tbody tr.operation-alert-row .opera
 @media(max-width:680px){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{top:6px!important;right:5px!important;width:11px!important;height:11px!important;min-width:11px!important}}
 @media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{animation:none!important;opacity:1!important}}
 </style>
+
+<style id="dulonbet-homepage-luminous-colors">
+/* Accueil DulonBet : couleurs plus lumineuses, sans relief ni effet 3D */
+#home-view .operations-brand-mark,
+#home-view .promo-slide,
+#home-view .dulon-operation-card,
+#home-view .networks .network,
+#dulon-install-banner #dulon-install-button,
+header.dulon-header-hd .mark {
+  transition: box-shadow .35s ease, filter .35s ease, border-color .35s ease;
+}
+#home-view .operations-brand-mark {
+  filter: drop-shadow(0 0 9px rgba(38,156,255,.45));
+}
+#home-view .operations-brand-name,
+header.dulon-header-hd .brand-name {
+  text-shadow: 0 0 12px rgba(57,157,255,.38);
+}
+#home-view .promo-slide.hero-slide {
+  border: 1px solid rgba(91,190,255,.65);
+  box-shadow: 0 0 12px rgba(30,133,255,.28), inset 0 0 22px rgba(63,158,255,.12);
+  animation: dulonBlueGlow 4s ease-in-out infinite;
+}
+#home-view .promo-slide.code-slide {
+  border: 1px solid rgba(255,90,105,.62);
+  box-shadow: 0 0 13px rgba(255,36,63,.28), inset 0 0 20px rgba(255,255,255,.08);
+  animation: dulonRedGlow 3.8s ease-in-out infinite;
+}
+#home-view .dulon-operation-card {
+  border-color: rgba(57,139,255,.42)!important;
+  box-shadow: 0 0 12px rgba(27,111,235,.16), inset 0 0 16px rgba(255,255,255,.32);
+}
+#home-view .dulon-deposit-card {
+  box-shadow: 0 0 14px rgba(0,190,255,.24), inset 0 0 16px rgba(0,190,255,.06);
+}
+#home-view .dulon-withdraw-card {
+  box-shadow: 0 0 14px rgba(40,111,255,.22), inset 0 0 16px rgba(40,111,255,.06);
+}
+#home-view .dulon-operation-card button,
+#home-view .promo-next,
+#home-view .promo-line button {
+  filter: brightness(1.08);
+  box-shadow: 0 0 12px rgba(48,151,255,.28);
+}
+#home-view .promo-dot.active {
+  box-shadow: 0 0 10px rgba(36,112,255,.75);
+}
+#dulon-install-banner #dulon-install-button {
+  border-color: #45e8ff;
+  box-shadow: 0 0 12px rgba(0,204,255,.42), 0 0 24px rgba(0,111,255,.24);
+  animation: dulonInstallGlow 3.5s ease-in-out infinite;
+}
+header.dulon-header-hd .mark {
+  box-shadow: 0 0 12px rgba(0,174,255,.48);
+}
+@keyframes dulonBlueGlow {
+  0%,100% { box-shadow: 0 0 10px rgba(30,133,255,.22), inset 0 0 16px rgba(63,158,255,.08); }
+  50% { box-shadow: 0 0 20px rgba(30,160,255,.48), inset 0 0 25px rgba(63,190,255,.16); }
+}
+@keyframes dulonRedGlow {
+  0%,100% { box-shadow: 0 0 9px rgba(255,36,63,.2), inset 0 0 14px rgba(255,255,255,.05); }
+  50% { box-shadow: 0 0 19px rgba(255,36,63,.48), inset 0 0 22px rgba(255,255,255,.12); }
+}
+@keyframes dulonInstallGlow {
+  0%,100% { box-shadow: 0 0 10px rgba(0,204,255,.32), 0 0 18px rgba(0,111,255,.18); }
+  50% { box-shadow: 0 0 19px rgba(0,225,255,.62), 0 0 30px rgba(0,111,255,.34); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home-view .promo-slide.hero-slide,
+  #home-view .promo-slide.code-slide,
+  #dulon-install-banner #dulon-install-button { animation: none!important; }
+}
+</style>

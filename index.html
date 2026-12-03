@@ -6291,7 +6291,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigation administrateur">
   <div class="admin-side-brand"><span class="admin-side-mark">D</span><span class="admin-side-word">DULON<span>BET</span></span></div>
   <div class="admin-side-caption">ESPACE DE GESTION</div>
-  <div class="admin-tabs"><button class="btn-blue" data-admin-tab="operations" type="button">Toutes les opérations</button><button class="btn-light" data-admin-tab="pending" type="button">En attente</button><button class="btn-light" data-admin-tab="approved" type="button">Validées</button><button class="btn-light" data-admin-tab="failed" type="button">Échouées / refusées</button><button class="btn-light" data-admin-tab="stats" type="button">Statistiques</button><button class="btn-light" data-admin-tab="visitors" type="button">Visiteurs</button><button class="btn-light" data-admin-tab="sms" type="button">SMS</button><button class="btn-light" data-admin-tab="users" type="button">Utilisateurs</button></div>
+  <div class="admin-tabs"><button class="btn-blue" data-admin-tab="operations" type="button">Toutes les opérations</button><button class="btn-light" data-admin-tab="pending" type="button">En attente</button><button class="btn-light" data-admin-tab="approved" type="button">Validées</button><button class="btn-light" data-admin-tab="failed" type="button">Échouées / refusées</button><button class="btn-light" data-admin-tab="stats" type="button">Statistiques</button><button class="btn-light" data-admin-tab="visitors" type="button">Visiteurs</button><button class="btn-light" id="adminSmsOpen" type="button">SMS</button><button class="btn-light" data-admin-tab="users" type="button">Utilisateurs</button></div>
   <div class="admin-side-footer"><span class="admin-live-dot"></span> Espace sécurisé</div>
 </aside>
 <button class="admin-sidebar-backdrop" id="adminSidebarBackdrop" type="button" aria-label="Fermer le menu"></button>
@@ -10795,8 +10795,12 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   render();
  }
  document.addEventListener('click',e=>{
-  const tab=e.target.closest('[data-admin-tab="sms"]');
-  if(tab){if(!window.dulonAdminAuthorized){e.preventDefault();return;}init();render();}
+  const tab=e.target.closest('#adminSmsOpen');
+  if(tab){
+   if(!window.dulonAdminAuthorized){e.preventDefault();return;}
+   const page=window.open('sms.html','_blank','noopener');
+   if(!page){alert('Autorise les fenêtres pop-up pour ouvrir la messagerie SMS.');}
+  }
  });
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.dulonAdminAuthorized)render();});
  window.addEventListener('storage',e=>{if([CONTACTS_KEY,DRAFTS_KEY].includes(e.key))render();});

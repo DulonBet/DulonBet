@@ -6291,7 +6291,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigation administrateur">
   <div class="admin-side-brand"><span class="admin-side-mark">D</span><span class="admin-side-word">DULON<span>BET</span></span></div>
   <div class="admin-side-caption">ESPACE DE GESTION</div>
-  <div class="admin-tabs"><button class="btn-blue" data-admin-tab="operations" type="button">Toutes les opérations</button><button class="btn-light" data-admin-tab="pending" type="button">En attente</button><button class="btn-light" data-admin-tab="approved" type="button">Validées</button><button class="btn-light" data-admin-tab="failed" type="button">Échouées / refusées</button><button class="btn-light" data-admin-tab="stats" type="button">Statistiques</button><button class="btn-light" data-admin-tab="visitors" type="button">Visiteurs</button><button class="btn-light" data-admin-tab="users" type="button">Utilisateurs</button></div>
+  <div class="admin-tabs"><button class="btn-blue" data-admin-tab="operations" type="button">Toutes les opérations</button><button class="btn-light" data-admin-tab="pending" type="button">En attente</button><button class="btn-light" data-admin-tab="approved" type="button">Validées</button><button class="btn-light" data-admin-tab="failed" type="button">Échouées / refusées</button><button class="btn-light" data-admin-tab="stats" type="button">Statistiques</button><button class="btn-light" data-admin-tab="visitors" type="button">Visiteurs</button><button class="btn-light" id="adminSmsOpen" type="button">SMS</button><button class="btn-light" data-admin-tab="users" type="button">Utilisateurs</button></div>
   <div class="admin-side-footer"><span class="admin-live-dot"></span> Espace sécurisé</div>
 </aside>
 <button class="admin-sidebar-backdrop" id="adminSidebarBackdrop" type="button" aria-label="Fermer le menu"></button>
@@ -6304,6 +6304,50 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div class="small" id="adminFeedback" role="status"></div><div class="admin-pagination" id="adminPagination" aria-live="polite"></div><div class="admin-operations-table-wrap" tabindex="0" role="region" aria-label="Liste des opérations, défilement horizontal et vertical"><table class="admin-table"><thead><tr><th>Référence / Date</th><th>Opération</th><th>Client / ID 1XBET</th><th>Montant</th><th>Réseau / Pays</th><th>Détails</th><th>Statut / Actions</th></tr></thead><tbody id="adminTxRows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div></div>
 <div hidden="" id="adminUsersView"><h3>Utilisateurs ayant effectué une demande</h3><p class="small">Liste générée à partir des numéros et ID 1XBET présents dans les demandes. Aucun compte client indépendant n'est encore créé.</p><div style="overflow-x:auto"><table><thead><tr><th>ID 1XBET</th><th>Téléphone</th><th>Pays</th><th>Demandes</th><th>Total dépôts</th><th>Total retraits</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></div>
 <div hidden id="adminStatsView"><h3>Statistiques détaillées</h3><div class="admin-stats"><div class="network">Dépôts validés<strong id="statApprovedDeposits">0 F</strong></div><div class="network">Retraits validés<strong id="statApprovedWithdrawals">0 F</strong></div><div class="network">Demandes refusées<strong id="statRejected">0</strong></div></div><p class="small">Les totaux de volume sont calculés uniquement sur les opérations validées.</p></div>
+<div hidden id="adminSmsView" class="dulon-sms-view">
+ <div class="dulon-sms-heading"><div><p class="dulon-sms-eyebrow">MESSAGERIE ADMINISTRATEUR</p><h3>SMS — DulonBet</h3><p class="small">Prépare tes messages pour MTN, Moov et Celtiis.</p></div><span class="dulon-sms-status">Passerelle à connecter</span></div>
+ <div class="dulon-sms-kpis">
+  <div class="dulon-sms-kpi"><span>Contacts enregistrés</span><strong id="dulonSmsContactCount">0</strong></div>
+  <div class="dulon-sms-kpi"><span>Brouillons préparés</span><strong id="dulonSmsDraftCount">0</strong></div>
+  <div class="dulon-sms-kpi"><span>SMS réellement envoyés</span><strong>0</strong></div>
+ </div>
+ <div class="dulon-sms-notice"><strong>Important :</strong> l'espace est créé, mais aucun SMS ne sera envoyé tant qu'une passerelle réelle (par exemple un téléphone Android avec SIM) n'aura pas été connectée. Aucun crédit ou quota gratuit n'est simulé.</div>
+ <div class="dulon-sms-grid">
+  <section class="dulon-sms-card">
+   <h4>Composer un message</h4>
+   <form id="dulonSmsComposer">
+    <label for="dulonSmsNetwork">Réseau GSM</label>
+    <div class="dulon-sms-networks">
+     <label class="dulon-sms-network mtn"><input type="radio" name="dulonSmsNetwork" value="MTN" checked><span class="dulon-sms-logo">MTN</span><b>MTN</b></label>
+     <label class="dulon-sms-network moov"><input type="radio" name="dulonSmsNetwork" value="Moov"><span class="dulon-sms-logo">Moov</span><b>Moov</b></label>
+     <label class="dulon-sms-network celtiis"><input type="radio" name="dulonSmsNetwork" value="Celtiis"><span class="dulon-sms-logo">C</span><b>Celtiis</b></label>
+    </div>
+    <label for="dulonSmsRecipients">Numéro(s) destinataire(s)</label>
+    <textarea id="dulonSmsRecipients" rows="3" placeholder="+229XXXXXXXX&#10;Un numéro par ligne" required></textarea>
+    <p class="dulon-sms-help">Tu peux saisir un ou plusieurs numéros, un par ligne.</p>
+    <label for="dulonSmsMessage">Message</label>
+    <textarea id="dulonSmsMessage" rows="5" maxlength="480" placeholder="Écris ton message ici…" required></textarea>
+    <div class="dulon-sms-counter"><span id="dulonSmsCharCount">0</span>/480 caractères</div>
+    <div class="dulon-sms-actions"><button class="btn-blue" type="submit">Enregistrer comme brouillon</button><button class="btn-light" id="dulonSmsClear" type="button">Effacer</button></div>
+    <p class="dulon-sms-feedback" id="dulonSmsFeedback" aria-live="polite"></p>
+   </form>
+  </section>
+  <section class="dulon-sms-card">
+   <h4>Contacts SMS</h4>
+   <form id="dulonSmsContactForm" class="dulon-sms-contact-form">
+    <label for="dulonSmsContactName">Nom du contact</label><input id="dulonSmsContactName" maxlength="70" placeholder="Nom ou entreprise" required>
+    <label for="dulonSmsContactPhone">Numéro de téléphone</label><input id="dulonSmsContactPhone" type="tel" inputmode="tel" placeholder="+229XXXXXXXX" required>
+    <button class="btn-blue" type="submit">Ajouter le contact</button>
+   </form>
+   <div class="dulon-sms-list-head"><strong>Mes contacts</strong><span id="dulonSmsContactsEmpty">Aucun contact</span></div>
+   <div id="dulonSmsContacts" class="dulon-sms-contacts"></div>
+  </section>
+ </div>
+ <section class="dulon-sms-card dulon-sms-history">
+  <div class="dulon-sms-list-head"><div><h4>Brouillons et historique local</h4><p class="small">Les brouillons sont conservés sur cet appareil uniquement.</p></div><button class="btn-light" id="dulonSmsClearDrafts" type="button">Vider les brouillons</button></div>
+  <div class="dulon-sms-table-wrap"><table><thead><tr><th>Date</th><th>Réseau</th><th>Destinataires</th><th>Message</th><th>État</th></tr></thead><tbody id="dulonSmsDraftRows"><tr><td colspan="5">Aucun brouillon pour le moment.</td></tr></tbody></table></div>
+ </section>
+</div>
 <div hidden id="adminVisitorsView">
  <div class="visitor-heading"><div><h3>Audience de DulonBet</h3><p class="small">Visiteurs estimés et consultations des pages publiques.</p></div><div class="visitor-heading-actions"><button class="btn-light" id="adminVisitorsRefresh" type="button">Actualiser</button><button class="visitor-close" id="adminVisitorsClose" type="button">Fermer</button></div></div>
  <div class="admin-stats visitor-kpis">
@@ -7443,7 +7487,7 @@ function drawUsers(){const m=new Map();rows.filter(r=>!isSilentInvalidWithdrawal
  }
  window.loadDulonAdminDashboard=load;
  if(!window.dulonbetExpiryDashboardRefresh){window.dulonbetExpiryDashboardRefresh=setInterval(()=>{if(document.visibilityState==='visible'&&window.dulonAdminAuthorized)load();},15000);}
- const views={operations:'adminOperationsView',pending:'adminOperationsView',approved:'adminOperationsView',failed:'adminOperationsView',users:'adminUsersView',stats:'adminStatsView',visitors:'adminVisitorsView'};
+ const views={operations:'adminOperationsView',pending:'adminOperationsView',approved:'adminOperationsView',failed:'adminOperationsView',users:'adminUsersView',stats:'adminStatsView',visitors:'adminVisitorsView',sms:'adminSmsView'};
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-admin-tab]');
   if(b){
@@ -10642,6 +10686,128 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   window.addEventListener('resize',attachOperationsScrollbar,{passive:true});
 })();
 </script>
+
+<style id="dulonbet-sms-dashboard-styles">
+#admin .dulon-sms-view{color:#18345c}
+#admin .dulon-sms-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#102d60,#174c91);color:#fff}
+#admin .dulon-sms-heading h3{margin:3px 0 5px;color:#fff;font-size:22px}
+#admin .dulon-sms-heading .small{color:#dceaff!important;margin:0}
+#admin .dulon-sms-eyebrow{margin:0;color:#bcd4f7;font-size:10px;font-weight:900;letter-spacing:1.5px}
+#admin .dulon-sms-status{padding:7px 10px;border:1px solid #f2c46d;border-radius:20px;background:#fff3d9;color:#80520a;font-size:11px;font-weight:800;white-space:nowrap}
+#admin .dulon-sms-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 14px}
+#admin .dulon-sms-kpi{padding:13px;border:1px solid #dce6f2;border-radius:13px;background:#edf4ff}
+#admin .dulon-sms-kpi span{display:block;color:#506783;font-size:11px}
+#admin .dulon-sms-kpi strong{display:block;margin-top:5px;color:#12386c;font-size:24px}
+#admin .dulon-sms-notice{margin:0 0 15px;padding:13px 14px;border:1px solid #f0cf91;border-left:4px solid #e39a22;border-radius:12px;background:#fff4df;color:#704b16;font-size:13px;line-height:1.5}
+#admin .dulon-sms-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px}
+#admin .dulon-sms-card{min-width:0;padding:17px;border:1px solid #dce6f2;border-radius:15px;background:#fff;box-shadow:0 3px 12px rgba(25,55,92,.05)}
+#admin .dulon-sms-card h4{margin:0 0 14px;color:#143768;font-size:17px}
+#admin .dulon-sms-card form{display:flex;flex-direction:column;gap:8px}
+#admin .dulon-sms-card label{color:#294768;font-size:12px;font-weight:750}
+#admin .dulon-sms-card input:not([type=radio]),#admin .dulon-sms-card textarea{width:100%;min-width:0;border:1px solid #cad8eb;border-radius:10px;padding:11px 12px;background:#fff;color:#17365f;font:inherit;font-size:14px}
+#admin .dulon-sms-card textarea{resize:vertical;line-height:1.45}
+#admin .dulon-sms-card input::placeholder,#admin .dulon-sms-card textarea::placeholder{color:#8a9bb5}
+#admin .dulon-sms-networks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 8px}
+#admin .dulon-sms-network{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 5px;border:1px solid #d7e2f1;border-radius:11px;background:#f8fbff;cursor:pointer}
+#admin .dulon-sms-network input{margin:0;accent-color:#2459b7}
+#admin .dulon-sms-network b{font-size:12px}
+#admin .dulon-sms-network .dulon-sms-logo{display:grid;place-items:center;width:45px;height:34px;border-radius:8px;font-size:13px;font-weight:950}
+#admin .dulon-sms-network.mtn .dulon-sms-logo{background:#ffcc00;color:#1b2a40}
+#admin .dulon-sms-network.moov .dulon-sms-logo{background:#17499a;color:#fff}
+#admin .dulon-sms-network.celtiis .dulon-sms-logo{background:#00a995;color:#fff}
+#admin .dulon-sms-help,#admin .dulon-sms-counter{margin:0;color:#73839b;font-size:11px}
+#admin .dulon-sms-counter{text-align:right}
+#admin .dulon-sms-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#admin .dulon-sms-actions button,#admin .dulon-sms-contact-form button{min-height:42px}
+#admin .dulon-sms-feedback{min-height:18px;margin:4px 0 0;color:#12623f;font-size:12px}
+#admin .dulon-sms-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+#admin .dulon-sms-list-head strong{color:#17365f}
+#admin .dulon-sms-list-head span{color:#7a8ba3;font-size:11px}
+#admin .dulon-sms-contacts{display:flex;flex-direction:column;gap:7px;max-height:320px;overflow:auto}
+#admin .dulon-sms-contact{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #e1e9f3;border-radius:10px;background:#f8fbff}
+#admin .dulon-sms-contact div{min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+#admin .dulon-sms-contact strong{color:#1c3e6c;font-size:12px}
+#admin .dulon-sms-contact small{color:#71839d;font-size:11px}
+#admin .dulon-sms-contact button{padding:6px 8px;background:#fff0f0;color:#a52b35;font-size:11px}
+#admin .dulon-sms-history{margin-top:14px}
+#admin .dulon-sms-table-wrap{overflow-x:auto}
+#admin .dulon-sms-table-wrap table{min-width:560px}
+#admin .dulon-sms-table-wrap td{vertical-align:top}
+#admin .dulon-sms-draft-state{display:inline-block;padding:4px 7px;border-radius:8px;background:#fff3d9;color:#80520a;font-size:10px;white-space:nowrap}
+@media(max-width:760px){#admin .dulon-sms-grid{grid-template-columns:1fr}#admin .dulon-sms-heading{align-items:flex-start;flex-direction:column}#admin .dulon-sms-kpi{padding:10px}#admin .dulon-sms-kpi span{font-size:10px}#admin .dulon-sms-kpi strong{font-size:21px}#admin .dulon-sms-card{padding:13px}}
+@media(max-width:380px){#admin .dulon-sms-kpis{gap:6px}#admin .dulon-sms-kpi{padding:8px}#admin .dulon-sms-kpi strong{font-size:19px}#admin .dulon-sms-network .dulon-sms-logo{width:38px}}
+</style>
+<script id="dulonbet-sms-dashboard">
+(function(){
+ const CONTACTS_KEY='dulonbet_sms_contacts_v1';
+ const DRAFTS_KEY='dulonbet_sms_drafts_v1';
+ const $=id=>document.getElementById(id);
+ const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(_){return[]}};
+ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}};
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function render(){
+  if(!window.dulonAdminAuthorized)return;
+  const contacts=read(CONTACTS_KEY),drafts=read(DRAFTS_KEY);
+  $('dulonSmsContactCount').textContent=String(contacts.length);
+  $('dulonSmsDraftCount').textContent=String(drafts.length);
+  $('dulonSmsContactsEmpty').textContent=contacts.length?contacts.length+' contact(s)':'Aucun contact';
+  $('dulonSmsContacts').innerHTML=contacts.length?contacts.map((x,i)=>'<div class="dulon-sms-contact"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.phone)+'</small></div><button type="button" data-sms-delete-contact="'+i+'">Supprimer</button></div>').join(''):'<p class="small">Ajoute ici les numéros que tu utilises régulièrement.</p>';
+  $('dulonSmsDraftRows').innerHTML=drafts.length?drafts.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.network)+'</td><td>'+esc(x.recipients.join(', '))+'</td><td>'+esc(x.message)+'</td><td><span class="dulon-sms-draft-state">Brouillon — non envoyé</span></td></tr>').join(''):'<tr><td colspan="5">Aucun brouillon pour le moment.</td></tr>';
+ }
+ function init(){
+  if(!window.dulonAdminAuthorized)return;
+  const message=$('dulonSmsMessage'),counter=$('dulonSmsCharCount');
+  if(!message||message.dataset.ready==='1')return;
+  message.dataset.ready='1';
+  message.addEventListener('input',()=>counter.textContent=String(message.value.length));
+  $('dulonSmsComposer').addEventListener('submit',e=>{
+   e.preventDefault();
+   if(!window.dulonAdminAuthorized){$('dulonSmsFeedback').textContent='Session administrateur requise.';return;}
+   const recipients=$('dulonSmsRecipients').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+   const invalid=recipients.filter(x=>!/^(?:\+?229)?\d{8}$/.test(x.replace(/[\s-]/g,'')));
+   const text=message.value.trim();
+   if(!recipients.length||invalid.length){$('dulonSmsFeedback').textContent='Vérifie les numéros : utilise des numéros béninois valides.';return;}
+   if(!text){$('dulonSmsFeedback').textContent='Écris un message avant de continuer.';return;}
+   const drafts=read(DRAFTS_KEY);
+   drafts.unshift({date:new Date().toLocaleString('fr-FR',{timeZone:'Africa/Porto-Novo'}),network:document.querySelector('input[name="dulonSmsNetwork"]:checked')?.value||'MTN',recipients:recipients.map(x=>x.replace(/[\s-]/g,'')),message:text});
+   if(!write(DRAFTS_KEY,drafts)){ $('dulonSmsFeedback').textContent='Stockage local indisponible sur cet appareil.';return;}
+   $('dulonSmsFeedback').textContent='Brouillon enregistré. Aucun SMS n’a été envoyé : la passerelle n’est pas encore connectée.';
+   $('dulonSmsRecipients').value='';message.value='';counter.textContent='0';render();
+  });
+  $('dulonSmsClear').addEventListener('click',()=>{$('dulonSmsRecipients').value='';message.value='';counter.textContent='0';$('dulonSmsFeedback').textContent='';});
+  $('dulonSmsContactForm').addEventListener('submit',e=>{
+   e.preventDefault();if(!window.dulonAdminAuthorized)return;
+   const name=$('dulonSmsContactName').value.trim(),phone=$('dulonSmsContactPhone').value.trim().replace(/[\s-]/g,'');
+   if(!name||!/^(?:\+?229)?\d{8}$/.test(phone)){alert('Saisis un nom et un numéro béninois valide.');return;}
+   const contacts=read(CONTACTS_KEY);
+   if(contacts.some(x=>x.phone===phone)){alert('Ce numéro est déjà enregistré.');return;}
+   contacts.push({name,phone});if(!write(CONTACTS_KEY,contacts)){alert('Stockage local indisponible.');return;}
+   $('dulonSmsContactName').value='';$('dulonSmsContactPhone').value='';render();
+  });
+  $('dulonSmsContacts').addEventListener('click',e=>{
+   const b=e.target.closest('[data-sms-delete-contact]');if(!b||!window.dulonAdminAuthorized)return;
+   const contacts=read(CONTACTS_KEY);contacts.splice(Number(b.dataset.smsDeleteContact),1);write(CONTACTS_KEY,contacts);render();
+  });
+  $('dulonSmsClearDrafts').addEventListener('click',()=>{
+   if(!window.dulonAdminAuthorized)return;
+   if(confirm('Supprimer tous les brouillons SMS enregistrés sur cet appareil ?')){write(DRAFTS_KEY,[]);render();}
+  });
+  render();
+ }
+ document.addEventListener('click',e=>{
+  const tab=e.target.closest('#adminSmsOpen');
+  if(tab){
+   if(!window.dulonAdminAuthorized){e.preventDefault();return;}
+   const page=window.open('sms.html','_blank');
+   if(page){try{page.opener=null;}catch(_){}}
+   else{alert('Autorise les fenêtres pop-up pour ouvrir la messagerie SMS.');}
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.dulonAdminAuthorized)render();});
+ window.addEventListener('storage',e=>{if([CONTACTS_KEY,DRAFTS_KEY].includes(e.key))render();});
+})();
+</script>
+
 </body>
 </html>
 

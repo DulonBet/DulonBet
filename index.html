@@ -10798,8 +10798,9 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   const tab=e.target.closest('#adminSmsOpen');
   if(tab){
    if(!window.dulonAdminAuthorized){e.preventDefault();return;}
-   const page=window.open('sms.html','_blank','noopener');
-   if(!page){alert('Autorise les fenêtres pop-up pour ouvrir la messagerie SMS.');}
+   const page=window.open('sms.html','_blank');
+   if(page){try{page.opener=null;}catch(_){}}
+   else{alert('Autorise les fenêtres pop-up pour ouvrir la messagerie SMS.');}
   }
  });
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.dulonAdminAuthorized)render();});

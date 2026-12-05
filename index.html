@@ -6305,8 +6305,8 @@ body.operation-view #dulon-install-banner{display:none!important}
   <form id="affiliateApplicationForm" class="affiliate-apply-form" hidden>
     <label for="affiliateApplicationName">Nom complet</label>
     <input id="affiliateApplicationName" name="display_name" type="text" maxlength="80" autocomplete="name" placeholder="Ton nom et prénoms" required>
-    <label for="affiliateApplicationPhone">Numéro de téléphone</label>
-    <input id="affiliateApplicationPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+229 01 XX XX XX XX" required>
+    <label for="affiliateApplicationEmail">Adresse email</label>
+    <input id="affiliateApplicationEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="nom@exemple.com" required>
     <div class="affiliate-apply-trap" aria-hidden="true"><label for="affiliateApplicationWebsite">Site web</label><input id="affiliateApplicationWebsite" name="website" tabindex="-1" autocomplete="off"></div>
     <button class="affiliate-apply-submit" id="sendAffiliateApplication" type="submit">Envoyer ma demande</button>
     <p id="affiliateApplicationFeedback" role="status" aria-live="polite"></p>
@@ -10727,15 +10727,15 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
    const button=document.getElementById('sendAffiliateApplication');
    const feedback=document.getElementById('affiliateApplicationFeedback');
    const display_name=document.getElementById('affiliateApplicationName').value.trim();
-   const phone=document.getElementById('affiliateApplicationPhone').value.trim();
+   const email=document.getElementById('affiliateApplicationEmail').value.trim().toLowerCase();
    const website=document.getElementById('affiliateApplicationWebsite').value.trim();
-   if(display_name.length<2||!phone){feedback.textContent='Renseigne ton nom et ton numéro de téléphone.';return;}
+   if(display_name.length<2||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){feedback.textContent='Renseigne ton nom et une adresse email valide.';return;}
    button.disabled=true;button.textContent='Envoi en cours…';feedback.textContent='';
    try{
      const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/affiliate-apply',{
        method:'POST',
        headers:{'Content-Type':'application/json','apikey':'sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd'},
-       body:JSON.stringify({display_name,phone,website})
+       body:JSON.stringify({display_name,email,website})
      });
      const result=await response.json().catch(()=>({}));
      if(!response.ok)throw new Error(result.error||'Envoi impossible. Réessaie plus tard.');

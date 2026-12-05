@@ -109,11 +109,11 @@ button,.btn{white-space:normal}
 
 <section id="authPanel" class="card auth-card">
 <h2>Connexion affilié</h2>
-<div id="authMessage" class="note">Connecte-toi avec l’identifiant DB- et le mot de passe reçus par email lors de l’activation.</div>
-<div class="field"><label for="affiliateIdentifier">Identifiant</label><input id="affiliateIdentifier" autocomplete="username" placeholder="DB-XXXXXXXX" required></div>
+<div id="authMessage" class="note">Connecte-toi avec ton adresse email et le mot de passe reçus lors de l’activation.</div>
+<div class="field"><label for="affiliateLoginEmail">Adresse email</label><input id="affiliateLoginEmail" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
 <div class="field"><label for="affiliatePassword">Mot de passe</label><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></div>
 <button id="affiliatePasswordLogin">Se connecter</button>
-<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Connexion de secours par email</summary>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ? Recevoir un lien par email</summary>
 <div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
 </details>
 <div id="emailSentNotice" class="note hidden">Un lien de connexion vient d’être envoyé. Ouvre-le depuis ta boîte email pour accéder à ton espace affilié.</div>
@@ -185,10 +185,10 @@ async function signInEmail(){
  finally{button.disabled=false;button.textContent=original;}
 }
 async function signInWithAffiliateCredentials(){
- const identifier=$("affiliateIdentifier").value.trim().toUpperCase(),password=$("affiliatePassword").value;
- if(!/^DB-[0-9]{8}$/.test(identifier)||!password){notice($("authMessage"),"Saisis ton identifiant DB- et ton mot de passe.","error");return;}
+ const email=normalizeEmail($("affiliateLoginEmail").value),password=$("affiliatePassword").value;
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!password){notice($("authMessage"),"Saisis ton adresse email et ton mot de passe.","error");return;}
  const button=$("affiliatePasswordLogin");button.disabled=true;button.textContent="Connexion…";
- try{const {data,error}=await client.functions.invoke("affiliate-email-access",{body:{action:"login-password",identifier,password}});if(error||data?.error||!data?.session){notice($("authMessage"),data?.error||error?.message||"Connexion impossible.","error");return;}const {data:sessionData,error:setError}=await client.auth.setSession(data.session);if(setError||!sessionData.user){notice($("authMessage"),"Session invalide. Réessaie.","error");return;}await loadAffiliate(sessionData.user);}catch(e){notice($("authMessage"),"Une erreur empêche la connexion. Réessaie.","error");}finally{button.disabled=false;button.textContent="Se connecter";}
+ try{const {data,error}=await client.functions.invoke("affiliate-email-access",{body:{action:"login-password",email,password}});if(error||data?.error||!data?.session){notice($("authMessage"),data?.error||error?.message||"Connexion impossible.","error");return;}const {data:sessionData,error:setError}=await client.auth.setSession(data.session);if(setError||!sessionData.user){notice($("authMessage"),"Session invalide. Réessaie.","error");return;}await loadAffiliate(sessionData.user);}catch(e){notice($("authMessage"),"Une erreur empêche la connexion. Réessaie.","error");}finally{button.disabled=false;button.textContent="Se connecter";}
 }
 async function loadAffiliate(user){
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();

@@ -6137,14 +6137,37 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div aria-hidden="true" class="hero-icon">⇵</div>
 </article>
 <article class="promo-slide code-slide" id="dulon-promo">
-<div>
+<div class="promo-copy">
 <div class="promo-label">CODE PROMO 🎁</div>
 <h2>200 % DE BONUS SUR TON PREMIER DÉPÔT !</h2>
 <p class="promo-exclusive">Profite de ton avantage exclusif avec DulonBet !</p>
 <div class="promo-code-title">TON CODE PROMO :</div>
 <div class="promo-line"><span id="promo-code">FPIMI</span><button onclick="copyPromoCode()" type="button">Copier le code</button></div>
 <p>Utilise FPIMI lors de ton inscription ou de ton premier dépôt.</p>
-</div><div aria-hidden="true" class="promo-ticket">🎁</div>
+</div>
+<div class="promo-tree" aria-hidden="true">
+<svg viewBox="0 0 120 170" role="img" focusable="false">
+<defs>
+<linearGradient id="dulon-tree-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39f58a"/><stop offset=".55" stop-color="#087d48"/><stop offset="1" stop-color="#06452f"/></linearGradient>
+<linearGradient id="dulon-tree-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5ad"/><stop offset="1" stop-color="#e7a51a"/></linearGradient>
+<filter id="dulon-tree-glow"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M60 5 L67 20 L83 21 L71 32 L75 47 L60 39 L45 47 L49 32 L37 21 L53 20 Z" fill="url(#dulon-tree-gold)" filter="url(#dulon-tree-glow)"/>
+<path d="M60 25 L24 72 L42 69 L15 105 L39 100 L8 139 L112 139 L81 100 L105 105 L78 69 L96 72 Z" fill="url(#dulon-tree-green)" stroke="#78ffc0" stroke-width="1.5"/>
+<path d="M53 139 H67 V160 H53 Z" fill="#9b5a2b"/><path d="M48 160 H72" stroke="#e9c18c" stroke-width="4" stroke-linecap="round"/>
+<path d="M33 83 Q60 65 87 83 M23 116 Q60 95 97 116" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+<g filter="url(#dulon-tree-glow)">
+<circle class="dulon-tree-light light-a" cx="51" cy="57" r="4" fill="#ff405b"/>
+<circle class="dulon-tree-light light-b" cx="72" cy="69" r="4" fill="#fff16b"/>
+<circle class="dulon-tree-light light-c" cx="39" cy="88" r="4.2" fill="#53e7ff"/>
+<circle class="dulon-tree-light light-d" cx="80" cy="96" r="4.2" fill="#ff4fc8"/>
+<circle class="dulon-tree-light light-a" cx="55" cy="108" r="4.3" fill="#fff16b"/>
+<circle class="dulon-tree-light light-b" cx="92" cy="121" r="4" fill="#53e7ff"/>
+<circle class="dulon-tree-light light-c" cx="29" cy="125" r="4" fill="#ff405b"/>
+<circle class="dulon-tree-light light-d" cx="67" cy="132" r="4" fill="#ff4fc8"/>
+</g>
+</svg>
+</div>
 </article>
 </div>
 <div class="promo-controls">
@@ -10830,3 +10853,29 @@ html[data-theme="dark"] #adminOperationsView tbody tr.operation-alert-row .opera
 @media(max-width:680px){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{top:6px!important;right:5px!important;width:11px!important;height:11px!important;min-width:11px!important}}
 @media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{animation:none!important;opacity:1!important}}
 </style>
+
+<style id="dulonbet-christmas-promo-tree">
+/* Arbre de Noël lumineux dans l'espace libre de la bannière promo */
+#dulon-promo{gap:10px!important;align-items:center!important}
+#dulon-promo .promo-copy{flex:1 1 auto;min-width:0}
+#dulon-promo .promo-tree{display:flex!important;flex:0 0 clamp(76px,17vw,112px)!important;width:clamp(76px,17vw,112px)!important;align-items:center;justify-content:center;align-self:center;overflow:visible}
+#dulon-promo .promo-tree svg{display:block;width:100%;height:auto;max-height:160px;overflow:visible}
+#dulon-promo .dulon-tree-light{animation:dulonTreeTwinkle 1.25s ease-in-out infinite alternate}
+#dulon-promo .light-a{animation-delay:0s}
+#dulon-promo .light-b{animation-delay:.3s}
+#dulon-promo .light-c{animation-delay:.6s}
+#dulon-promo .light-d{animation-delay:.9s}
+@keyframes dulonTreeTwinkle{0%{opacity:.45;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.8)}}
+@media(max-width:520px){
+ #dulon-promo{gap:5px!important;padding:17px 12px!important}
+ #dulon-promo .promo-tree{display:flex!important;flex-basis:76px!important;width:76px!important;max-width:76px!important}
+ #dulon-promo .promo-tree svg{max-height:142px}
+ #dulon-promo .promo-copy{min-width:0}
+ #dulon-promo h2{font-size:clamp(16px,4.2vw,20px)!important}
+ #dulon-promo .promo-line{gap:6px}
+ #dulon-promo .promo-line span{font-size:18px!important;padding:5px 9px!important}
+ #dulon-promo .promo-line button{font-size:11px!important;padding:7px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){#dulon-promo .dulon-tree-light{animation:none!important;opacity:1!important}}
+</style>
+

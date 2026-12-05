@@ -43,7 +43,6 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 <h2>Connexion affilié par téléphone</h2>
 <div id="authMessage" class="note">Connecte-toi avec ton numéro. Un code de vérification SMS sera envoyé.</div>
 <div id="phoneStep">
-<div class="field"><label for="affiliateName">Nom ou nom commercial (facultatif)</label><input id="affiliateName" autocomplete="name" placeholder="Ton nom"></div>
 <div class="field"><label for="affiliatePhone">Numéro de téléphone</label><input id="affiliatePhone" type="tel" autocomplete="tel" placeholder="+229 01 XX XX XX XX"></div>
 <button id="sendOtp">Recevoir mon code SMS</button>
 </div>
@@ -117,7 +116,7 @@ async function signInPhone(){
  const phone=normalizePhone($('affiliatePhone').value);
  if(!phone){notice($('authMessage'),'Saisis un numéro valide, par exemple +229 01 XX XX XX XX.','error');return;}
  pendingPhone=phone;$('sendOtp').disabled=true;
- const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:true}});
+ const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:false}});
  $('sendOtp').disabled=false;
  if(error){notice($('authMessage'),'Envoi SMS impossible : '+error.message,'error');return;}
  $('phoneStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
@@ -133,10 +132,12 @@ async function verifyPhone(){
  await loadAffiliate(data.user);
 }
 async function loadAffiliate(user){
- const {data,error}=await client.rpc('dulonbet_affiliate_apply',{p_display_name:$('affiliateName').value.trim()||null});
- if(error){notice($('authMessage'),'Impossible de créer ton espace affilié : '+error.message,'error');return;}
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
- if(profileError||!profile){notice($('authMessage'),'Profil affilié introuvable. Réessaie.','error');return;}
+ if(profileError||!profile){
+  await client.auth.signOut();
+  notice($('authMessage'),'Aucun compte affilié ne correspond à ce numéro. Demande à l’administrateur de créer ton accès.','error');
+  return;
+ }
  currentProfile=profile;adminMode=false;show('affiliatePanel');await refreshAffiliate();
 }
 async function refreshAffiliate(){

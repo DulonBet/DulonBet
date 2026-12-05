@@ -6148,29 +6148,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 
 </article>
 </div>
-<div class="promo-tree" aria-hidden="true">
-<svg viewBox="0 0 100 132" focusable="false">
-<defs>
-<linearGradient id="natural-pine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39b96b"/><stop offset=".55" stop-color="#087c45"/><stop offset="1" stop-color="#03452d"/></linearGradient>
-<linearGradient id="natural-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7bd"/><stop offset="1" stop-color="#e4a51a"/></linearGradient>
-<filter id="natural-light-glow"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<path d="M50 3l3.8 7.8 8.6 1.2-6.2 6 1.5 8.6-7.7-4.1-7.7 4.1 1.5-8.6-6.2-6 8.6-1.2z" fill="url(#natural-gold)" stroke="#fff0a0" stroke-width=".8" filter="url(#natural-light-glow)"/>
-<path d="M50 20C44 27 37 34 28 42l10-2-20 18 13-2-20 20h18l-8 12h58l-8-12h18L69 56l13 2-20-18 10 2C63 34 56 27 50 20Z" fill="url(#natural-pine)" stroke="#76d99b" stroke-width="1.2" stroke-linejoin="round"/>
-<path d="M50 32c-8 8-15 12-23 17 12-2 17-5 23-10 6 5 11 8 23 10-8-5-15-9-23-17Zm0 25c-10 9-18 13-27 17 12-1 20-5 27-10 7 5 15 9 27 10-9-4-17-8-27-17Z" fill="none" stroke="#b4edc4" stroke-width="1.3" opacity=".7"/>
-<path d="M46 91h8v14h-8z" fill="#9b5a31"/><path d="M42 105h16" stroke="#e5bd82" stroke-width="3" stroke-linecap="round"/>
-<path d="M31 49c10 8 28 8 38 0M24 72c14 10 38 10 52 0" fill="none" stroke="#f6d77a" stroke-width="1.7" stroke-linecap="round"/>
-<g filter="url(#natural-light-glow)">
-<circle class="dulon-tree-light light-a" cx="40" cy="42" r="2.5" fill="#ff5266"/>
-<circle class="dulon-tree-light light-b" cx="59" cy="48" r="2.6" fill="#fff16b"/>
-<circle class="dulon-tree-light light-c" cx="29" cy="62" r="2.7" fill="#54eaff"/>
-<circle class="dulon-tree-light light-d" cx="69" cy="67" r="2.7" fill="#ff78d2"/>
-<circle class="dulon-tree-light light-a" cx="45" cy="72" r="2.6" fill="#fff16b"/>
-<circle class="dulon-tree-light light-b" cx="56" cy="84" r="2.6" fill="#54eaff"/>
-<circle class="dulon-tree-light light-c" cx="37" cy="84" r="2.4" fill="#ff5266"/>
-</g>
-</svg>
-</div>
+<div class="promo-tree" aria-hidden="true"><img src="https://img.mistjar.com/a/set129/christmas-tree-1024.webp?v=aa720f061d" alt="" loading="eager" decoding="async"></div>
 <div class="promo-controls">
 <button aria-label="Cadre précédent" class="promo-arrow" id="promoPrev" onclick="changePromoSlide(-1)" type="button">‹</button>
 <div class="promo-dots">
@@ -10855,53 +10833,26 @@ html[data-theme="dark"] #adminOperationsView tbody tr.operation-alert-row .opera
 @media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{animation:none!important;opacity:1!important}}
 </style>
 
-<style id="dulonbet-christmas-promo-tree">
-/* Arbre de Noël lumineux dans l'espace libre de la bannière promo */
-#dulon-promo{gap:10px!important;align-items:center!important}
-#dulon-promo .promo-copy{flex:1 1 auto;min-width:0}
-#dulon-promo .promo-tree{display:flex!important;flex:0 0 clamp(76px,17vw,112px)!important;width:clamp(76px,17vw,112px)!important;align-items:center;justify-content:center;align-self:center;overflow:visible}
-#dulon-promo .promo-tree svg{display:block;width:100%;height:auto;max-height:160px;overflow:visible}
-#dulon-promo .dulon-tree-light{animation:dulonTreeTwinkle 1.25s ease-in-out infinite alternate}
-#dulon-promo .light-a{animation-delay:0s}
-#dulon-promo .light-b{animation-delay:.3s}
-#dulon-promo .light-c{animation-delay:.6s}
-#dulon-promo .light-d{animation-delay:.9s}
-@keyframes dulonTreeTwinkle{0%{opacity:.45;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.8)}}
-@media(max-width:520px){
- #dulon-promo{gap:5px!important;padding:17px 12px!important}
- #dulon-promo .promo-tree{display:flex!important;flex-basis:76px!important;width:76px!important;max-width:76px!important}
- #dulon-promo .promo-tree svg{max-height:142px}
- #dulon-promo .promo-copy{min-width:0}
- #dulon-promo h2{font-size:clamp(16px,4.2vw,20px)!important}
- #dulon-promo .promo-line{gap:6px}
- #dulon-promo .promo-line span{font-size:18px!important;padding:5px 9px!important}
- #dulon-promo .promo-line button{font-size:11px!important;padding:7px 8px!important}
-}
-@media(prefers-reduced-motion:reduce){#dulon-promo .dulon-tree-light{animation:none!important;opacity:1!important}}
-</style>
 
 
 
-<style id="dulonbet-christmas-promo-tree-refinement">
-/* Arbre décoratif indépendant du contenu et du changement de diapositive */
+
+
+
+
+<style id="dulonbet-christmas-promo-tree-realistic">
+/* Sapin photographique flottant au-dessus de la bannière, sans modifier ses dimensions */
 #home-view>.promo-carousel{position:relative!important}
 #home-view>.promo-carousel>.promo-tree{
- position:absolute!important;z-index:8!important;top:12px!important;right:14px!important;
- display:flex!important;width:58px!important;height:86px!important;
- align-items:center!important;justify-content:center!important;
+ position:absolute!important;z-index:9!important;top:8px!important;right:12px!important;
+ width:64px!important;height:92px!important;display:block!important;
  pointer-events:none!important;overflow:visible!important;
 }
-#home-view>.promo-carousel>.promo-tree svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
-#home-view>.promo-carousel .dulon-tree-light{animation:dulonTreeTwinkle 1.5s ease-in-out infinite alternate}
-#home-view>.promo-carousel .light-a{animation-delay:0s}
-#home-view>.promo-carousel .light-b{animation-delay:.35s}
-#home-view>.promo-carousel .light-c{animation-delay:.7s}
-#home-view>.promo-carousel .light-d{animation-delay:1.05s}
-@keyframes dulonTreeTwinkle{0%{opacity:.55}100%{opacity:1;filter:brightness(1.7)}}
-@media(max-width:520px){
- #home-view>.promo-carousel>.promo-tree{top:9px!important;right:13px!important;width:48px!important;height:70px!important}
- #home-view>.promo-carousel .promo-slide.code-slide{gap:0!important}
- #home-view>.promo-carousel .promo-slide.code-slide>div:first-child{width:100%!important;min-width:0!important}
+#home-view>.promo-carousel>.promo-tree img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center top!important;
 }
-@media(prefers-reduced-motion:reduce){#home-view>.promo-carousel .dulon-tree-light{animation:none!important;opacity:1!important}}
+@media(max-width:520px){
+ #home-view>.promo-carousel>.promo-tree{top:8px!important;right:11px!important;width:58px!important;height:82px!important}
+}
 </style>

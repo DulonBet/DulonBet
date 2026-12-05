@@ -6499,7 +6499,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  const title=modal.querySelector('[data-payment-title]');
  const intro=modal.querySelector('[data-payment-intro]');
  const detail=modal.querySelector('[data-payment-detail]');
- const normalized=String(status||'processing').trim().toLowerCase().replace(/[\\s-]+/g,'_');
+ const normalized=String(status||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
  const credited=normalized==='credited';
  const confirmed=['approved','successful','success','paid','completed'].includes(normalized);
  const failed=['rejected','failed','failure','cancelled','canceled','expired','declined','refused','unsuccessful','not_paid','payment_failed'].includes(normalized);
@@ -10729,7 +10729,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
    const display_name=document.getElementById('affiliateApplicationName').value.trim();
    const email=document.getElementById('affiliateApplicationEmail').value.trim().toLowerCase();
    const website=document.getElementById('affiliateApplicationWebsite').value.trim();
-   if(display_name.length<2||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){feedback.textContent='Renseigne ton nom et une adresse email valide.';return;}
+   if(display_name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){feedback.textContent='Renseigne ton nom et une adresse email valide.';return;}
    button.disabled=true;button.textContent='Envoi en cours…';feedback.textContent='';
    try{
      const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/affiliate-apply',{

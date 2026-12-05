@@ -356,7 +356,7 @@ begin
 
   return jsonb_build_object('success', true, 'status', 'pending', 'referral_code', v_code);
 end;
-$;
+$func$;
 
 -- One request reserves the affiliate's entire currently available balance atomically.
 create or replace function public.dulonbet_affiliate_request_payout()
@@ -414,7 +414,7 @@ begin
 
   return jsonb_build_object('success', true, 'request_id', v_request_id, 'amount_fcfa', v_amount);
 end;
-$;
+$func$;
 
 create or replace function public.dulonbet_admin_process_affiliate_payout(
   p_request_id uuid,
@@ -456,7 +456,7 @@ begin
 
   return jsonb_build_object('success', true, 'status', p_status);
 end;
-$;
+$func$;
 
 
 create or replace function public.dulonbet_affiliate_update_payout_details(
@@ -488,7 +488,7 @@ begin
   if not found then raise exception 'Profil affilié introuvable'; end if;
   return jsonb_build_object('success', true);
 end;
-$;
+$func$;
 
 create or replace function public.dulonbet_admin_set_affiliate_status(
   p_user_id uuid,
@@ -508,7 +508,7 @@ begin
   if not found then raise exception 'Affilié introuvable'; end if;
   return jsonb_build_object('success', true, 'status', p_status);
 end;
-$;
+$func$;
 
 create or replace function public.dulonbet_admin_update_affiliate_settings(
   p_threshold bigint,
@@ -542,7 +542,7 @@ begin
   where id = true;
   return jsonb_build_object('success', true);
 end;
-$;
+$func$;
 
 -- Prevent clients and affiliates from writing financial records directly.
 alter table public.dulonbet_affiliate_profiles enable row level security;

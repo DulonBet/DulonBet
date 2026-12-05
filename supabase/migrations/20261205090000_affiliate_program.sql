@@ -32,7 +32,17 @@ insert into public.dulonbet_affiliate_settings (id)
 values (true)
 on conflict (id) do nothing;
 
--- A phone is attributed once only. We keep a SHA-256 digest, not the customer's phone number.
+-- Private pepper prevents offline brute-force recovery of low-entropy phone numbers.
+create table if not exists public.dulonbet_affiliate_private_config (
+  id boolean primary key default true check (id),
+  phone_hash_pepper bytea not null default gen_random_bytes(32)
+);
+insert into public.dulonbet_affiliate_private_config (id)
+values (true) on conflict (id) do nothing;
+alter table public.dulonbet_affiliate_private_config enable row level security;
+revoke all on public.dulonbet_affiliate_private_config from anon, authenticated;
+
+-- A phone is attributed once only. We store a keyed digest, not the customer's phone number.
 create table if not exists public.dulonbet_affiliate_referrals (
   id uuid primary key default gen_random_uuid(),
   affiliate_user_id uuid not null references public.dulonbet_affiliate_profiles(user_id),
@@ -84,22 +94,41 @@ create table if not exists public.dulonbet_affiliate_payout_requests (
 create index if not exists dulonbet_affiliate_payouts_affiliate_idx
   on public.dulonbet_affiliate_payout_requests(affiliate_user_id, requested_at desc);
 
+alter table public.dulonbet_affiliate_commissions
+  add column if not exists payout_request_id uuid
+  references public.dulonbet_affiliate_payout_requests(id);
+
 create or replace function public.dulonbet_affiliate_phone_hash(p_phone text)
 returns text
-language sql
-immutable
+language plpgsql
+stable
 strict
+security definer
 set search_path = pg_catalog, public, extensions
-as $$
-  select encode(digest(convert_to(regexp_replace(
-    case
-      when regexp_replace(p_phone, '[^0-9]', '', 'g') like '00229%'
-        then substring(regexp_replace(p_phone, '[^0-9]', '', 'g') from 3)
-      else regexp_replace(p_phone, '[^0-9]', '', 'g')
-    end,
-    '^0', '', 'g'
-  ), 'UTF8'), 'sha256'), 'hex');
-$$;
+as $
+declare
+  v_digits text;
+  v_normalized text;
+  v_pepper bytea;
+begin
+  v_digits := regexp_replace(p_phone, '[^0-9]', '', 'g');
+  if v_digits like '00229%' then
+    v_digits := substring(v_digits from 3);
+  end if;
+  if v_digits like '229%' then
+    v_normalized := v_digits;
+  elsif v_digits like '01%' and length(v_digits) = 10 then
+    v_normalized := '229' || v_digits;
+  else
+    v_normalized := v_digits;
+  end if;
+
+  select phone_hash_pepper into v_pepper
+  from public.dulonbet_affiliate_private_config where id = true;
+
+  return encode(digest(v_pepper || convert_to(v_normalized, 'UTF8'), 'sha256'), 'hex');
+end;
+$;
 
 create or replace function public.dulonbet_affiliate_is_admin()
 returns boolean
@@ -139,6 +168,13 @@ begin
   for update;
 
   if not found then
+    return new;
+  end if;
+
+  if not exists (
+    select 1 from public.dulonbet_affiliate_profiles p
+    where p.user_id = v_referral.affiliate_user_id and p.status = 'active'
+  ) then
     return new;
   end if;
 
@@ -243,6 +279,11 @@ begin
 
   v_hash := public.dulonbet_affiliate_phone_hash(v_tx.phone);
 
+  if v_affiliate.phone_e164 is not null
+    and public.dulonbet_affiliate_phone_hash(v_affiliate.phone_e164) = v_hash then
+    raise exception 'Auto-parrainage interdit';
+  end if;
+
   insert into public.dulonbet_affiliate_referrals (
     affiliate_user_id, phone_hash, phone_last4, source_transaction_reference
   ) values (
@@ -274,6 +315,139 @@ begin
   return jsonb_build_object('success', true, 'already_attributed', v_ref.source_transaction_reference <> v_tx.reference);
 end;
 $$;
+
+
+-- Self-service affiliate application. The profile remains pending until an admin activates it.
+create or replace function public.dulonbet_affiliate_apply(p_display_name text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth, extensions
+as $
+declare
+  v_uid uuid := auth.uid();
+  v_phone text;
+  v_code text;
+  v_profile public.dulonbet_affiliate_profiles%rowtype;
+begin
+  if v_uid is null then raise exception 'Connexion requise'; end if;
+  select phone into v_phone from auth.users where id = v_uid;
+  if v_phone is null or length(regexp_replace(v_phone, '[^0-9]', '', 'g')) < 8 then
+    raise exception 'Un numéro de téléphone vérifié est nécessaire';
+  end if;
+
+  select * into v_profile from public.dulonbet_affiliate_profiles where user_id = v_uid;
+  if found then
+    return jsonb_build_object('success', true, 'status', v_profile.status, 'referral_code', v_profile.referral_code);
+  end if;
+
+  loop
+    v_code := upper(substr(encode(gen_random_bytes(8), 'hex'), 1, 8));
+    exit when not exists (
+      select 1 from public.dulonbet_affiliate_profiles where referral_code = v_code
+    );
+  end loop;
+
+  insert into public.dulonbet_affiliate_profiles(user_id, referral_code, display_name, phone_e164)
+  values (v_uid, v_code, nullif(trim(p_display_name), ''), v_phone);
+
+  return jsonb_build_object('success', true, 'status', 'pending', 'referral_code', v_code);
+end;
+$;
+
+-- One request reserves the affiliate's entire currently available balance atomically.
+create or replace function public.dulonbet_affiliate_request_payout()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $
+declare
+  v_uid uuid := auth.uid();
+  v_profile public.dulonbet_affiliate_profiles%rowtype;
+  v_settings public.dulonbet_affiliate_settings%rowtype;
+  v_amount bigint;
+  v_request_id uuid;
+begin
+  if v_uid is null then raise exception 'Connexion requise'; end if;
+
+  select * into v_profile
+  from public.dulonbet_affiliate_profiles
+  where user_id = v_uid
+  for update;
+
+  if not found or v_profile.status <> 'active' then
+    raise exception 'Compte affilié non actif';
+  end if;
+  if v_profile.payout_phone is null or trim(v_profile.payout_phone) = '' then
+    raise exception 'Ajoute d’abord ton numéro de paiement';
+  end if;
+
+  select * into v_settings from public.dulonbet_affiliate_settings where id = true;
+  select coalesce(sum(commission_fcfa), 0)::bigint into v_amount
+  from public.dulonbet_affiliate_commissions
+  where affiliate_user_id = v_uid and status = 'available'
+  for update;
+
+  if v_amount <= 0 then raise exception 'Aucun gain disponible'; end if;
+  if v_amount < v_settings.minimum_payout_fcfa then
+    raise exception 'Le solde disponible est inférieur au minimum de retrait';
+  end if;
+
+  insert into public.dulonbet_affiliate_payout_requests(
+    affiliate_user_id, amount_fcfa, payout_phone, payout_network
+  ) values (v_uid, v_amount, v_profile.payout_phone, v_profile.payout_network)
+  returning id into v_request_id;
+
+  update public.dulonbet_affiliate_commissions
+  set status = 'requested', payout_request_id = v_request_id
+  where affiliate_user_id = v_uid and status = 'available';
+
+  return jsonb_build_object('success', true, 'request_id', v_request_id, 'amount_fcfa', v_amount);
+end;
+$;
+
+create or replace function public.dulonbet_admin_process_affiliate_payout(
+  p_request_id uuid,
+  p_status text,
+  p_admin_note text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  v_request public.dulonbet_affiliate_payout_requests%rowtype;
+begin
+  if not public.dulonbet_affiliate_is_admin() then raise exception 'Accès administrateur requis'; end if;
+  if p_status not in ('approved','rejected','paid') then raise exception 'Statut invalide'; end if;
+
+  select * into v_request from public.dulonbet_affiliate_payout_requests
+  where id = p_request_id for update;
+  if not found then raise exception 'Demande introuvable'; end if;
+  if v_request.status in ('paid','rejected') then
+    raise exception 'Cette demande a déjà été clôturée';
+  end if;
+
+  update public.dulonbet_affiliate_payout_requests
+  set status = p_status, admin_note = p_admin_note,
+      processed_at = case when p_status in ('paid','rejected') then now() else processed_at end
+  where id = p_request_id;
+
+  if p_status = 'paid' then
+    update public.dulonbet_affiliate_commissions
+    set status = 'paid', paid_at = now()
+    where payout_request_id = p_request_id and status = 'requested';
+  elsif p_status = 'rejected' then
+    update public.dulonbet_affiliate_commissions
+    set status = 'available', payout_request_id = null
+    where payout_request_id = p_request_id and status = 'requested';
+  end if;
+
+  return jsonb_build_object('success', true, 'status', p_status);
+end;
+$;
 
 -- Prevent clients and affiliates from writing financial records directly.
 alter table public.dulonbet_affiliate_profiles enable row level security;
@@ -320,8 +494,14 @@ grant select on public.dulonbet_affiliate_payout_requests to authenticated;
 grant select on public.dulonbet_affiliate_settings to authenticated;
 
 revoke all on function public.dulonbet_attach_affiliate_referral(text,text) from public, anon, authenticated;
+revoke all on function public.dulonbet_affiliate_apply(text) from public, anon;
+revoke all on function public.dulonbet_affiliate_request_payout() from public, anon;
+revoke all on function public.dulonbet_admin_process_affiliate_payout(uuid,text,text) from public, anon;
 revoke all on function public.dulonbet_affiliate_phone_hash(text) from public, anon, authenticated;
 revoke all on function public.dulonbet_affiliate_create_commission() from public, anon, authenticated;
 
 grant execute on function public.dulonbet_attach_affiliate_referral(text,text) to service_role;
+grant execute on function public.dulonbet_affiliate_apply(text) to authenticated;
+grant execute on function public.dulonbet_affiliate_request_payout() to authenticated;
+grant execute on function public.dulonbet_admin_process_affiliate_payout(uuid,text,text) to authenticated;
 grant execute on function public.dulonbet_affiliate_phone_hash(text) to service_role;

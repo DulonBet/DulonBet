@@ -21,8 +21,11 @@
       #dulonAdminNotificationBar{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 0 12px;position:relative;z-index:20}
       #dulonAdminNotificationButton{display:inline-flex;align-items:center;gap:8px;background:#102d60;color:#fff;border:1px solid #2d5c9b;border-radius:11px;padding:10px 14px;font-size:13px;font-weight:750;min-height:42px}
       #dulonAdminNotificationCount{display:none;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:#e11d48;color:#fff;font-size:11px;font-weight:900}
-      #dulonAdminNotificationPanel{display:none;position:absolute;right:0;top:49px;width:min(390px,calc(100vw - 34px));max-height:65vh;overflow:auto;background:#fff;border:1px solid #d8e2f0;border-radius:14px;box-shadow:0 14px 40px rgba(8,25,55,.2);color:#172b4d}
-      #dulonAdminNotificationPanel.open{display:block}
+      #dulonAdminNotificationPanel{display:none;position:fixed;right:max(12px,env(safe-area-inset-right));top:max(82px,calc(env(safe-area-inset-top) + 72px));width:min(420px,calc(100vw - 24px));height:min(620px,calc(100dvh - 100px - env(safe-area-inset-top)));max-height:calc(100dvh - 100px - env(safe-area-inset-top));overflow:hidden;background:#fff;border:1px solid #d8e2f0;border-radius:14px;box-shadow:0 14px 40px rgba(8,25,55,.24);color:#172b4d;z-index:2147483000;display:none;flex-direction:column}
+      #dulonAdminNotificationPanel.open{display:flex}
+      #dulonAdminNotificationPanel .dulon-admin-notif-head{flex:0 0 auto}
+      #dulonAdminNotificationList{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+      @media(max-width:520px){#dulonAdminNotificationPanel{left:12px;right:12px;top:max(72px,calc(env(safe-area-inset-top) + 64px));width:auto;height:calc(100dvh - 88px - env(safe-area-inset-top));max-height:calc(100dvh - 88px - env(safe-area-inset-top));border-radius:12px}}
       .dulon-admin-notif-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #e6edf6;font-weight:850}
       .dulon-admin-notif-actions{display:flex;gap:6px;align-items:center}
       .dulon-admin-notif-actions button{padding:6px 8px;font-size:11px;background:#eef3fa;color:#17365f;border-radius:8px}
@@ -57,6 +60,8 @@
         <div id="dulonAdminNotificationList"><p style="padding:14px;margin:0;font-size:12px;color:#64748b">Chargement…</p></div>
       </div>`;
     heading.insertAdjacentElement('afterend', bar);
+    const notificationPanel = $('dulonAdminNotificationPanel');
+    if (notificationPanel) document.body.appendChild(notificationPanel);
     const setup = document.createElement('div');
     setup.id = 'dulonAdminNotificationSetup';
     setup.innerHTML = '<span id="dulonAdminNotificationStatus">Alertes sonores et Push</span><button type="button" id="dulonAdminEnableAlerts">Activer les alertes sur ce téléphone</button>';
@@ -70,7 +75,8 @@
     $('dulonAdminMarkAllRead').addEventListener('click', markAllRead);
     $('dulonAdminEnableAlerts').addEventListener('click', enableAlerts);
     document.addEventListener('click', (event) => {
-      if (!bar.contains(event.target)) closePanel();
+      const panel = $('dulonAdminNotificationPanel');
+      if (!bar.contains(event.target) && !(panel && panel.contains(event.target))) closePanel();
     });
   }
   function closePanel() {

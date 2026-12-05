@@ -282,6 +282,7 @@ async function saveSettings(){
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
 $('sendOtp').addEventListener('click',signInEmail);
+$('affiliatePasswordLogin').addEventListener('click',signInWithAffiliateCredentials);
 $('affiliateEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInEmail();}});
 
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});

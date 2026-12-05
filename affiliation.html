@@ -112,7 +112,7 @@ button,.btn{white-space:normal}
 <div id="authMessage" class="note">Connecte-toi avec ton adresse email et le mot de passe reçus lors de l’activation.</div>
 <div class="field"><label for="affiliateLoginEmail">Adresse email</label><input id="affiliateLoginEmail" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
 <div class="field"><label for="affiliatePassword">Mot de passe</label><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></div>
-<button id="affiliatePasswordLogin" type="button">Se connecter</button>
+<button id="affiliatePasswordLogin" type="button" onclick="document.getElementById('authMessage').textContent='Connexion en cours…';">Se connecter</button>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ? Recevoir un lien par email</summary>
 <div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
 </details>
@@ -304,16 +304,27 @@ $('savePayoutDetails').addEventListener('click',savePayoutDetails);
 $('requestPayout').addEventListener('click',requestPayout);
 $('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('referralLink').value);$('shareMessage').textContent='Lien copié. Partage-le à tes contacts.';}catch(_){$('referralLink').select();$('shareMessage').textContent='Sélectionne et copie le lien.';}});
 $('shareLink').addEventListener('click',async()=>{const url=$('referralLink').value;try{if(navigator.share)await navigator.share({title:'DulonBet',text:'Utilise mon lien de parrainage DulonBet :',url});else{await navigator.clipboard.writeText(url);$('shareMessage').textContent='Lien copié.';}}catch(_){}});
-(async()=>{
- const {data:{session}}=await client.auth.getSession();
- if(session?.user){
-  const {data:isAdmin}=await client.rpc('dulonbet_affiliate_is_admin');
-  if(isAdmin){show('authPanel');notice($('authMessage'),'Ce compte est administrateur. Utilise le menu AFFILIATION du tableau de bord.','error');return;}
-  const {data:profile}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
-  if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}
-  else show('authPanel');
- }else show('authPanel');
-})();
+async function initializeAffiliatePage(){
+ try{
+  if(!client){show('authPanel');notice($('authMessage'),'Le service de connexion ne se charge pas. Vérifie ta connexion Internet puis actualise la page.','error');return;}
+  const {data:{session},error}=await client.auth.getSession();
+  if(error)throw error;
+  if(session?.user){
+   const {data:isAdmin,error:adminError}=await client.rpc('dulonbet_affiliate_is_admin');
+   if(adminError)console.warn('Vérification administrateur:',adminError);
+   if(isAdmin){show('authPanel');notice($('authMessage'),'Ce compte est administrateur. Utilise le menu AFFILIATION du tableau de bord.','error');return;}
+   const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
+   if(profileError)throw profileError;
+   if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}
+   else show('authPanel');
+  }else show('authPanel');
+ }catch(e){
+  console.error('Initialisation espace affilié:',e);
+  show('authPanel');
+  notice($('authMessage'),'La page de connexion rencontre une erreur : '+(e?.message||'actualise la page puis réessaie.'),'error');
+ }
+}
+initializeAffiliatePage();
 })();
 </script>
 </body>

@@ -100,6 +100,10 @@ button,.btn{white-space:normal}
  button:hover,.btn:hover{filter:none}
 }
 
+
+/* Keep affiliate management actions on one line; the table can scroll horizontally on phones. */
+.affiliate-actions{display:flex;flex-wrap:nowrap!important;align-items:center;gap:6px;white-space:nowrap;min-width:300px}
+.affiliate-actions button{flex:0 0 auto!important;min-height:38px;padding:8px 10px;font-size:12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -266,12 +270,13 @@ async function refreshAdmin(){
  $('adminDue').textContent=money(commissions.filter(x=>['available','requested'].includes(x.status)).reduce((n,x)=>n+Number(x.commission_fcfa),0));
  $('adminReferralRows').innerHTML=referrals.length?referrals.map(x=>'<tr><td>'+new Date(x.attributed_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.email||x.affiliate_user_id.slice(0,8))+'<br><small>'+esc(x.dulonbet_affiliate_profiles?.referral_code||'')+'</small></td><td>•••• '+esc(x.phone_last4||'----')+'</td><td>'+(x.first_qualified_deposit_at?new Date(x.first_qualified_deposit_at).toLocaleDateString('fr-FR'):'Pas encore')+'</td></tr>').join(''):'<tr><td colspan="4">Aucun filleul.</td></tr>';
  $('adminCommissionRows').innerHTML=commissions.length?commissions.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.email||x.affiliate_user_id.slice(0,8))+'</td><td>'+esc(x.commission_type)+'</td><td>'+esc(x.operation_type)+' · '+money(x.transaction_amount_fcfa)+'</td><td><b>'+money(x.commission_fcfa)+'</b></td><td>'+esc(x.status)+'</td></tr>').join(''):'<tr><td colspan="6">Aucune commission.</td></tr>';
- $('adminAffiliateRows').innerHTML=affiliates.length?affiliates.map(x=>'<tr><td>'+esc(x.display_name||x.email||x.user_id.slice(0,8))+'<br><small>'+esc(x.email||'Email à renseigner')+'</small>'+(x.email?'':'<div class="row" style="margin-top:6px"><input type="email" data-affiliate-email-input="'+x.user_id+'" placeholder="Adresse email"><button data-set-affiliate-email="'+x.user_id+'">Enregistrer email</button></div>')+'</td><td><b>'+esc(x.referral_code)+'</b></td><td>'+esc(x.payout_phone||'—')+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='active'?'green':x.status==='suspended'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status!=='active'?'<button data-affiliate-status="active" data-user="'+x.user_id+'">Activer</button>':'')+(x.status!=='suspended'?'<button class="red" data-affiliate-status="suspended" data-user="'+x.user_id+'">Suspendre</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="5">Aucun affilié.</td></tr>';
+ $('adminAffiliateRows').innerHTML=affiliates.length?affiliates.map(x=>'<tr><td>'+esc(x.display_name||x.email||x.user_id.slice(0,8))+'<br><small>'+esc(x.email||'Email à renseigner')+'</small>'+(x.email?'':'<div class="row" style="margin-top:6px"><input type="email" data-affiliate-email-input="'+x.user_id+'" placeholder="Adresse email"><button data-set-affiliate-email="'+x.user_id+'">Enregistrer email</button></div>')+'</td><td><b>'+esc(x.referral_code)+'</b></td><td>'+esc(x.payout_phone||'—')+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='active'?'green':(x.status==='suspended'||x.status==='deleted')?'red':'gold')+'">'+(x.status==='deleted'?'Supprimé':esc(x.status))+'</span></td><td><div class="actions affiliate-actions">'+(x.status!=='deleted'?(x.status!=='active'?'<button data-affiliate-status="active" data-user="'+x.user_id+'">Activer</button>':'')+(x.status!=='suspended'?'<button class="red" data-affiliate-status="suspended" data-user="'+x.user_id+'">Suspendre</button>':'')+'<button class="red" data-affiliate-status="deleted" data-user="'+x.user_id+'">Supprimer</button>':'—')+'</div></td></tr>').join(''):'<tr><td colspan="5">Aucun affilié.</td></tr>';
  $('adminPaymentRows').innerHTML=payouts.length?payouts.map(x=>'<tr><td>'+new Date(x.requested_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.email||x.affiliate_user_id.slice(0,8))+'</td><td><b>'+money(x.amount_fcfa)+'</b></td><td>'+esc(x.payout_phone)+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='paid'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status==='pending'?'<button data-payment-status="approved" data-id="'+x.id+'">Approuver</button>':'')+(x.status==='pending'||x.status==='approved'?'<button data-payment-status="paid" data-id="'+x.id+'">Marquer payé</button><button class="red" data-payment-status="rejected" data-id="'+x.id+'">Refuser</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="6">Aucune demande.</td></tr>';
  if(settings){$('sThreshold').value=settings.first_deposit_threshold_fcfa;$('sBonusBelow').value=settings.first_deposit_bonus_below_fcfa;$('sBonusFrom').value=settings.first_deposit_bonus_from_fcfa;$('sDepositRate').value=Number(settings.subsequent_deposit_rate)*100;$('sWithdrawalRate').value=Number(settings.withdrawal_rate)*100;$('sMinPayout').value=settings.minimum_payout_fcfa;}
 }
 async function adminAction(button){
  const user=button.dataset.user, status=button.dataset.affiliateStatus;
+ if(status==='deleted'&&!confirm('Supprimer cet affilié de la gestion ? Son compte sera désactivé. Les filleuls, commissions et paiements déjà enregistrés seront conservés. La suppression sera refusée si un solde ou un paiement reste à traiter.'))return;
  button.disabled=true;
  if(status==='active'){
   const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'activate',user_id:user}});
@@ -280,7 +285,7 @@ async function adminAction(button){
  }else{
   const {error}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:user,p_status:status});
   if(error){button.disabled=false;notice($('adminMessage'),error.message,'error');return;}
-  notice($('adminMessage'),'Compte affilié suspendu.','success');
+  notice($('adminMessage'),status==='deleted'?'Affilié supprimé de la gestion. Son historique financier est conservé.':'Compte affilié suspendu.','success');
  }
  await refreshAdmin();
 }

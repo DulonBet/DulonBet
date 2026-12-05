@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091f49">
+  <title>Candidature affilié | DulonBet</title>
+  <link rel="icon" href="/icons/dulonbet-google.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:22px 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#173f7b 0%,#0b2857 42%,#061735 100%);color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .page{width:100%;max-width:470px}
+    .brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 22px;color:#fff;font-size:22px;font-weight:900;letter-spacing:.4px}
+    .brand img{width:38px;height:38px;object-fit:contain}
+    .brand span{color:#ff4655}
+    .card{width:100%;padding:25px;border:1px solid rgba(190,215,255,.28);border-radius:20px;background:linear-gradient(135deg,#12366f 0%,#0c2857 58%,#091f49 100%);text-align:center;box-shadow:none}
+    h1{margin:0 0 8px;color:#ff4655;font-size:21px;line-height:1.3}
+    .intro{margin:0 0 21px;color:#dce8ff;font-size:13px;line-height:1.5}
+    form{display:grid;gap:10px;text-align:left}
+    label{color:#e8f0ff;font-size:13px;font-weight:750}
+    input{width:100%;min-height:48px;padding:12px;border:1px solid #b9c9e3;border-radius:10px;background:#fff;color:#14284b;font:inherit;font-size:14px}
+    input:focus{outline:2px solid #60a5fa;outline-offset:1px}
+    button,.back{width:100%;min-height:45px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:linear-gradient(180deg,#fff,#eaf2ff);color:#12366f;font-size:13px;font-weight:850;text-decoration:none;cursor:pointer}
+    button{margin-top:5px;background:#60a5fa;color:#092653}
+    button:disabled{opacity:.7;cursor:wait}
+    #feedback{min-height:18px;margin:3px 0 0;color:#fff;font-size:13px;line-height:1.45;text-align:center}
+    .back{margin-top:12px;border:1px solid rgba(220,232,255,.3);background:transparent;color:#dce8ff}
+    .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+    @media(max-width:520px){body{padding:16px 13px}.card{padding:21px 16px}h1{font-size:19px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand"><img src="/icons/dulonbet-google.svg" alt=""><div>DULON<span>BET</span></div></div>
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">Devenir affilié DulonBet</h1>
+      <p class="intro">Remplis le formulaire ci-dessous pour envoyer ta demande. Notre équipe l’examinera et te contactera par email.</p>
+      <form id="affiliateApplicationForm">
+        <label for="affiliateApplicationName">Nom complet</label>
+        <input id="affiliateApplicationName" name="display_name" type="text" maxlength="80" autocomplete="name" placeholder="Ton nom et prénoms" required>
+        <label for="affiliateApplicationEmail">Adresse email</label>
+        <input id="affiliateApplicationEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="nom@exemple.com" required>
+        <div class="trap" aria-hidden="true"><label for="affiliateApplicationWebsite">Site web</label><input id="affiliateApplicationWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <button id="sendAffiliateApplication" type="submit">Envoyer ma demande</button>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <a class="back" href="/">Retour au site DulonBet</a>
+    </section>
+  </main>
+  <script>
+  (function(){
+    const form=document.getElementById('affiliateApplicationForm');
+    const button=document.getElementById('sendAffiliateApplication');
+    const feedback=document.getElementById('feedback');
+    form.addEventListener('submit',async function(e){
+      e.preventDefault();
+      const display_name=document.getElementById('affiliateApplicationName').value.trim();
+      const email=document.getElementById('affiliateApplicationEmail').value.trim().toLowerCase();
+      const website=document.getElementById('affiliateApplicationWebsite').value.trim();
+      if(display_name.length<2||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+        feedback.textContent='Renseigne ton nom et une adresse email valide.';
+        return;
+      }
+      button.disabled=true;
+      button.textContent='Envoi en cours…';
+      feedback.textContent='';
+      try{
+        const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/affiliate-apply',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','apikey':'sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd'},
+          body:JSON.stringify({display_name,email,website})
+        });
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(result.error||'Envoi impossible. Réessaie plus tard.');
+        feedback.textContent=result.message||'Ta demande a bien été envoyée.';
+        feedback.style.color='#b9f6d0';
+        form.reset();
+      }catch(err){
+        feedback.textContent=err.message||'Une erreur est survenue. Réessaie.';
+        feedback.style.color='#ffd2d2';
+      }finally{
+        button.disabled=false;
+        button.textContent='Envoyer ma demande';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -5972,7 +5972,7 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
 .affiliate-apply-card{position:relative;display:block;box-sizing:border-box;width:100%;max-width:470px;margin:10px auto 10px;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#12366f 0%,#0c2857 58%,#091f49 100%);color:#fff;text-align:center;box-shadow:none;overflow:hidden}
 .affiliate-apply-card:before{display:none}
 .affiliate-apply-heading{font-size:15px;font-weight:800;line-height:1.35;letter-spacing:.1px;color:#ff4655!important}.affiliate-apply-card>p{margin:6px auto 11px;color:#dce8ff;font-size:12.5px;line-height:1.45;max-width:440px}
-.affiliate-apply-open,.affiliate-apply-submit{width:100%;min-height:42px;border-radius:10px;background:linear-gradient(180deg,#fff,#eaf2ff);color:#12366f;font-weight:850;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.affiliate-apply-open,.affiliate-apply-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;border-radius:10px;background:linear-gradient(180deg,#fff,#eaf2ff);color:#12366f;font-weight:850;font-size:13px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .affiliate-apply-form{display:grid;gap:9px;margin-top:13px}.affiliate-apply-form[hidden]{display:none}.affiliate-apply-form label{font-size:13px;font-weight:750;color:#e8f0ff}
 .affiliate-apply-form input{width:100%;min-height:47px;padding:12px;border-radius:10px;border:1px solid #b9c9e3;background:#fff;color:#14284b;font:inherit}
 .affiliate-apply-submit{background:#60a5fa;color:#092653}.affiliate-apply-form #affiliateApplicationFeedback{margin:2px 0 0;font-size:13px;line-height:1.4;color:#fff}
@@ -6302,16 +6302,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div class="affiliate-apply-card">
   <div class="affiliate-apply-heading">Tu souhaites gagner des commissions avec DulonBet ?</div>
   <p>Recommande DulonBet à tes proches et<br>gagne des commissions sur leurs opérations<br>éligibles. <strong>Envoie ta demande pour devenir affilié.</strong></p>
-  <button class="affiliate-apply-open" id="showAffiliateApplication" type="button">DEVENIR AFFILIÉ</button>
-  <form id="affiliateApplicationForm" class="affiliate-apply-form" hidden>
-    <label for="affiliateApplicationName">Nom complet</label>
-    <input id="affiliateApplicationName" name="display_name" type="text" maxlength="80" autocomplete="name" placeholder="Ton nom et prénoms" required>
-    <label for="affiliateApplicationEmail">Adresse email</label>
-    <input id="affiliateApplicationEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="nom@exemple.com" required>
-    <div class="affiliate-apply-trap" aria-hidden="true"><label for="affiliateApplicationWebsite">Site web</label><input id="affiliateApplicationWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-    <button class="affiliate-apply-submit" id="sendAffiliateApplication" type="submit">Envoyer ma demande</button>
-    <p id="affiliateApplicationFeedback" role="status" aria-live="polite"></p>
-  </form>
+  <a class="affiliate-apply-open" href="/candidature-affiliation.html">DEVENIR AFFILIÉ</a>
 </div>
 <div aria-label="Pied de page" class="operation-footer dulon-footer-brand"><span class="dulon-footer-title">Dulon<span>Bet</span></span><span class="dulon-footer-subtitle">Dépôt &amp; Retrait</span><span class="dulon-footer-platform">1XBET</span></div>
 </section>
@@ -10868,42 +10859,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
 })();
 </script>
 
-<script id="dulonbet-affiliate-application">
-(function(){
- const form=document.getElementById('affiliateApplicationForm');
- const open=document.getElementById('showAffiliateApplication');
- if(!form||!open)return;
- open.addEventListener('click',()=>{
-   form.hidden=!form.hidden;
-   if(!form.hidden)document.getElementById('affiliateApplicationName').focus();
- });
- form.addEventListener('submit',async(e)=>{
-   e.preventDefault();
-   const button=document.getElementById('sendAffiliateApplication');
-   const feedback=document.getElementById('affiliateApplicationFeedback');
-   const display_name=document.getElementById('affiliateApplicationName').value.trim();
-   const email=document.getElementById('affiliateApplicationEmail').value.trim().toLowerCase();
-   const website=document.getElementById('affiliateApplicationWebsite').value.trim();
-   if(display_name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){feedback.textContent='Renseigne ton nom et une adresse email valide.';return;}
-   button.disabled=true;button.textContent='Envoi en cours…';feedback.textContent='';
-   try{
-     const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/affiliate-apply',{
-       method:'POST',
-       headers:{'Content-Type':'application/json','apikey':'sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd'},
-       body:JSON.stringify({display_name,email,website})
-     });
-     const result=await response.json().catch(()=>({}));
-     if(!response.ok)throw new Error(result.error||'Envoi impossible. Réessaie plus tard.');
-     feedback.textContent=result.message||'Ta demande a bien été envoyée.';
-     feedback.style.color='#b9f6d0';form.reset();
-     setTimeout(()=>{form.hidden=true;},3500);
-   }catch(err){
-     feedback.textContent=err.message||'Une erreur est survenue. Réessaie.';
-     feedback.style.color='#ffd2d2';
-   }finally{button.disabled=false;button.textContent='Envoyer ma demande';}
- });
-})();
-</script>
+
 </body>
 </html>
 

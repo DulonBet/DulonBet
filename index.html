@@ -6629,6 +6629,7 @@ async function submitTx(e,type){
     return;
    }
    try{sessionStorage.setItem('dulonbet-pending-payment',JSON.stringify({reference:result.reference,token:result.token}));}catch(_){}
+   if(window.dulonbetAttachReferral)window.dulonbetAttachReferral(result.reference).catch(err=>console.warn('Attribution affilié non confirmée',err));
    showDepositVerification(box,result.reference,result.token,result.status||'pending','');
    f.reset();
   }catch(err){
@@ -6688,6 +6689,7 @@ async function submitTx(e,type){
    if(loadingRemaining>0)await new Promise(resolve=>setTimeout(resolve,loadingRemaining));
   }
   if(result.reference){
+   if(window.dulonbetAttachReferral)window.dulonbetAttachReferral(result.reference).catch(err=>console.warn('Attribution affilié non confirmée',err));
    const status=String(result.status||'processing').toLowerCase();
    const confirmedAmount=Number(result.amount_fcfa||amount);
    if(status==='xbet_validated'){
@@ -10642,6 +10644,41 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   window.addEventListener('resize',attachOperationsScrollbar,{passive:true});
 })();
 </script>
+
+<script id="dulonbet-affiliate-referral-capture">
+(function(){
+  const STORAGE_KEY='dulonbet-affiliate-referral-code';
+  const SUPABASE_URL='https://abagofwqjostilsilafk.supabase.co';
+  const ANON_KEY='sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd';
+  try{
+    const params=new URLSearchParams(window.location.search);
+    const incoming=String(params.get('ref')||'').trim().toUpperCase();
+    if(/^[A-Z0-9]{5,16}$/.test(incoming)&&!localStorage.getItem(STORAGE_KEY)){
+      localStorage.setItem(STORAGE_KEY,incoming);
+    }
+    if(params.has('ref')){
+      params.delete('ref');
+      const next=window.location.pathname+(params.toString()?'?'+params.toString():'')+window.location.hash;
+      window.history.replaceState({},document.title,next);
+    }
+  }catch(_){}
+  window.dulonbetAttachReferral=async function(reference){
+    let code='';
+    try{code=localStorage.getItem(STORAGE_KEY)||'';}catch(_){}
+    if(!code||!reference)return {skipped:true};
+    const response=await fetch(SUPABASE_URL+'/functions/v1/affiliate-track-referral',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':ANON_KEY,'Authorization':'Bearer '+ANON_KEY},
+      body:JSON.stringify({reference:String(reference),referral_code:code})
+    });
+    let result={};
+    try{result=await response.json();}catch(_){}
+    if(!response.ok)throw new Error(result.error||'Attribution affiliée indisponible');
+    return result;
+  };
+})();
+</script>
+
 </body>
 </html>
 

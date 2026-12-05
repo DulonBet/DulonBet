@@ -186,7 +186,7 @@ async function signInEmail(){
 }
 async function signInWithAffiliateCredentials(){
  const email=normalizeEmail($("affiliateLoginEmail").value),password=$("affiliatePassword").value;
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!password){notice($("authMessage"),"Saisis ton adresse email et ton mot de passe.","error");return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!password){notice($("authMessage"),"Saisis ton adresse email et ton mot de passe.","error");return;}
  const button=$("affiliatePasswordLogin");button.disabled=true;button.textContent="Connexion…";
  try{
   const {data,error}=await client.auth.signInWithPassword({email,password});

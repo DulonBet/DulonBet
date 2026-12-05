@@ -281,7 +281,7 @@ async function adminAction(button){
  if(status==='active'){
   const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'activate',user_id:user}});
   if(error||data?.error){button.disabled=false;notice($('adminMessage'),data?.error||error?.message||'Activation impossible.','error');return;}
-  notice($('adminMessage'),data?.email_sent?'Affilié activé. Email de connexion : '+(data.email||'—')+' · Mot de passe provisoire : '+(data.temporary_password||'envoyé par email')+'. Code, lien et identifiants envoyés à '+data.email+'.':(data?.warning||'Affilié activé, mais l’email n’a pas été envoyé.'),data?.email_sent?'success':'error');
+  notice($('adminMessage'),data?.email_sent?'Affilié activé. Code, adresse email et mot de passe provisoire envoyés à '+data.email+'.':(data?.warning||'Affilié activé, mais l’email n’a pas été envoyé.'),data?.email_sent?'success':'error');
  }else{
   const {error}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:user,p_status:status});
   if(error){button.disabled=false;notice($('adminMessage'),error.message,'error');return;}

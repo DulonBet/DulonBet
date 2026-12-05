@@ -273,7 +273,8 @@ async function saveSettings(){
  if(error){notice($('adminMessage'),error.message,'error');return;}
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
-$('sendOtp').addEventListener('click',signInEmail);\n$('affiliateEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInEmail();}});
+$('sendOtp').addEventListener('click',signInEmail);
+$('affiliateEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInEmail();}});
 
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);

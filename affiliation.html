@@ -114,11 +114,7 @@ button,.btn{white-space:normal}
 <div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div>
 <button id="sendOtp">Recevoir mon code par email</button>
 </div>
-<div id="otpStep" class="hidden">
-<div class="field"><label for="affiliateOtp">Code reçu par email</label><input id="affiliateOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code de vérification"></div>
-<button id="verifyOtp">Vérifier et continuer</button>
-<button id="changeEmail" class="secondary">Changer d’adresse email</button>
-</div>
+<div id="emailSentNotice" class="note hidden">Un lien de connexion vient d’être envoyé. Ouvre-le depuis ta boîte email pour accéder à ton espace affilié.</div>
 <hr style="border:0;border-top:1px solid #e5edf7;margin:22px 0">
 
 </section>
@@ -175,28 +171,18 @@ function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
  pendingEmail=email;$('sendOtp').disabled=true;
- const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+ const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin+'/affiliation.html'}});
  $('sendOtp').disabled=false;
  if(error){notice($('authMessage'),'Envoi email impossible : '+error.message,'error');return;}
- $('emailStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
- notice($('authMessage'),'Code envoyé à '+email+'. Consulte ta boîte de réception et tes courriers indésirables.');
-}
-async function verifyEmail(){
- const token=$('affiliateOtp').value.trim();
- if(token.length<4){notice($('authMessage'),'Saisis le code reçu par email.','error');return;}
- $('verifyOtp').disabled=true;
- const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'email'});
- $('verifyOtp').disabled=false;
- if(error){notice($('authMessage'),'Code non vérifié : '+error.message,'error');return;}
- await loadAffiliate(data.user);
+ notice($('authMessage'),'Lien de connexion envoyé à '+email+'. Ouvre le message reçu pour accéder à ton espace affilié.');
 }
 async function loadAffiliate(user){
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
  if(profileError||!profile){
   await client.auth.signOut();
-  notice($('authMessage'),'Aucun compte affilié ne correspond à ce numéro. Demande à l’administrateur de créer ton accès.','error');
+  notice($('authMessage'),'Aucun compte affilié ne correspond à cette adresse email. Contacte l’administrateur.','error');
   return;
  }
  currentProfile=profile;adminMode=false;show('affiliatePanel');await refreshAffiliate();
@@ -284,8 +270,7 @@ async function saveSettings(){
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
 $('sendOtp').addEventListener('click',signInEmail);
-$('verifyOtp').addEventListener('click',verifyEmail);
-$('changeEmail').addEventListener('click',()=>{$('otpStep').classList.add('hidden');$('emailStep').classList.remove('hidden');});
+
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);
 $('savePayoutDetails').addEventListener('click',savePayoutDetails);

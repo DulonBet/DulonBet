@@ -96,6 +96,7 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 <div class="card"><div class="row" style="align-items:center"><div><h2>Administration des affiliés</h2><div class="muted small">Gestion des comptes, des commissions et des paiements.</div></div><button id="adminLogout" class="secondary">Déconnexion</button></div>
 <div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="referrals">Filleuls</button><button data-tab="commissions">Commissions</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
 <div id="adminAffiliatesTab">
+<div class="card" style="margin:0 0 14px"><h3 style="margin:0 0 8px;color:#0c2857">Inscrire un nouvel affilié</h3><p class="muted small">Crée son accès avec son nom et son numéro de téléphone. Il pourra ensuite se connecter avec un code SMS.</p><div class="row"><div class="field"><label for="newAffiliateName">Nom de l’affilié</label><input id="newAffiliateName" maxlength="80" placeholder="Nom complet"></div><div class="field"><label for="newAffiliatePhone">Téléphone (+229)</label><input id="newAffiliatePhone" type="tel" maxlength="20" placeholder="+229 01 XX XX XX XX"></div></div><button id="createAffiliate">Créer le compte affilié</button><div id="createAffiliateMessage" class="note hidden" role="status"></div></div>
 <div class="grid" style="margin-bottom:14px"><div class="metric"><span>Affiliés inscrits</span><strong id="adminCount">0</strong></div><div class="metric"><span>Actifs</span><strong id="adminActive">0</strong></div><div class="metric"><span>Commissions</span><strong id="adminCommissions">0 F</strong></div><div class="metric"><span>À payer</span><strong id="adminDue">0 F</strong></div></div>
 <div class="tablewrap"><table><thead><tr><th>Affilié</th><th>Code</th><th>Coordonnées</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminAffiliateRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
 </div>
@@ -248,6 +249,19 @@ async function saveSettings(){
  if(error){notice($('adminMessage'),error.message,'error');return;}
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
+async function createAffiliate(){
+ const name=$('newAffiliateName').value.trim(),phone=$('newAffiliatePhone').value.trim();
+ if(name.length<2){notice($('createAffiliateMessage'),'Saisis le nom de l’affilié.','error');return;}
+ if(!phone){notice($('createAffiliateMessage'),'Saisis son numéro de téléphone.','error');return;}
+ const button=$('createAffiliate');button.disabled=true;button.textContent='Création…';
+ const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:name,phone}});
+ button.disabled=false;button.textContent='Créer le compte affilié';
+ if(error){notice($('createAffiliateMessage'),error.message||'Création impossible.','error');return;}
+ if(data?.error){notice($('createAffiliateMessage'),data.error,'error');return;}
+ notice($('createAffiliateMessage'),'Compte créé. Code affilié : '+data.referral_code+'. Statut : en attente d’activation.','success');
+ $('newAffiliateName').value='';$('newAffiliatePhone').value='';await refreshAdmin();
+}
+$('createAffiliate').addEventListener('click',createAffiliate);
 $('checkAdminSession').addEventListener('click',checkAdminSession);
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('adminLogout').addEventListener('click',async()=>{await client.auth.signOut();adminMode=false;show('authPanel');});

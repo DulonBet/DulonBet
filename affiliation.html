@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2857">
+<title>Affiliation | DulonBet</title>
+<meta name="description" content="Espace affilié DulonBet : lien de parrainage, filleuls, commissions et paiements.">
+<link rel="icon" href="/icons/dulonbet-google.svg">
+<style>
+:root{--navy:#0c2857;--blue:#2459b7;--blue2:#3676dc;--ink:#15294b;--muted:#71809a;--line:#dbe5f3;--bg:#f3f7fd;--green:#13845d;--red:#bd3342;--gold:#f1bd52}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071b40,#0c2857 48%,#163f82);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{height:68px;background:rgba(5,20,49,.84);border-bottom:1px solid rgba(255,255,255,.13);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));color:#fff}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900;letter-spacing:.2px}.brand img{width:39px;height:39px;object-fit:contain;border-radius:11px;background:#fff;padding:3px}.brand span{color:#9fc5ff}
+.header-link{color:#e7f0ff;text-decoration:none;font-weight:750;font-size:13px}
+main{max-width:1120px;margin:30px auto;padding:0 18px 45px}
+.hero{border:1px solid rgba(255,255,255,.16);background:linear-gradient(125deg,rgba(25,67,132,.94),rgba(7,25,61,.97));box-shadow:0 22px 55px rgba(0,0,0,.2);border-radius:24px;padding:27px 30px;color:#fff;margin-bottom:20px}
+.eyebrow{color:#b8d5ff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:6px 0 4px;font-size:clamp(25px,4vw,36px);line-height:1.15}.hero p{color:#d6e5ff;margin:7px 0 0;max-width:720px}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 10px 28px rgba(2,18,48,.1);margin:15px 0}
+.card h2{font-size:18px;margin:0 0 13px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:linear-gradient(145deg,#fff,#f2f7ff);border:1px solid #dce8fa;border-radius:15px;padding:15px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:750}.metric strong{display:block;color:var(--navy);font-size:25px;margin-top:3px}
+input,select{width:100%;border:1px solid #cbd8ea;background:#fff;color:#12294f;border-radius:11px;padding:12px 13px;font:inherit;min-height:45px}label{font-size:13px;font-weight:800;display:block;margin-bottom:6px}.field{margin:11px 0}.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}
+button,.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--blue);color:white;font-weight:850;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}button.secondary{background:#eaf1fb;color:var(--navy)}button.dark{background:var(--navy)}button.red{background:#b83243}button:disabled{opacity:.55;cursor:not-allowed}
+.linkrow{display:flex;gap:8px}.linkrow input{font-weight:750;color:#123c82;background:#f5f8ff}.linkrow button{flex:0 0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#eaf1fb;color:var(--navy)}.tabs button.active{background:var(--navy);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid #e6edf7;text-align:left;vertical-align:top}th{color:#63738e;font-size:11px;text-transform:uppercase;letter-spacing:.04em}td{color:#203757}
+.tablewrap{overflow:auto;border:1px solid #e5edf8;border-radius:13px}
+.pill{display:inline-flex;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:850;background:#e9f1ff;color:#204e9b}.pill.green{background:#e5f6ee;color:#11724e}.pill.red{background:#ffebed;color:#a52c3a}.pill.gold{background:#fff4d9;color:#8a5c00}
+.note{padding:12px 14px;background:#eef5ff;border:1px solid #d7e6ff;border-radius:12px;color:#254c85;font-size:13px;margin:12px 0}.error{background:#fff0f0;border-color:#ffd0d0;color:#9b2734}.success{background:#eaf8f1;border-color:#bfe8d2;color:#126443}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.auth-card{max-width:490px;margin:20px auto}.auth-card .hero{margin-bottom:0}
+footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
+@media(max-width:760px){main{margin:17px auto;padding:0 12px 30px}.hero{padding:22px;border-radius:18px}.grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr 1fr}.card{padding:15px}.row{display:block}.linkrow{display:block}.linkrow button{width:100%;margin-top:8px}header{padding:0 14px}}
+@media(max-width:430px){.metric strong{font-size:21px}.settings-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/icons/dulonbet-google.svg" alt="DulonBet"><div>Dulon<span>Bet</span> <small style="font-size:11px;color:#c5d8f5;font-weight:700">AFFILIATION</small></div></div><a class="header-link" href="/">← Retour au site</a></header>
+<main>
+<section class="hero"><div class="eyebrow">Programme partenaire DulonBet</div><h1>Recommande. Partage. Gagne.</h1><p>Un espace dédié pour suivre tes filleuls, tes commissions et tes demandes de paiement. Les clients parrainés continuent d'utiliser le site sans créer de compte.</p></section>
+
+<section id="authPanel" class="card auth-card">
+<h2>Connexion affilié par téléphone</h2>
+<div id="authMessage" class="note">Connecte-toi avec ton numéro. Un code de vérification SMS sera envoyé.</div>
+<div id="phoneStep">
+<div class="field"><label for="affiliatePhone">Numéro de téléphone</label><input id="affiliatePhone" type="tel" autocomplete="tel" placeholder="+229 01 XX XX XX XX"></div>
+<button id="sendOtp">Recevoir mon code SMS</button>
+</div>
+<div id="otpStep" class="hidden">
+<div class="field"><label for="affiliateOtp">Code reçu par SMS</label><input id="affiliateOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code de vérification"></div>
+<button id="verifyOtp">Vérifier et continuer</button>
+<button id="changePhone" class="secondary">Changer de numéro</button>
+</div>
+<hr style="border:0;border-top:1px solid #e5edf7;margin:22px 0">
+<details><summary style="cursor:pointer;font-weight:800;color:#38547c">Accès administrateur</summary>
+<div class="field"><label for="adminEmail">Adresse e-mail</label><input id="adminEmail" type="email" autocomplete="username"></div>
+<div class="field"><label for="adminPassword">Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password"></div>
+<button id="adminLogin" class="dark">Connexion administrateur</button>
+</details>
+</section>
+
+<section id="affiliatePanel" class="hidden">
+<div class="card">
+<div class="row" style="align-items:center"><div><h2 style="margin-bottom:3px">Mon espace affilié</h2><div class="muted small" id="affiliateIdentity">—</div></div><div style="text-align:right"><span id="affiliateStatus" class="pill gold">En attente</span><button id="logout" class="secondary" style="margin-left:8px">Déconnexion</button></div></div>
+<div id="pendingNotice" class="note hidden">Ton inscription est enregistrée. L'administrateur doit activer ton compte avant de pouvoir parrainer et gagner des commissions.</div>
+</div>
+<div class="grid">
+<div class="metric"><span>Clients parrainés</span><strong id="metricReferrals">0</strong></div>
+<div class="metric"><span>Commissions générées</span><strong id="metricEarned">0 F</strong></div>
+<div class="metric"><span>Solde disponible</span><strong id="metricAvailable">0 F</strong></div>
+<div class="metric"><span>Déjà payé</span><strong id="metricPaid">0 F</strong></div>
+</div>
+<div class="card">
+<h2>Mon lien de parrainage</h2>
+<p class="muted small">Partage ce lien. Le client n'a pas besoin de créer un compte : son numéro utilisé sur sa transaction permet de rattacher son activité à ton compte.</p>
+<div class="linkrow"><input id="referralLink" readonly value=""><button id="copyLink">Copier le lien</button></div>
+<div id="shareMessage" class="small muted" style="margin-top:8px"></div>
+</div>
+<div class="card">
+<h2>Mes coordonnées de paiement</h2>
+<div class="row"><div class="field"><label for="payoutPhone">Numéro Mobile Money</label><input id="payoutPhone" placeholder="01 XX XX XX XX"></div><div class="field"><label for="payoutNetwork">Réseau</label><select id="payoutNetwork"><option value="">Choisir</option><option>MTN</option><option>Moov</option><option>Celtiis</option></select></div></div>
+<button id="savePayoutDetails" class="secondary">Enregistrer mes coordonnées</button>
+</div>
+<div class="card">
+<div class="row"><div><h2>Mes commissions</h2><div class="muted small">Les dépôts comptent après crédit 1XBET confirmé ; les retraits après validation 1XBET.</div></div><button id="refreshAffiliate" class="secondary">Actualiser</button></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Opération</th><th>Montant opération</th><th>Commission</th><th>État</th></tr></thead><tbody id="commissionRows"><tr><td colspan="5">Aucune commission pour le moment.</td></tr></tbody></table></div>
+</div>
+<div class="card">
+<div class="row"><div><h2>Demandes de paiement</h2><div class="muted small">Une demande réserve le solde disponible jusqu'à son traitement.</div></div><button id="requestPayout">Demander le paiement de mes gains</button></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Montant</th><th>Numéro</th><th>Statut</th></tr></thead><tbody id="payoutRows"><tr><td colspan="4">Aucune demande.</td></tr></tbody></table></div>
+</div>
+<div class="card"><h2>Mes filleuls</h2><div class="tablewrap"><table><thead><tr><th>Date de parrainage</th><th>Téléphone</th><th>Premier dépôt qualifié</th></tr></thead><tbody id="referralRows"><tr><td colspan="3">Aucun filleul pour le moment.</td></tr></tbody></table></div><p class="muted small">Pour protéger les clients, seuls les quatre derniers chiffres du téléphone sont affichés.</p></div>
+</section>
+
+<section id="adminPanel" class="hidden">
+<div class="card"><div class="row" style="align-items:center"><div><h2>Administration des affiliés</h2><div class="muted small">Gestion des comptes, des commissions et des paiements.</div></div><button id="adminLogout" class="secondary">Déconnexion</button></div>
+<div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
+<div id="adminAffiliatesTab">
+<div class="grid" style="margin-bottom:14px"><div class="metric"><span>Affiliés inscrits</span><strong id="adminCount">0</strong></div><div class="metric"><span>Actifs</span><strong id="adminActive">0</strong></div><div class="metric"><span>Commissions</span><strong id="adminCommissions">0 F</strong></div><div class="metric"><span>À payer</span><strong id="adminDue">0 F</strong></div></div>
+<div class="tablewrap"><table><thead><tr><th>Affilié</th><th>Code</th><th>Coordonnées</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminAffiliateRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
+</div>
+<div id="adminPaymentsTab" class="hidden"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Affilié</th><th>Montant</th><th>Destination</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="adminPaymentRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></div>
+<div id="adminSettingsTab" class="hidden">
+<div class="note">Les règles ci-dessous pilotent les nouvelles commissions. Les opérations 1XBET et FeexPay ne sont pas modifiées.</div>
+<div class="settings-grid">
+<div class="field"><label>Seuil premier dépôt (FCFA)</label><input id="sThreshold" type="number" min="1"></div>
+<div class="field"><label>Bonus premier dépôt inférieur (FCFA)</label><input id="sBonusBelow" type="number" min="0"></div>
+<div class="field"><label>Bonus premier dépôt à partir du seuil (FCFA)</label><input id="sBonusFrom" type="number" min="0"></div>
+<div class="field"><label>Commission dépôts suivants (%)</label><input id="sDepositRate" type="number" min="0" max="100" step=".01"></div>
+<div class="field"><label>Commission retraits validés (%)</label><input id="sWithdrawalRate" type="number" min="0" max="100" step=".01"></div>
+<div class="field"><label>Minimum de paiement (FCFA)</label><input id="sMinPayout" type="number" min="0"></div>
+</div>
+<button id="saveSettings">Enregistrer les paramètres</button>
+</div>
+<div id="adminMessage" class="note hidden" style="margin-top:14px"></div>
+</div>
+</section>
+</main>
+<footer>DulonBet · Programme d'affiliation · Les clients utilisent le site sans créer de compte.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const URL='https://abagofwqjostilsilafk.supabase.co';
+const KEY='sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd';
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('fr-FR')+' F';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let currentProfile=null, adminMode=false, pendingPhone='';
+function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');}
+function show(which){['authPanel','affiliatePanel','adminPanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));}
+function normalizePhone(value){
+ let d=String(value||'').replace(/\D/g,'');
+ if(d.startsWith('00229'))d=d.slice(2);
+ if(d.startsWith('229'))return '+'+d;
+ if(/^01\d{8}$/.test(d))return '+229'+d;
+ if(value.trim().startsWith('+')&&d.length>=10)return '+'+d;
+ return '';
+}
+async function signInPhone(){
+ const phone=normalizePhone($('affiliatePhone').value);
+ if(!phone){notice($('authMessage'),'Saisis un numéro valide, par exemple +229 01 XX XX XX XX.','error');return;}
+ pendingPhone=phone;$('sendOtp').disabled=true;
+ const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:true}});
+ $('sendOtp').disabled=false;
+ if(error){notice($('authMessage'),'Envoi SMS impossible : '+error.message,'error');return;}
+ $('phoneStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
+ notice($('authMessage'),'Code envoyé au '+phone+'. Saisis le code reçu par SMS.');
+}
+async function verifyPhone(){
+ const token=$('affiliateOtp').value.trim();
+ if(token.length<4){notice($('authMessage'),'Saisis le code reçu par SMS.','error');return;}
+ $('verifyOtp').disabled=true;
+ const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+ $('verifyOtp').disabled=false;
+ if(error){notice($('authMessage'),'Code non vérifié : '+error.message,'error');return;}
+ await loadAffiliate(data.user);
+}
+async function loadAffiliate(user){
+ const {data,error}=await client.rpc('dulonbet_affiliate_apply',{p_display_name:null});
+ if(error){notice($('authMessage'),'Impossible de créer ton espace affilié : '+error.message,'error');return;}
+ const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
+ if(profileError||!profile){notice($('authMessage'),'Profil affilié introuvable. Réessaie.','error');return;}
+ currentProfile=profile;adminMode=false;show('affiliatePanel');await refreshAffiliate();
+}
+async function refreshAffiliate(){
+ if(!currentProfile)return;
+ const [refs,comm,payouts]=await Promise.all([
+  client.from('dulonbet_affiliate_referrals').select('id,phone_last4,attributed_at,first_qualified_deposit_at').eq('affiliate_user_id',currentProfile.user_id).order('attributed_at',{ascending:false}),
+  client.from('dulonbet_affiliate_commissions').select('id,transaction_reference,operation_type,commission_type,transaction_amount_fcfa,commission_fcfa,status,created_at').eq('affiliate_user_id',currentProfile.user_id).order('created_at',{ascending:false}),
+  client.from('dulonbet_affiliate_payout_requests').select('id,amount_fcfa,payout_phone,status,requested_at').eq('affiliate_user_id',currentProfile.user_id).order('requested_at',{ascending:false})
+ ]);
+ if(refs.error||comm.error||payouts.error){console.error(refs.error,comm.error,payouts.error);return;}
+ const rr=refs.data||[],cc=comm.data||[],pp=payouts.data||[];
+ $('affiliateIdentity').textContent=(currentProfile.display_name||currentProfile.phone_e164||'Affilié')+' · Code '+currentProfile.referral_code;
+ $('affiliateStatus').textContent=currentProfile.status==='active'?'Actif':currentProfile.status==='suspended'?'Suspendu':'En attente';
+ $('affiliateStatus').className='pill '+(currentProfile.status==='active'?'green':currentProfile.status==='suspended'?'red':'gold');
+ $('pendingNotice').classList.toggle('hidden',currentProfile.status==='active');
+ $('referralLink').value='https://www.dulonbet.com/?ref='+encodeURIComponent(currentProfile.referral_code);
+ $('payoutPhone').value=currentProfile.payout_phone||'';
+ $('payoutNetwork').value=currentProfile.payout_network||'';
+ const total=cc.reduce((a,x)=>a+Number(x.commission_fcfa),0);
+ const available=cc.filter(x=>x.status==='available').reduce((a,x)=>a+Number(x.commission_fcfa),0);
+ const paid=cc.filter(x=>x.status==='paid').reduce((a,x)=>a+Number(x.commission_fcfa),0);
+ $('metricReferrals').textContent=rr.length;$('metricEarned').textContent=money(total);$('metricAvailable').textContent=money(available);$('metricPaid').textContent=money(paid);
+ $('commissionRows').innerHTML=cc.length?cc.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.commission_type==='first_deposit'?'Premier dépôt':x.commission_type==='deposit'?'Dépôt suivant':'Retrait validé')+'</td><td>'+money(x.transaction_amount_fcfa)+'</td><td><b>'+money(x.commission_fcfa)+'</b></td><td><span class="pill '+(x.status==='paid'?'green':x.status==='reversed'?'red':x.status==='requested'?'gold':'')+'">'+esc(x.status)+'</span></td></tr>').join(''):'<tr><td colspan="5">Aucune commission pour le moment.</td></tr>';
+ $('payoutRows').innerHTML=pp.length?pp.map(x=>'<tr><td>'+new Date(x.requested_at).toLocaleDateString('fr-FR')+'</td><td>'+money(x.amount_fcfa)+'</td><td>'+esc(x.payout_phone)+'</td><td><span class="pill '+(x.status==='paid'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td></tr>').join(''):'<tr><td colspan="4">Aucune demande.</td></tr>';
+ $('referralRows').innerHTML=rr.length?rr.map(x=>'<tr><td>'+new Date(x.attributed_at).toLocaleDateString('fr-FR')+'</td><td>•••• '+esc(x.phone_last4||'----')+'</td><td>'+(x.first_qualified_deposit_at?new Date(x.first_qualified_deposit_at).toLocaleDateString('fr-FR'):'Pas encore')}</td></tr>').join(''):'<tr><td colspan="3">Aucun filleul pour le moment.</td></tr>';
+}
+async function savePayoutDetails(){
+ const phone=$('payoutPhone').value.trim(),network=$('payoutNetwork').value;
+ const {error}=await client.rpc('dulonbet_affiliate_update_payout_details',{p_payout_phone:phone,p_payout_network:network});
+ if(error){alert(error.message);return;}alert('Coordonnées enregistrées.');await refreshAffiliate();
+}
+async function requestPayout(){
+ if(!confirm('Envoyer une demande de paiement pour tout ton solde disponible ?'))return;
+ const {data,error}=await client.rpc('dulonbet_affiliate_request_payout');
+ if(error){alert(error.message);return;}alert('Demande enregistrée : '+money(data.amount_fcfa));await refreshAffiliate();
+}
+async function adminLogin(){
+ const {data,error}=await client.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
+ if(error){notice($('authMessage'),'Connexion administrateur impossible : '+error.message,'error');return;}
+ await loadAdmin();
+}
+async function loadAdmin(){
+ const {data:isAdmin,error}=await client.rpc('dulonbet_affiliate_is_admin');
+ if(error||!isAdmin){notice($('authMessage'),'Ce compte ne possède pas les droits administrateur.','error');return;}
+ adminMode=true;show('adminPanel');await refreshAdmin();
+}
+async function refreshAdmin(){
+ const [a,c,p,s]=await Promise.all([
+  client.from('dulonbet_affiliate_profiles').select('*').order('created_at',{ascending:false}),
+  client.from('dulonbet_affiliate_commissions').select('affiliate_user_id,commission_fcfa,status'),
+  client.from('dulonbet_affiliate_payout_requests').select('*,dulonbet_affiliate_profiles(display_name,phone_e164,referral_code)').order('requested_at',{ascending:false}),
+  client.from('dulonbet_affiliate_settings').select('*').eq('id',true).maybeSingle()
+ ]);
+ if(a.error||c.error||p.error||s.error){notice($('adminMessage'),'Erreur de lecture : '+[a.error,c.error,p.error,s.error].filter(Boolean).map(x=>x.message).join(' / '),'error');return;}
+ const affiliates=a.data||[], commissions=c.data||[], payouts=p.data||[], settings=s.data;
+ $('adminCount').textContent=affiliates.length;$('adminActive').textContent=affiliates.filter(x=>x.status==='active').length;
+ $('adminCommissions').textContent=money(commissions.reduce((n,x)=>n+Number(x.commission_fcfa),0));
+ $('adminDue').textContent=money(commissions.filter(x=>['available','requested'].includes(x.status)).reduce((n,x)=>n+Number(x.commission_fcfa),0));
+ $('adminAffiliateRows').innerHTML=affiliates.length?affiliates.map(x=>'<tr><td>'+esc(x.display_name||x.phone_e164||x.user_id.slice(0,8))+'<br><small>'+esc(x.phone_e164||'')+'</small></td><td><b>'+esc(x.referral_code)+'</b></td><td>'+esc(x.payout_phone||'—')+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='active'?'green':x.status==='suspended'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status!=='active'?'<button data-affiliate-status="active" data-user="'+x.user_id+'">Activer</button>':'')+(x.status!=='suspended'?'<button class="red" data-affiliate-status="suspended" data-user="'+x.user_id+'">Suspendre</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="5">Aucun affilié.</td></tr>';
+ $('adminPaymentRows').innerHTML=payouts.length?payouts.map(x=>'<tr><td>'+new Date(x.requested_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.phone_e164||x.affiliate_user_id.slice(0,8))+'</td><td><b>'+money(x.amount_fcfa)+'</b></td><td>'+esc(x.payout_phone)+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='paid'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status==='pending'?'<button data-payment-status="approved" data-id="'+x.id+'">Approuver</button>':'')+(x.status==='pending'||x.status==='approved'?'<button data-payment-status="paid" data-id="'+x.id+'">Marquer payé</button><button class="red" data-payment-status="rejected" data-id="'+x.id+'">Refuser</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="6">Aucune demande.</td></tr>';
+ if(settings){$('sThreshold').value=settings.first_deposit_threshold_fcfa;$('sBonusBelow').value=settings.first_deposit_bonus_below_fcfa;$('sBonusFrom').value=settings.first_deposit_bonus_from_fcfa;$('sDepositRate').value=Number(settings.subsequent_deposit_rate)*100;$('sWithdrawalRate').value=Number(settings.withdrawal_rate)*100;$('sMinPayout').value=settings.minimum_payout_fcfa;}
+}
+async function adminAction(button){
+ const user=button.dataset.user, status=button.dataset.affiliateStatus;
+ const {error}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:user,p_status:status});
+ if(error){alert(error.message);return;}await refreshAdmin();
+}
+async function paymentAction(button){
+ const {error}=await client.rpc('dulonbet_admin_process_affiliate_payout',{p_request_id:button.dataset.id,p_status:button.dataset.paymentStatus,p_admin_note:null});
+ if(error){alert(error.message);return;}await refreshAdmin();
+}
+async function saveSettings(){
+ const n=id=>Number($(id).value);
+ const {error}=await client.rpc('dulonbet_admin_update_affiliate_settings',{
+  p_threshold:n('sThreshold'),p_bonus_below:n('sBonusBelow'),p_bonus_from:n('sBonusFrom'),
+  p_deposit_rate:n('sDepositRate')/100,p_withdrawal_rate:n('sWithdrawalRate')/100,p_minimum_payout:n('sMinPayout')
+ });
+ if(error){notice($('adminMessage'),error.message,'error');return;}
+ notice($('adminMessage'),'Paramètres enregistrés.','success');
+}
+$('sendOtp').addEventListener('click',signInPhone);
+$('verifyOtp').addEventListener('click',verifyPhone);
+$('changePhone').addEventListener('click',()=>{$('otpStep').classList.add('hidden');$('phoneStep').classList.remove('hidden');});
+$('adminLogin').addEventListener('click',adminLogin);
+$('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
+$('adminLogout').addEventListener('click',async()=>{await client.auth.signOut();adminMode=false;show('authPanel');});
+$('refreshAffiliate').addEventListener('click',refreshAffiliate);
+$('savePayoutDetails').addEventListener('click',savePayoutDetails);
+$('requestPayout').addEventListener('click',requestPayout);
+$('saveSettings').addEventListener('click',saveSettings);
+$('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('referralLink').value);$('shareMessage').textContent='Lien copié. Partage-le à tes contacts.';}catch(_){$('referralLink').select();$('shareMessage').textContent='Sélectionne et copie le lien.';}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['Affiliates','Payments','Settings'].forEach((x,i)=>$('admin'+x+'Tab').classList.toggle('hidden',b.dataset.tab!==['affiliates','payments','settings'][i]));}));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-affiliate-status]');if(a)adminAction(a);const p=e.target.closest('[data-payment-status]');if(p)paymentAction(p);});
+(async()=>{
+ const {data:{session}}=await client.auth.getSession();
+ if(session?.user){
+  const {data:isAdmin}=await client.rpc('dulonbet_affiliate_is_admin');
+  if(isAdmin){await loadAdmin();return;}
+  const {data:profile}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
+  if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}
+  else show('authPanel');
+ }else show('authPanel');
+})();
+})();
+</script>
+</body>
+</html>

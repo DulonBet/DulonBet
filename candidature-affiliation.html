@@ -57,7 +57,7 @@
       const display_name=document.getElementById('affiliateApplicationName').value.trim();
       const email=document.getElementById('affiliateApplicationEmail').value.trim().toLowerCase();
       const website=document.getElementById('affiliateApplicationWebsite').value.trim();
-      if(display_name.length<2||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+      if(display_name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
         feedback.textContent='Renseigne ton nom et une adresse email valide.';
         return;
       }

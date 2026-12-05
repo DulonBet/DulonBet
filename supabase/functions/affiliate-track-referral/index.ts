@@ -72,6 +72,7 @@ Deno.serve(async (req) => {
       "Code affilié invalide ou inactif",
       "Ce numéro est déjà attribué à un autre affilié",
       "Auto-parrainage interdit",
+      "Ce client a déjà effectué une opération validée",
     ];
     const message = known.find((item) => error.message.includes(item));
     if (message) return json({ error: message }, 409, origin);

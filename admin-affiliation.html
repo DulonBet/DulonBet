@@ -333,12 +333,19 @@ async function createAffiliate(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('createAffiliateMessage'),'Saisis une adresse email valide.','error');return;}
  if(!phone){notice($('createAffiliateMessage'),'Le téléphone personnel est obligatoire.','error');return;}
  const button=$('createAffiliate');button.disabled=true;button.textContent='Création…';
- const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:name,email,phone}});
- button.disabled=false;button.textContent='Créer le compte affilié';
- if(error){notice($('createAffiliateMessage'),error.message||'Création impossible.','error');return;}
- if(data?.error){notice($('createAffiliateMessage'),data.error,'error');return;}
- notice($('createAffiliateMessage'),'Compte créé. Email de connexion : '+(data.email||'—')+' · Code affilié : '+data.referral_code+'. Statut : en attente. Le mot de passe provisoire sera généré à l’activation et envoyé par email.','success');
- $('newAffiliateName').value='';$('newAffiliateEmail').value='';$('newAffiliatePhone').value='';await refreshAdmin();
+ notice($('createAffiliateMessage'),'Création du compte en cours. Ne ferme pas cette page…');
+ try{
+  const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:name,email,phone}});
+  if(error){notice($('createAffiliateMessage'),error.message||'Création impossible. Vérifie ta connexion puis réessaie.','error');return;}
+  if(data?.error){notice($('createAffiliateMessage'),data.error,'error');return;}
+  notice($('createAffiliateMessage'),'Compte créé. Email de connexion : '+(data.email||'—')+' · Code affilié : '+data.referral_code+'. Statut : en attente. Le mot de passe provisoire sera généré à l’activation et envoyé par email.','success');
+  $('newAffiliateName').value='';$('newAffiliateEmail').value='';$('newAffiliatePhone').value='';
+  refreshAdmin().catch(err=>notice($('adminMessage'),'Compte créé, mais actualisation du tableau de bord impossible : '+(err?.message||'erreur inconnue'),'error'));
+ }catch(err){
+  notice($('createAffiliateMessage'),'La demande n’a pas pu aboutir : '+(err?.message||'erreur réseau')+'. Vérifie la liste des affiliés avant de réessayer.','error');
+ }finally{
+  button.disabled=false;button.textContent='Créer le compte affilié';
+ }
 }
 $('createAffiliate').addEventListener('click',createAffiliate);
 $('checkAdminSession').addEventListener('click',checkAdminSession);

@@ -327,12 +327,15 @@ as $
 declare
   v_uid uuid := auth.uid();
   v_phone text;
+  v_phone_confirmed_at timestamptz;
   v_code text;
   v_profile public.dulonbet_affiliate_profiles%rowtype;
 begin
   if v_uid is null then raise exception 'Connexion requise'; end if;
-  select phone into v_phone from auth.users where id = v_uid;
-  if v_phone is null or length(regexp_replace(v_phone, '[^0-9]', '', 'g')) < 8 then
+  select phone, phone_confirmed_at into v_phone, v_phone_confirmed_at
+  from auth.users where id = v_uid;
+  if v_phone is null or v_phone_confirmed_at is null
+     or length(regexp_replace(v_phone, '[^0-9]', '', 'g')) < 8 then
     raise exception 'Un numéro de téléphone vérifié est nécessaire';
   end if;
 
@@ -367,6 +370,7 @@ declare
   v_profile public.dulonbet_affiliate_profiles%rowtype;
   v_settings public.dulonbet_affiliate_settings%rowtype;
   v_amount bigint;
+  v_commission_ids uuid[];
   v_request_id uuid;
 begin
   if v_uid is null then raise exception 'Connexion requise'; end if;
@@ -384,10 +388,15 @@ begin
   end if;
 
   select * into v_settings from public.dulonbet_affiliate_settings where id = true;
-  select coalesce(sum(commission_fcfa), 0)::bigint into v_amount
-  from public.dulonbet_affiliate_commissions
-  where affiliate_user_id = v_uid and status = 'available'
-  ;
+  select coalesce(sum(selected.commission_fcfa), 0)::bigint,
+         coalesce(array_agg(selected.id), array[]::uuid[])
+  into v_amount, v_commission_ids
+  from (
+    select id, commission_fcfa
+    from public.dulonbet_affiliate_commissions
+    where affiliate_user_id = v_uid and status = 'available'
+    for update
+  ) as selected;
 
   if v_amount <= 0 then raise exception 'Aucun gain disponible'; end if;
   if v_amount < v_settings.minimum_payout_fcfa then
@@ -401,7 +410,7 @@ begin
 
   update public.dulonbet_affiliate_commissions
   set status = 'requested', payout_request_id = v_request_id
-  where affiliate_user_id = v_uid and status = 'available';
+  where id = any(v_commission_ids) and status = 'available';
 
   return jsonb_build_object('success', true, 'request_id', v_request_id, 'amount_fcfa', v_amount);
 end;

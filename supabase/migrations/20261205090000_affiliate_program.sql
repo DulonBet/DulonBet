@@ -35,7 +35,7 @@ on conflict (id) do nothing;
 -- Private pepper prevents offline brute-force recovery of low-entropy phone numbers.
 create table if not exists public.dulonbet_affiliate_private_config (
   id boolean primary key default true check (id),
-  phone_hash_pepper bytea not null default gen_random_bytes(32)
+  phone_hash_pepper bytea not null default extensions.gen_random_bytes(32)
 );
 insert into public.dulonbet_affiliate_private_config (id)
 values (true) on conflict (id) do nothing;
@@ -345,7 +345,7 @@ begin
   end if;
 
   loop
-    v_code := upper(substr(encode(gen_random_bytes(8), 'hex'), 1, 8));
+    v_code := upper(substr(encode(extensions.gen_random_bytes(8), 'hex'), 1, 8));
     exit when not exists (
       select 1 from public.dulonbet_affiliate_profiles where referral_code = v_code
     );

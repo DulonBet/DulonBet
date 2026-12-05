@@ -105,7 +105,7 @@ stable
 strict
 security definer
 set search_path = pg_catalog, public, extensions
-as $
+as $func$
 declare
   v_digits text;
   v_normalized text;
@@ -128,7 +128,7 @@ begin
 
   return encode(digest(v_pepper || convert_to(v_normalized, 'UTF8'), 'sha256'), 'hex');
 end;
-$;
+$func$;
 
 create or replace function public.dulonbet_affiliate_is_admin()
 returns boolean

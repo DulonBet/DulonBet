@@ -188,7 +188,14 @@ async function signInWithAffiliateCredentials(){
  const email=normalizeEmail($("affiliateLoginEmail").value),password=$("affiliatePassword").value;
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!password){notice($("authMessage"),"Saisis ton adresse email et ton mot de passe.","error");return;}
  const button=$("affiliatePasswordLogin");button.disabled=true;button.textContent="Connexion…";
- try{const {data,error}=await client.functions.invoke("affiliate-email-access",{body:{action:"login-password",email,password}});if(error||data?.error||!data?.session){notice($("authMessage"),data?.error||error?.message||"Connexion impossible.","error");return;}const {data:sessionData,error:setError}=await client.auth.setSession(data.session);if(setError||!sessionData.user){notice($("authMessage"),"Session invalide. Réessaie.","error");return;}await loadAffiliate(sessionData.user);}catch(e){notice($("authMessage"),"Une erreur empêche la connexion. Réessaie.","error");}finally{button.disabled=false;button.textContent="Se connecter";}
+ try{
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error||!data.user){notice($("authMessage"),"Email ou mot de passe incorrect. Vérifie les informations reçues par email.","error");return;}
+  const {data:profile,error:profileError}=await client.from("dulonbet_affiliate_profiles").select("*").eq("user_id",data.user.id).maybeSingle();
+  if(profileError||!profile||profile.status!=="active"){await client.auth.signOut();notice($("authMessage"),"Ce compte affilié n’est pas encore actif. Contacte l’administrateur.","error");return;}
+  currentProfile=profile;adminMode=false;show("affiliatePanel");await refreshAffiliate();
+ }catch(e){notice($("authMessage"),"Une erreur empêche la connexion. Réessaie.","error");}
+ finally{button.disabled=false;button.textContent="Se connecter";}
 }
 async function loadAffiliate(user){
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();

@@ -32,6 +32,74 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;
 footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 @media(max-width:760px){main{margin:17px auto;padding:0 12px 30px}.hero{padding:22px;border-radius:18px}.grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr 1fr}.card{padding:15px}.row{display:block}.linkrow{display:block}.linkrow button{width:100%;margin-top:8px}header{padding:0 14px}}
 @media(max-width:430px){.metric strong{font-size:21px}.settings-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}}
+
+/* Responsive dashboard layout: desktop workspace, tablet and phone controls */
+html{min-width:320px;scroll-behavior:smooth}
+body{overflow-x:hidden}
+main{width:min(1480px,100%);max-width:1480px;margin:26px auto;padding:0 clamp(12px,2.2vw,32px) 48px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.hero{padding:clamp(22px,2.5vw,34px);border-radius:20px}
+.card{min-width:0}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs{position:sticky;top:68px;z-index:10;padding:10px;background:rgba(243,247,253,.96);border:1px solid #dbe5f3;border-radius:14px;backdrop-filter:blur(10px)}
+.tabs button{flex:0 0 auto}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tablewrap table{min-width:680px}
+.tablewrap th{position:sticky;top:0;background:#f7faff;z-index:1}
+input,select,button,.btn{touch-action:manipulation}
+button,.btn{white-space:normal}
+.row{min-width:0}
+.row>*{min-width:0}
+.linkrow{min-width:0}
+.linkrow input{min-width:0}
+@media(min-width:1100px){
+ main{padding-left:30px;padding-right:30px}
+ .hero{margin-bottom:22px}
+ .card{padding:22px}
+ .grid{gap:16px}
+ .tabs{gap:10px}
+ .tabs button{padding:11px 18px}
+ .tablewrap table{min-width:760px}
+}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-grid,.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ header{height:60px}
+ main{width:100%;margin:14px auto;padding:0 12px 28px}
+ .hero{padding:19px;border-radius:16px}
+ .card{padding:14px;margin:12px 0;border-radius:15px}
+ .tabs{top:60px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:10px 0;padding:8px}
+ .tabs button{min-height:42px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .metric{padding:12px;min-width:0}
+ .metric strong{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
+ .row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+ .row>*{flex:1 1 100%}
+ .row button,.row .btn{width:100%}
+ .linkrow{display:flex;flex-direction:column}
+ .linkrow button{width:100%;margin:0}
+ .actions{display:flex;flex-wrap:wrap}
+ .actions button,.actions .btn{flex:1 1 145px}
+ .tablewrap table{min-width:650px}
+ input,select{font-size:16px;min-height:46px}
+ button,.btn{min-height:46px}
+}
+@media(max-width:420px){
+ main{padding-left:9px;padding-right:9px}
+ .grid{gap:7px}
+ .metric{padding:10px}
+ .metric span{font-size:11px}
+ .metric strong{font-size:18px}
+ .admin-grid,.settings-grid{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+ .card h2{font-size:17px}
+}
+@media(hover:none){
+ button:hover,.btn:hover{filter:none}
+}
+
 </style>
 </head>
 <body>

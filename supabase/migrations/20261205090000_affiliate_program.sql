@@ -387,7 +387,7 @@ begin
   select coalesce(sum(commission_fcfa), 0)::bigint into v_amount
   from public.dulonbet_affiliate_commissions
   where affiliate_user_id = v_uid and status = 'available'
-  for update;
+  ;
 
   if v_amount <= 0 then raise exception 'Aucun gain disponible'; end if;
   if v_amount < v_settings.minimum_payout_fcfa then
@@ -449,6 +449,92 @@ begin
 end;
 $;
 
+
+create or replace function public.dulonbet_affiliate_update_payout_details(
+  p_payout_phone text,
+  p_payout_network text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then raise exception 'Connexion requise'; end if;
+  if p_payout_phone is null or length(regexp_replace(p_payout_phone, '[^0-9]', '', 'g')) < 8 then
+    raise exception 'Numéro de paiement invalide';
+  end if;
+  if p_payout_network not in ('MTN','Moov','Celtiis') then
+    raise exception 'Réseau de paiement invalide';
+  end if;
+
+  update public.dulonbet_affiliate_profiles
+  set payout_phone = trim(p_payout_phone),
+      payout_network = p_payout_network,
+      updated_at = now()
+  where user_id = v_uid;
+
+  if not found then raise exception 'Profil affilié introuvable'; end if;
+  return jsonb_build_object('success', true);
+end;
+$;
+
+create or replace function public.dulonbet_admin_set_affiliate_status(
+  p_user_id uuid,
+  p_status text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  if not public.dulonbet_affiliate_is_admin() then raise exception 'Accès administrateur requis'; end if;
+  if p_status not in ('active','suspended','pending') then raise exception 'Statut invalide'; end if;
+  update public.dulonbet_affiliate_profiles
+  set status = p_status, updated_at = now()
+  where user_id = p_user_id;
+  if not found then raise exception 'Affilié introuvable'; end if;
+  return jsonb_build_object('success', true, 'status', p_status);
+end;
+$;
+
+create or replace function public.dulonbet_admin_update_affiliate_settings(
+  p_threshold bigint,
+  p_bonus_below bigint,
+  p_bonus_from bigint,
+  p_deposit_rate numeric,
+  p_withdrawal_rate numeric,
+  p_minimum_payout bigint
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  if not public.dulonbet_affiliate_is_admin() then raise exception 'Accès administrateur requis'; end if;
+  if p_threshold <= 0 or p_bonus_below < 0 or p_bonus_from < 0
+     or p_deposit_rate < 0 or p_deposit_rate > 1
+     or p_withdrawal_rate < 0 or p_withdrawal_rate > 1
+     or p_minimum_payout < 0 then
+    raise exception 'Paramètres de commission invalides';
+  end if;
+  update public.dulonbet_affiliate_settings
+  set first_deposit_threshold_fcfa = p_threshold,
+      first_deposit_bonus_below_fcfa = p_bonus_below,
+      first_deposit_bonus_from_fcfa = p_bonus_from,
+      subsequent_deposit_rate = p_deposit_rate,
+      withdrawal_rate = p_withdrawal_rate,
+      minimum_payout_fcfa = p_minimum_payout,
+      updated_at = now()
+  where id = true;
+  return jsonb_build_object('success', true);
+end;
+$;
+
 -- Prevent clients and affiliates from writing financial records directly.
 alter table public.dulonbet_affiliate_profiles enable row level security;
 alter table public.dulonbet_affiliate_settings enable row level security;
@@ -497,6 +583,9 @@ revoke all on function public.dulonbet_attach_affiliate_referral(text,text) from
 revoke all on function public.dulonbet_affiliate_apply(text) from public, anon;
 revoke all on function public.dulonbet_affiliate_request_payout() from public, anon;
 revoke all on function public.dulonbet_admin_process_affiliate_payout(uuid,text,text) from public, anon;
+revoke all on function public.dulonbet_affiliate_update_payout_details(text,text) from public, anon;
+revoke all on function public.dulonbet_admin_set_affiliate_status(uuid,text) from public, anon;
+revoke all on function public.dulonbet_admin_update_affiliate_settings(bigint,bigint,bigint,numeric,numeric,bigint) from public, anon;
 revoke all on function public.dulonbet_affiliate_phone_hash(text) from public, anon, authenticated;
 revoke all on function public.dulonbet_affiliate_create_commission() from public, anon, authenticated;
 
@@ -504,4 +593,7 @@ grant execute on function public.dulonbet_attach_affiliate_referral(text,text) t
 grant execute on function public.dulonbet_affiliate_apply(text) to authenticated;
 grant execute on function public.dulonbet_affiliate_request_payout() to authenticated;
 grant execute on function public.dulonbet_admin_process_affiliate_payout(uuid,text,text) to authenticated;
+grant execute on function public.dulonbet_affiliate_update_payout_details(text,text) to authenticated;
+grant execute on function public.dulonbet_admin_set_affiliate_status(uuid,text) to authenticated;
+grant execute on function public.dulonbet_admin_update_affiliate_settings(bigint,bigint,bigint,numeric,numeric,bigint) to authenticated;
 grant execute on function public.dulonbet_affiliate_phone_hash(text) to service_role;

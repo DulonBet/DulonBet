@@ -135,7 +135,8 @@ begin
 
   select * into v_referral
   from public.dulonbet_affiliate_referrals
-  where phone_hash = v_phone_hash;
+  where phone_hash = v_phone_hash
+  for update;
 
   if not found then
     return new;
@@ -259,50 +260,18 @@ begin
     raise exception 'Ce numéro est déjà attribué à un autre affilié';
   end if;
 
-  -- Backfill commissions if the transaction was already validated before attribution.
-  perform public.dulonbet_affiliate_create_commission_for_reference(v_tx.reference);
+  -- Re-fire the isolated ledger trigger for a transaction that completed before attribution.
+  if v_tx.operation_type = 'Dépôt' and v_tx.xbet_credit_status = 'credited' then
+    update public.dulonbet_transactions
+    set xbet_credit_status = 'credited'
+    where reference = v_tx.reference;
+  elsif v_tx.operation_type = 'Retrait' and v_tx.status = 'xbet_validated' then
+    update public.dulonbet_transactions
+    set status = 'xbet_validated'
+    where reference = v_tx.reference;
+  end if;
 
   return jsonb_build_object('success', true, 'already_attributed', v_ref.source_transaction_reference <> v_tx.reference);
-end;
-$$;
-
--- Re-evaluate an existing transaction after its referral has been attached.
-create or replace function public.dulonbet_affiliate_create_commission_for_reference(p_reference text)
-returns void
-language plpgsql
-security definer
-set search_path = public, extensions
-as $$
-declare
-  v_tx public.dulonbet_transactions%rowtype;
-begin
-  select * into v_tx from public.dulonbet_transactions where reference = p_reference;
-  if found then
-    perform public.dulonbet_affiliate_create_commission_for_row(v_tx);
-  end if;
-end;
-$$;
-
--- Internal row processor shared by the transaction trigger and attribution backfill.
-create or replace function public.dulonbet_affiliate_create_commission_for_row(p_tx public.dulonbet_transactions)
-returns void
-language plpgsql
-security definer
-set search_path = public, extensions
-as $$
-begin
-  -- Reuse the exact same idempotent trigger logic by issuing no transaction update:
-  -- commission logic is implemented inline below for the backfill case.
-  if p_tx.phone is null then return; end if;
-  -- Backfill is intentionally delegated to a harmless update of a dedicated status field
-  -- only where the row already meets the final eligibility condition.
-  if p_tx.operation_type = 'Dépôt' and p_tx.xbet_credit_status = 'credited' then
-    update public.dulonbet_transactions set xbet_credit_status = 'credited'
-    where reference = p_tx.reference;
-  elsif p_tx.operation_type = 'Retrait' and p_tx.status = 'xbet_validated' then
-    update public.dulonbet_transactions set status = 'xbet_validated'
-    where reference = p_tx.reference;
-  end if;
 end;
 $$;
 
@@ -353,8 +322,6 @@ grant select on public.dulonbet_affiliate_settings to authenticated;
 revoke all on function public.dulonbet_attach_affiliate_referral(text,text) from public, anon, authenticated;
 revoke all on function public.dulonbet_affiliate_phone_hash(text) from public, anon, authenticated;
 revoke all on function public.dulonbet_affiliate_create_commission() from public, anon, authenticated;
-revoke all on function public.dulonbet_affiliate_create_commission_for_reference(text) from public, anon, authenticated;
-revoke all on function public.dulonbet_affiliate_create_commission_for_row(public.dulonbet_transactions) from public, anon, authenticated;
 
 grant execute on function public.dulonbet_attach_affiliate_referral(text,text) to service_role;
 grant execute on function public.dulonbet_affiliate_phone_hash(text) to service_role;

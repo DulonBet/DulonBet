@@ -108,16 +108,16 @@ button,.btn{white-space:normal}
 <section class="hero"><div class="eyebrow">Programme partenaire DulonBet</div><h1>Recommande. Partage. Gagne.</h1><p>Un espace dédié pour suivre tes filleuls, tes commissions et tes demandes de paiement. Les clients parrainés continuent d'utiliser le site sans créer de compte.</p></section>
 
 <section id="authPanel" class="card auth-card">
-<h2>Connexion affilié par téléphone</h2>
-<div id="authMessage" class="note">Connecte-toi avec ton numéro. Un code de vérification SMS sera envoyé.</div>
-<div id="phoneStep">
-<div class="field"><label for="affiliatePhone">Numéro de téléphone</label><input id="affiliatePhone" type="tel" autocomplete="tel" placeholder="+229 01 XX XX XX XX"></div>
-<button id="sendOtp">Recevoir mon code SMS</button>
+<h2>Connexion affilié par email</h2>
+<div id="authMessage" class="note">Saisis l’adresse email enregistrée pour recevoir un code de vérification.</div>
+<div id="emailStep">
+<div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div>
+<button id="sendOtp">Recevoir mon code par email</button>
 </div>
 <div id="otpStep" class="hidden">
-<div class="field"><label for="affiliateOtp">Code reçu par SMS</label><input id="affiliateOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code de vérification"></div>
+<div class="field"><label for="affiliateOtp">Code reçu par email</label><input id="affiliateOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code de vérification"></div>
 <button id="verifyOtp">Vérifier et continuer</button>
-<button id="changePhone" class="secondary">Changer de numéro</button>
+<button id="changeEmail" class="secondary">Changer d’adresse email</button>
 </div>
 <hr style="border:0;border-top:1px solid #e5edf7;margin:22px 0">
 
@@ -169,32 +169,25 @@ const $=id=>document.getElementById(id);
 const money=n=>(Number(n)||0).toLocaleString('fr-FR')+' F';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let currentProfile=null, adminMode=false, pendingPhone='';
+let currentProfile=null, adminMode=false, pendingEmail='';
 function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');}
 function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));}
-function normalizePhone(value){
- let d=String(value||'').replace(/\D/g,'');
- if(d.startsWith('00229'))d=d.slice(2);
- if(d.startsWith('229'))return '+'+d;
- if(/^01\d{8}$/.test(d))return '+229'+d;
- if(value.trim().startsWith('+')&&d.length>=10)return '+'+d;
- return '';
-}
-async function signInPhone(){
- const phone=normalizePhone($('affiliatePhone').value);
- if(!phone){notice($('authMessage'),'Saisis un numéro valide, par exemple +229 01 XX XX XX XX.','error');return;}
- pendingPhone=phone;$('sendOtp').disabled=true;
- const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:false}});
+function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
+async function signInEmail(){
+ const email=normalizeEmail($('affiliateEmail').value);
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
+ pendingEmail=email;$('sendOtp').disabled=true;
+ const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
  $('sendOtp').disabled=false;
- if(error){notice($('authMessage'),'Envoi SMS impossible : '+error.message,'error');return;}
- $('phoneStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
- notice($('authMessage'),'Code envoyé au '+phone+'. Saisis le code reçu par SMS.');
+ if(error){notice($('authMessage'),'Envoi email impossible : '+error.message,'error');return;}
+ $('emailStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
+ notice($('authMessage'),'Code envoyé à '+email+'. Consulte ta boîte de réception et tes courriers indésirables.');
 }
-async function verifyPhone(){
+async function verifyEmail(){
  const token=$('affiliateOtp').value.trim();
- if(token.length<4){notice($('authMessage'),'Saisis le code reçu par SMS.','error');return;}
+ if(token.length<4){notice($('authMessage'),'Saisis le code reçu par email.','error');return;}
  $('verifyOtp').disabled=true;
- const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+ const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'email'});
  $('verifyOtp').disabled=false;
  if(error){notice($('authMessage'),'Code non vérifié : '+error.message,'error');return;}
  await loadAffiliate(data.user);
@@ -217,7 +210,7 @@ async function refreshAffiliate(){
  ]);
  if(refs.error||comm.error||payouts.error){console.error(refs.error,comm.error,payouts.error);return;}
  const rr=refs.data||[],cc=comm.data||[],pp=payouts.data||[];
- $('affiliateIdentity').textContent=(currentProfile.display_name||currentProfile.phone_e164||'Affilié')+' · Code '+currentProfile.referral_code;
+ $('affiliateIdentity').textContent=(currentProfile.display_name||currentProfile.email||'Affilié')+' · Code '+currentProfile.referral_code;
  $('affiliateStatus').textContent=currentProfile.status==='active'?'Actif':currentProfile.status==='suspended'?'Suspendu':'En attente';
  $('affiliateStatus').className='pill '+(currentProfile.status==='active'?'green':currentProfile.status==='suspended'?'red':'gold');
  $('pendingNotice').classList.toggle('hidden',currentProfile.status==='active');
@@ -290,9 +283,9 @@ async function saveSettings(){
  if(error){notice($('adminMessage'),error.message,'error');return;}
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
-$('sendOtp').addEventListener('click',signInPhone);
-$('verifyOtp').addEventListener('click',verifyPhone);
-$('changePhone').addEventListener('click',()=>{$('otpStep').classList.add('hidden');$('phoneStep').classList.remove('hidden');});
+$('sendOtp').addEventListener('click',signInEmail);
+$('verifyOtp').addEventListener('click',verifyEmail);
+$('changeEmail').addEventListener('click',()=>{$('otpStep').classList.add('hidden');$('emailStep').classList.remove('hidden');});
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);
 $('savePayoutDetails').addEventListener('click',savePayoutDetails);

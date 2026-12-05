@@ -171,12 +171,16 @@ function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
- pendingEmail=email;$('sendOtp').disabled=true;
- const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin+'/affiliation.html'}});
- $('sendOtp').disabled=false;
- if(error){notice($('authMessage'),'Envoi email impossible : '+error.message,'error');return;}
- notice($('authMessage'),'Lien de connexion envoyé à '+email+'. Ouvre le message reçu pour accéder à ton espace affilié.');
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
+ const button=$('sendOtp'), original=button.textContent;
+ button.disabled=true;button.textContent='Envoi en cours…';
+ try{
+  const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'login',email}});
+  if(error||data?.error){notice($('authMessage'),data?.error||error?.message||'Envoi du lien impossible. Réessaie.','error');return;}
+  notice($('authMessage'),data?.message||'Lien de connexion envoyé. Vérifie ta boîte email.','success');
+  $('emailSentNotice').classList.remove('hidden');
+ }catch(e){notice($('authMessage'),'Une erreur empêche l’envoi du lien : '+(e?.message||'réessaie.'),'error');}
+ finally{button.disabled=false;button.textContent=original;}
 }
 async function loadAffiliate(user){
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
@@ -269,7 +273,7 @@ async function saveSettings(){
  if(error){notice($('adminMessage'),error.message,'error');return;}
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
-$('sendOtp').addEventListener('click',signInEmail);
+$('sendOtp').addEventListener('click',signInEmail);\n$('affiliateEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInEmail();}});
 
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);

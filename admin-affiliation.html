@@ -315,7 +315,7 @@ async function applicationAction(button){
 async function createAffiliate(){
  const name=$('newAffiliateName').value.trim(),email=$('newAffiliateEmail').value.trim().toLowerCase();
  if(name.length<2){notice($('createAffiliateMessage'),'Saisis le nom de l’affilié.','error');return;}
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('createAffiliateMessage'),'Saisis une adresse email valide.','error');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('createAffiliateMessage'),'Saisis une adresse email valide.','error');return;}
  const button=$('createAffiliate');button.disabled=true;button.textContent='Création…';
  const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:name,email}});
  button.disabled=false;button.textContent='Créer le compte affilié';
@@ -337,7 +337,7 @@ $('shareLink').addEventListener('click',async()=>{const url=$('referralLink').va
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['Affiliates','Referrals','Commissions','Payments','Settings'].forEach((x,i)=>$('admin'+x+'Tab').classList.toggle('hidden',b.dataset.tab!==['affiliates','referrals','commissions','payments','settings'][i]));}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-affiliate-status]');if(a)adminAction(a);const p=e.target.closest('[data-payment-status]');if(p)paymentAction(p);});
 document.addEventListener('click',e=>{const app=e.target.closest('[data-application-action]');if(app)applicationAction(app);const emailBtn=e.target.closest('[data-set-affiliate-email]');if(emailBtn)setAffiliateEmail(emailBtn);});
-async function setAffiliateEmail(button){const user_id=button.dataset.setAffiliateEmail;const email=document.querySelector('[data-affiliate-email-input="'+user_id+'"]')?.value.trim().toLowerCase()||'';if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert('Saisis une adresse email valide.');return;}button.disabled=true;const {data,error}=await client.functions.invoke('admin-set-affiliate-email',{body:{user_id,email}});button.disabled=false;if(error||data?.error){alert(data?.error||error?.message||'Mise à jour impossible.');return;}alert('Adresse email enregistrée. L’affilié pourra désormais recevoir son code par email.');await refreshAdmin();}
+async function setAffiliateEmail(button){const user_id=button.dataset.setAffiliateEmail;const email=document.querySelector('[data-affiliate-email-input="'+user_id+'"]')?.value.trim().toLowerCase()||'';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Saisis une adresse email valide.');return;}button.disabled=true;const {data,error}=await client.functions.invoke('admin-set-affiliate-email',{body:{user_id,email}});button.disabled=false;if(error||data?.error){alert(data?.error||error?.message||'Mise à jour impossible.');return;}alert('Adresse email enregistrée. L’affilié pourra désormais recevoir son code par email.');await refreshAdmin();}
 (async()=>{
  const {data:{session}}=await client.auth.getSession();
  if(session?.user){

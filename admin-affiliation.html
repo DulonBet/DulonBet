@@ -272,8 +272,17 @@ async function refreshAdmin(){
 }
 async function adminAction(button){
  const user=button.dataset.user, status=button.dataset.affiliateStatus;
- const {error}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:user,p_status:status});
- if(error){alert(error.message);return;}await refreshAdmin();
+ button.disabled=true;
+ if(status==='active'){
+  const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'activate',user_id:user}});
+  if(error||data?.error){button.disabled=false;notice($('adminMessage'),data?.error||error?.message||'Activation impossible.','error');return;}
+  notice($('adminMessage'),data?.email_sent?'Affilié activé. Code de parrainage, lien personnel et lien de connexion envoyés à '+data.email+'.':(data?.warning||'Affilié activé, mais l’email n’a pas été envoyé.'),data?.email_sent?'success':'error');
+ }else{
+  const {error}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:user,p_status:status});
+  if(error){button.disabled=false;notice($('adminMessage'),error.message,'error');return;}
+  notice($('adminMessage'),'Compte affilié suspendu.','success');
+ }
+ await refreshAdmin();
 }
 async function paymentAction(button){
  const {error}=await client.rpc('dulonbet_admin_process_affiliate_payout',{p_request_id:button.dataset.id,p_status:button.dataset.paymentStatus,p_admin_note:null});
@@ -304,12 +313,13 @@ async function applicationAction(button){
  button.disabled=true;button.textContent='Création…';
  const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:row.display_name,email:row.email,phone:row.phone_e164}});
  if(error||data?.error){button.disabled=false;notice($('adminApplicationMessage'),data?.error||error?.message||'Création du compte impossible.','error');return;}
- const {error:activateError}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:data.user_id,p_status:'active'});
+ const {data:activation,error:activateError}=await client.functions.invoke('affiliate-email-access',{body:{action:'activate',user_id:data.user_id}});
+ if(activateError||activation?.error){button.disabled=false;notice($('adminApplicationMessage'),activation?.error||activateError?.message||'Activation impossible.','error');await refreshAdmin();return;}
  if(activateError){button.disabled=false;notice($('adminApplicationMessage'),'Le compte a été créé mais son activation doit être terminée dans l’onglet Affiliés : '+activateError.message,'error');await refreshAdmin();return;}
  const {data:{user}}=await client.auth.getUser();
  const {error:updateError}=await client.from('dulonbet_affiliate_applications').update({status:'approved',reviewed_at:new Date().toISOString(),reviewed_by:user?.id||null}).eq('id',id).eq('status','pending');
  if(updateError){notice($('adminApplicationMessage'),'Compte affilié créé et activé, mais le statut de la demande n’a pas pu être actualisé : '+updateError.message,'error');await refreshAdmin();return;}
- notice($('adminApplicationMessage'),'Demande approuvée. Compte affilié actif créé. La personne peut se connecter depuis la page Affiliation avec son adresse email et le code reçu par email.','success');
+ notice($('adminApplicationMessage'),activation?.email_sent?'Demande approuvée et compte activé. Code, lien personnel et lien de connexion envoyés à '+row.email+'.':(activation?.warning||'Compte activé, mais l’email n’a pas été envoyé.'),activation?.email_sent?'success':'error');
  await refreshAdmin();
 }
 async function createAffiliate(){
@@ -321,7 +331,7 @@ async function createAffiliate(){
  button.disabled=false;button.textContent='Créer le compte affilié';
  if(error){notice($('createAffiliateMessage'),error.message||'Création impossible.','error');return;}
  if(data?.error){notice($('createAffiliateMessage'),data.error,'error');return;}
- notice($('createAffiliateMessage'),'Compte créé. Code affilié : '+data.referral_code+'. Statut : en attente d’activation.','success');
+ notice($('createAffiliateMessage'),'Compte créé. Code affilié : '+data.referral_code+'. Statut : en attente d’activation. Le code et le lien personnel seront envoyés automatiquement par email dès que tu activeras le compte.','success');
  $('newAffiliateName').value='';$('newAffiliateEmail').value='';await refreshAdmin();
 }
 $('createAffiliate').addEventListener('click',createAffiliate);

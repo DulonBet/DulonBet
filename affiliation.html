@@ -43,6 +43,7 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 <h2>Connexion affilié par téléphone</h2>
 <div id="authMessage" class="note">Connecte-toi avec ton numéro. Un code de vérification SMS sera envoyé.</div>
 <div id="phoneStep">
+<div class="field"><label for="affiliateName">Nom ou nom commercial (facultatif)</label><input id="affiliateName" autocomplete="name" placeholder="Ton nom"></div>
 <div class="field"><label for="affiliatePhone">Numéro de téléphone</label><input id="affiliatePhone" type="tel" autocomplete="tel" placeholder="+229 01 XX XX XX XX"></div>
 <button id="sendOtp">Recevoir mon code SMS</button>
 </div>
@@ -73,7 +74,7 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 <div class="card">
 <h2>Mon lien de parrainage</h2>
 <p class="muted small">Partage ce lien. Le client n'a pas besoin de créer un compte : son numéro utilisé sur sa transaction permet de rattacher son activité à ton compte.</p>
-<div class="linkrow"><input id="referralLink" readonly value=""><button id="copyLink">Copier le lien</button></div>
+<div class="linkrow"><input id="referralLink" readonly value=""><button id="copyLink">Copier le lien</button><button id="shareLink" class="secondary">Partager</button></div>
 <div id="shareMessage" class="small muted" style="margin-top:8px"></div>
 </div>
 <div class="card">
@@ -94,11 +95,13 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="row" style="align-items:center"><div><h2>Administration des affiliés</h2><div class="muted small">Gestion des comptes, des commissions et des paiements.</div></div><button id="adminLogout" class="secondary">Déconnexion</button></div>
-<div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
+<div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="referrals">Filleuls</button><button data-tab="commissions">Commissions</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
 <div id="adminAffiliatesTab">
 <div class="grid" style="margin-bottom:14px"><div class="metric"><span>Affiliés inscrits</span><strong id="adminCount">0</strong></div><div class="metric"><span>Actifs</span><strong id="adminActive">0</strong></div><div class="metric"><span>Commissions</span><strong id="adminCommissions">0 F</strong></div><div class="metric"><span>À payer</span><strong id="adminDue">0 F</strong></div></div>
 <div class="tablewrap"><table><thead><tr><th>Affilié</th><th>Code</th><th>Coordonnées</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminAffiliateRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
 </div>
+<div id="adminReferralsTab" class="hidden"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Affilié</th><th>Client</th><th>Premier dépôt qualifié</th></tr></thead><tbody id="adminReferralRows"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div></div>
+<div id="adminCommissionsTab" class="hidden"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Affilié</th><th>Type</th><th>Opération</th><th>Commission</th><th>État</th></tr></thead><tbody id="adminCommissionRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></div>
 <div id="adminPaymentsTab" class="hidden"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Affilié</th><th>Montant</th><th>Destination</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="adminPaymentRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></div>
 <div id="adminSettingsTab" class="hidden">
 <div class="note">Les règles ci-dessous pilotent les nouvelles commissions. Les opérations 1XBET et FeexPay ne sont pas modifiées.</div>
@@ -158,7 +161,7 @@ async function verifyPhone(){
  await loadAffiliate(data.user);
 }
 async function loadAffiliate(user){
- const {data,error}=await client.rpc('dulonbet_affiliate_apply',{p_display_name:null});
+ const {data,error}=await client.rpc('dulonbet_affiliate_apply',{p_display_name:$('affiliateName').value.trim()||null});
  if(error){notice($('authMessage'),'Impossible de créer ton espace affilié : '+error.message,'error');return;}
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
  if(profileError||!profile){notice($('authMessage'),'Profil affilié introuvable. Réessaie.','error');return;}
@@ -180,7 +183,7 @@ async function refreshAffiliate(){
  $('referralLink').value='https://www.dulonbet.com/?ref='+encodeURIComponent(currentProfile.referral_code);
  $('payoutPhone').value=currentProfile.payout_phone||'';
  $('payoutNetwork').value=currentProfile.payout_network||'';
- const total=cc.reduce((a,x)=>a+Number(x.commission_fcfa),0);
+ const total=cc.filter(x=>x.status!=='reversed').reduce((a,x)=>a+Number(x.commission_fcfa),0);
  const available=cc.filter(x=>x.status==='available').reduce((a,x)=>a+Number(x.commission_fcfa),0);
  const paid=cc.filter(x=>x.status==='paid').reduce((a,x)=>a+Number(x.commission_fcfa),0);
  $('metricReferrals').textContent=rr.length;$('metricEarned').textContent=money(total);$('metricAvailable').textContent=money(available);$('metricPaid').textContent=money(paid);
@@ -209,17 +212,20 @@ async function loadAdmin(){
  adminMode=true;show('adminPanel');await refreshAdmin();
 }
 async function refreshAdmin(){
- const [a,c,p,s]=await Promise.all([
+ const [a,c,p,s,r]=await Promise.all([
   client.from('dulonbet_affiliate_profiles').select('*').order('created_at',{ascending:false}),
-  client.from('dulonbet_affiliate_commissions').select('affiliate_user_id,commission_fcfa,status'),
+  client.from('dulonbet_affiliate_commissions').select('*,dulonbet_affiliate_profiles(display_name,phone_e164,referral_code)').order('created_at',{ascending:false}),
   client.from('dulonbet_affiliate_payout_requests').select('*,dulonbet_affiliate_profiles(display_name,phone_e164,referral_code)').order('requested_at',{ascending:false}),
-  client.from('dulonbet_affiliate_settings').select('*').eq('id',true).maybeSingle()
+  client.from('dulonbet_affiliate_settings').select('*').eq('id',true).maybeSingle(),
+  client.from('dulonbet_affiliate_referrals').select('*,dulonbet_affiliate_profiles(display_name,phone_e164,referral_code)').order('attributed_at',{ascending:false})
  ]);
- if(a.error||c.error||p.error||s.error){notice($('adminMessage'),'Erreur de lecture : '+[a.error,c.error,p.error,s.error].filter(Boolean).map(x=>x.message).join(' / '),'error');return;}
- const affiliates=a.data||[], commissions=c.data||[], payouts=p.data||[], settings=s.data;
+ if(a.error||c.error||p.error||s.error||r.error){notice($('adminMessage'),'Erreur de lecture : '+[a.error,c.error,p.error,s.error,r.error].filter(Boolean).map(x=>x.message).join(' / '),'error');return;}
+ const affiliates=a.data||[], commissions=c.data||[], payouts=p.data||[], settings=s.data, referrals=r.data||[];
  $('adminCount').textContent=affiliates.length;$('adminActive').textContent=affiliates.filter(x=>x.status==='active').length;
  $('adminCommissions').textContent=money(commissions.reduce((n,x)=>n+Number(x.commission_fcfa),0));
  $('adminDue').textContent=money(commissions.filter(x=>['available','requested'].includes(x.status)).reduce((n,x)=>n+Number(x.commission_fcfa),0));
+ $('adminReferralRows').innerHTML=referrals.length?referrals.map(x=>'<tr><td>'+new Date(x.attributed_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.phone_e164||x.affiliate_user_id.slice(0,8))+'<br><small>'+esc(x.dulonbet_affiliate_profiles?.referral_code||'')+'</small></td><td>•••• '+esc(x.phone_last4||'----')+'</td><td>'+(x.first_qualified_deposit_at?new Date(x.first_qualified_deposit_at).toLocaleDateString('fr-FR'):'Pas encore')+'</td></tr>').join(''):'<tr><td colspan="4">Aucun filleul.</td></tr>';
+ $('adminCommissionRows').innerHTML=commissions.length?commissions.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.phone_e164||x.affiliate_user_id.slice(0,8))+'</td><td>'+esc(x.commission_type)+'</td><td>'+esc(x.operation_type)+' · '+money(x.transaction_amount_fcfa)+'</td><td><b>'+money(x.commission_fcfa)+'</b></td><td>'+esc(x.status)+'</td></tr>').join(''):'<tr><td colspan="6">Aucune commission.</td></tr>';
  $('adminAffiliateRows').innerHTML=affiliates.length?affiliates.map(x=>'<tr><td>'+esc(x.display_name||x.phone_e164||x.user_id.slice(0,8))+'<br><small>'+esc(x.phone_e164||'')+'</small></td><td><b>'+esc(x.referral_code)+'</b></td><td>'+esc(x.payout_phone||'—')+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='active'?'green':x.status==='suspended'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status!=='active'?'<button data-affiliate-status="active" data-user="'+x.user_id+'">Activer</button>':'')+(x.status!=='suspended'?'<button class="red" data-affiliate-status="suspended" data-user="'+x.user_id+'">Suspendre</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="5">Aucun affilié.</td></tr>';
  $('adminPaymentRows').innerHTML=payouts.length?payouts.map(x=>'<tr><td>'+new Date(x.requested_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.dulonbet_affiliate_profiles?.display_name||x.dulonbet_affiliate_profiles?.phone_e164||x.affiliate_user_id.slice(0,8))+'</td><td><b>'+money(x.amount_fcfa)+'</b></td><td>'+esc(x.payout_phone)+'<br>'+esc(x.payout_network||'')+'</td><td><span class="pill '+(x.status==='paid'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td><td><div class="actions">'+(x.status==='pending'?'<button data-payment-status="approved" data-id="'+x.id+'">Approuver</button>':'')+(x.status==='pending'||x.status==='approved'?'<button data-payment-status="paid" data-id="'+x.id+'">Marquer payé</button><button class="red" data-payment-status="rejected" data-id="'+x.id+'">Refuser</button>':'')+'</div></td></tr>').join(''):'<tr><td colspan="6">Aucune demande.</td></tr>';
  if(settings){$('sThreshold').value=settings.first_deposit_threshold_fcfa;$('sBonusBelow').value=settings.first_deposit_bonus_below_fcfa;$('sBonusFrom').value=settings.first_deposit_bonus_from_fcfa;$('sDepositRate').value=Number(settings.subsequent_deposit_rate)*100;$('sWithdrawalRate').value=Number(settings.withdrawal_rate)*100;$('sMinPayout').value=settings.minimum_payout_fcfa;}
@@ -253,7 +259,8 @@ $('savePayoutDetails').addEventListener('click',savePayoutDetails);
 $('requestPayout').addEventListener('click',requestPayout);
 $('saveSettings').addEventListener('click',saveSettings);
 $('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('referralLink').value);$('shareMessage').textContent='Lien copié. Partage-le à tes contacts.';}catch(_){$('referralLink').select();$('shareMessage').textContent='Sélectionne et copie le lien.';}});
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['Affiliates','Payments','Settings'].forEach((x,i)=>$('admin'+x+'Tab').classList.toggle('hidden',b.dataset.tab!==['affiliates','payments','settings'][i]));}));
+$('shareLink').addEventListener('click',async()=>{const url=$('referralLink').value;try{if(navigator.share)await navigator.share({title:'DulonBet',text:'Utilise mon lien de parrainage DulonBet :',url});else{await navigator.clipboard.writeText(url);$('shareMessage').textContent='Lien copié.';}}catch(_){}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['Affiliates','Referrals','Commissions','Payments','Settings'].forEach((x,i)=>$('admin'+x+'Tab').classList.toggle('hidden',b.dataset.tab!==['affiliates','referrals','commissions','payments','settings'][i]));}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-affiliate-status]');if(a)adminAction(a);const p=e.target.closest('[data-payment-status]');if(p)paymentAction(p);});
 (async()=>{
  const {data:{session}}=await client.auth.getSession();

@@ -260,7 +260,7 @@ async function refreshAdmin(){
  ]);
  if(a.error||c.error||p.error||s.error||r.error||ap.error){notice($('adminMessage'),'Erreur de lecture : '+[a.error,c.error,p.error,s.error,r.error,ap.error].filter(Boolean).map(x=>x.message).join(' / '),'error');return;}
  const affiliates=a.data||[], commissions=c.data||[], payouts=p.data||[], settings=s.data, referrals=r.data||[], applications=ap.data||[];
- $('adminApplicationRows').innerHTML=applications.length?applications.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.display_name)+'</td><td>'+esc(x.email||'—')+'</td><td><span class="pill '+(x.status==='approved'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td><td>'+(x.status==='pending'?'<div class="actions"><button data-application-action="approve" data-id="'+x.id+'">Approuver</button><button class="red" data-application-action="reject" data-id="'+x.id+'">Refuser</button></div>':'—')+'</td></tr>').join(''):'<tr><td colspan="5">Aucune demande reçue.</td></tr>';
+ $('adminApplicationRows').innerHTML=applications.length?applications.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td><td>'+esc(x.display_name)+'</td><td>'+esc(x.email||x.phone_e164||'—')+'</td><td><span class="pill '+(x.status==='approved'?'green':x.status==='rejected'?'red':'gold')+'">'+esc(x.status)+'</span></td><td>'+(x.status==='pending'?'<div class="actions"><button data-application-action="approve" data-id="'+x.id+'">Approuver</button><button class="red" data-application-action="reject" data-id="'+x.id+'">Refuser</button></div>':'—')+'</td></tr>').join(''):'<tr><td colspan="5">Aucune demande reçue.</td></tr>';
  $('adminCount').textContent=affiliates.length;$('adminActive').textContent=affiliates.filter(x=>x.status==='active').length;
  $('adminCommissions').textContent=money(commissions.reduce((n,x)=>n+Number(x.commission_fcfa),0));
  $('adminDue').textContent=money(commissions.filter(x=>['available','requested'].includes(x.status)).reduce((n,x)=>n+Number(x.commission_fcfa),0));
@@ -302,7 +302,7 @@ async function applicationAction(button){
  if(decision!=='approve')return;
  if(!confirm('Approuver '+row.display_name+' et créer son compte affilié ?'))return;
  button.disabled=true;button.textContent='Création…';
- const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:row.display_name,email:row.email}});
+ const {data,error}=await client.functions.invoke('admin-create-affiliate',{body:{display_name:row.display_name,email:row.email,phone:row.phone_e164}});
  if(error||data?.error){button.disabled=false;notice($('adminApplicationMessage'),data?.error||error?.message||'Création du compte impossible.','error');return;}
  const {error:activateError}=await client.rpc('dulonbet_admin_set_affiliate_status',{p_user_id:data.user_id,p_status:'active'});
  if(activateError){button.disabled=false;notice($('adminApplicationMessage'),'Le compte a été créé mais son activation doit être terminée dans l’onglet Affiliés : '+activateError.message,'error');await refreshAdmin();return;}

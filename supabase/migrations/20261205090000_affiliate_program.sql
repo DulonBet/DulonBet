@@ -323,7 +323,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public, auth, extensions
-as $
+as $func$
 declare
   v_uid uuid := auth.uid();
   v_phone text;
@@ -364,7 +364,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public, extensions
-as $
+as $func$
 declare
   v_uid uuid := auth.uid();
   v_profile public.dulonbet_affiliate_profiles%rowtype;
@@ -425,7 +425,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public
-as $
+as $func$
 declare
   v_request public.dulonbet_affiliate_payout_requests%rowtype;
 begin
@@ -467,7 +467,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public
-as $
+as $func$
 declare
   v_uid uuid := auth.uid();
 begin
@@ -498,7 +498,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public
-as $
+as $func$
 begin
   if not public.dulonbet_affiliate_is_admin() then raise exception 'Accès administrateur requis'; end if;
   if p_status not in ('active','suspended','pending') then raise exception 'Statut invalide'; end if;
@@ -522,7 +522,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public
-as $
+as $func$
 begin
   if not public.dulonbet_affiliate_is_admin() then raise exception 'Accès administrateur requis'; end if;
   if p_threshold <= 0 or p_bonus_below < 0 or p_bonus_from < 0

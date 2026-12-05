@@ -13,7 +13,9 @@
     .brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 22px;color:#fff;font-size:22px;font-weight:900;letter-spacing:.4px}
     .brand img{width:38px;height:38px;object-fit:contain}
     .brand span{color:#ff4655}
-    .card{width:100%;padding:25px;border:1px solid rgba(190,215,255,.28);border-radius:20px;background:linear-gradient(135deg,#12366f 0%,#0c2857 58%,#091f49 100%);text-align:center;box-shadow:none}
+    .card{position:relative;width:100%;padding:42px 25px 25px;border:1px solid rgba(190,215,255,.28);border-radius:20px;background:linear-gradient(135deg,#12366f 0%,#0c2857 58%,#091f49 100%);text-align:center;box-shadow:none}
+    .close-page{position:absolute;top:12px;right:13px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(220,232,255,.35);border-radius:50%;background:transparent;color:#fff;font-size:25px;font-weight:400;line-height:1;text-decoration:none;cursor:pointer}
+    .close-page:hover{background:rgba(255,255,255,.12)}
     h1{margin:0 0 8px;color:#ff4655;font-size:21px;line-height:1.3}
     .intro{margin:0 0 21px;color:#dce8ff;font-size:13px;line-height:1.5}
     form{display:grid;gap:10px;text-align:left}
@@ -26,13 +28,14 @@
     #feedback{min-height:18px;margin:3px 0 0;color:#fff;font-size:13px;line-height:1.45;text-align:center}
     .back{margin-top:12px;border:1px solid rgba(220,232,255,.3);background:transparent;color:#dce8ff}
     .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-    @media(max-width:520px){body{padding:16px 13px}.card{padding:21px 16px}h1{font-size:19px}}
+    @media(max-width:520px){body{padding:16px 13px}.card{padding:42px 16px 21px}h1{font-size:19px}}
   </style>
 </head>
 <body>
   <main class="page">
     <div class="brand"><img src="/icons/dulonbet-google.svg" alt=""><div>DULON<span>BET</span></div></div>
     <section class="card" aria-labelledby="title">
+      <a class="close-page" href="/" aria-label="Fermer la page de candidature" title="Fermer">×</a>
       <h1 id="title">Devenir affilié DulonBet</h1>
       <p class="intro">Remplis le formulaire ci-dessous pour envoyer ta demande. Notre équipe l’examinera et te contactera par email.</p>
       <form id="affiliateApplicationForm">

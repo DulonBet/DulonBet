@@ -171,7 +171,7 @@ function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
  const button=$('sendOtp'), original=button.textContent;
  button.disabled=true;button.textContent='Envoi en cours…';
  try{

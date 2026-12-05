@@ -54,9 +54,8 @@ footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 </div>
 <hr style="border:0;border-top:1px solid #e5edf7;margin:22px 0">
 <details><summary style="cursor:pointer;font-weight:800;color:#38547c">Accès administrateur</summary>
-<div class="field"><label for="adminEmail">Adresse e-mail</label><input id="adminEmail" type="email" autocomplete="username"></div>
-<div class="field"><label for="adminPassword">Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password"></div>
-<button id="adminLogin" class="dark">Connexion administrateur</button>
+<div class="note">Utilise la connexion administrateur habituelle de DulonBet. Ouvre le site dans un nouvel onglet, connecte-toi, puis reviens ici pour vérifier ta session.</div>
+<div class="actions"><a class="btn" href="/" target="_blank" rel="noopener">Ouvrir DulonBet et me connecter</a><button id="checkAdminSession" class="secondary" type="button">Vérifier ma session</button></div>
 </details>
 </section>
 
@@ -201,9 +200,10 @@ async function requestPayout(){
  const {data,error}=await client.rpc('dulonbet_affiliate_request_payout');
  if(error){alert(error.message);return;}alert('Demande enregistrée : '+money(data.amount_fcfa));await refreshAffiliate();
 }
-async function adminLogin(){
- const {data,error}=await client.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
- if(error){notice($('authMessage'),'Connexion administrateur impossible : '+error.message,'error');return;}
+async function checkAdminSession(){
+ const {data,error}=await client.auth.getSession();
+ if(error){notice($('authMessage'),'Vérification de session impossible : '+error.message,'error');return;}
+ if(!data.session){notice($('authMessage'),'Connecte-toi d’abord avec la connexion habituelle du site DulonBet.','error');return;}
  await loadAdmin();
 }
 async function loadAdmin(){
@@ -251,7 +251,7 @@ async function saveSettings(){
 $('sendOtp').addEventListener('click',signInPhone);
 $('verifyOtp').addEventListener('click',verifyPhone);
 $('changePhone').addEventListener('click',()=>{$('otpStep').classList.add('hidden');$('phoneStep').classList.remove('hidden');});
-$('adminLogin').addEventListener('click',adminLogin);
+$('checkAdminSession').addEventListener('click',checkAdminSession);
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('adminLogout').addEventListener('click',async()=>{await client.auth.signOut();adminMode=false;show('authPanel');});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);

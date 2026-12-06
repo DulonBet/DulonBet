@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;
 .pill{display:inline-flex;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:850;background:#e9f1ff;color:#204e9b}.pill.green{background:#e5f6ee;color:#11724e}.pill.red{background:#ffebed;color:#a52c3a}.pill.gold{background:#fff4d9;color:#8a5c00}
 .note{padding:12px 14px;background:#eef5ff;border:1px solid #d7e6ff;border-radius:12px;color:#254c85;font-size:13px;margin:12px 0}.error{background:#fff0f0;border-color:#ffd0d0;color:#9b2734}.success{background:#eaf8f1;border-color:#bfe8d2;color:#126443}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.auth-card{max-width:490px;margin:20px auto}.auth-card .hero{margin-bottom:0}
+.auth-card{max-width:490px;margin:20px auto}.auth-card .hero{margin-bottom:0}.password-card{max-width:520px;margin:20px auto}
 footer{text-align:center;color:#d1e0f7;font-size:12px;padding:15px}
 @media(max-width:760px){main{margin:17px auto;padding:0 12px 30px}.hero{padding:22px;border-radius:18px}.grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr 1fr}.card{padding:15px}.row{display:block}.linkrow{display:block}.linkrow button{width:100%;margin-top:8px}header{padding:0 14px}}
 @media(max-width:430px){.metric strong{font-size:21px}.settings-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}}
@@ -175,6 +175,16 @@ button,.btn{white-space:normal}
 
 </section>
 
+<section id="passwordSetupPanel" class="card auth-card password-card hidden">
+<h2>Sécurisation de votre compte</h2>
+<div id="passwordSetupMessage" class="note">Pour protéger ton compte, tu dois remplacer ton mot de passe temporaire avant d’accéder à ton espace affilié.</div>
+<div class="field"><label for="newAffiliatePassword">Nouveau mot de passe</label><input id="newAffiliatePassword" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
+<div class="field"><label for="confirmAffiliatePassword">Confirmer le nouveau mot de passe</label><input id="confirmAffiliatePassword" type="password" autocomplete="new-password" minlength="12" placeholder="Répète le nouveau mot de passe" required></div>
+<p class="muted small">Utilise au moins 12 caractères, avec une majuscule, une minuscule et un chiffre.</p>
+<button id="saveInitialPassword">Enregistrer mon nouveau mot de passe</button>
+<button id="passwordSetupLogout" class="secondary" style="margin-left:8px">Déconnexion</button>
+</section>
+
 <section id="affiliatePanel" class="hidden">
 <div class="card">
 <div class="row" style="align-items:center"><div><h2 style="margin-bottom:3px">Mon espace affilié</h2><div class="muted small" id="affiliateIdentity">—</div></div><div style="text-align:right"><span id="affiliateStatus" class="pill gold">En attente</span><button id="logout" class="secondary" style="margin-left:8px">Déconnexion</button></div></div>
@@ -226,7 +236,7 @@ try{
 }catch(initError){console.error('Initialisation Supabase affilié:',initError);}
 let currentProfile=null, adminMode=false, pendingEmail='';
 function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');el.style.visibility='visible';el.style.textAlign='center';el.style.whiteSpace='pre-line';}
-function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if(which==='authPanel'&&$('authMessage').style.visibility!=='visible')$('authMessage').style.visibility='visible';}
+function show(which){['authPanel','passwordSetupPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if(which==='authPanel'&&$('authMessage').style.visibility!=='visible')$('authMessage').style.visibility='visible';}
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);
@@ -241,6 +251,28 @@ async function signInEmail(){
  }catch(e){notice($('authMessage'),'Une erreur empêche l’envoi du lien : '+(e?.message||'réessaie.'),'error');}
  finally{button.disabled=false;button.textContent=original;}
 }
+
+async function saveInitialPassword(){
+ const password=$('newAffiliatePassword').value, confirmation=$('confirmAffiliatePassword').value;
+ if(password.length<12||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)){
+  notice($('passwordSetupMessage'),'Le mot de passe doit contenir au moins 12 caractères, une majuscule, une minuscule et un chiffre.','error');return;
+ }
+ if(password!==confirmation){notice($('passwordSetupMessage'),'Les deux mots de passe ne correspondent pas.','error');return;}
+ const button=$('saveInitialPassword');button.disabled=true;button.textContent='Enregistrement…';
+ try{
+  const {error}=await client.auth.updateUser({password});
+  if(error){notice($('passwordSetupMessage'),error.message||'Impossible de modifier le mot de passe. Réessaie.','error');return;}
+  const {data:sessionData,error:refreshError}=await client.auth.refreshSession();
+  if(refreshError||sessionData?.user?.app_metadata?.must_change_password===true){
+   await client.auth.signOut();currentProfile=null;show('authPanel');
+   notice($('authMessage'),'Le mot de passe a été envoyé pour mise à jour. Reconnecte-toi avec ton nouveau mot de passe.','success');return;
+  }
+  $('newAffiliatePassword').value='';$('confirmAffiliatePassword').value='';
+  notice($('passwordSetupMessage'),'Mot de passe mis à jour. Bienvenue dans ton espace affilié !','success');
+  const {data:{user}}=await client.auth.getUser();if(user)await loadAffiliate(user);
+ }catch(e){notice($('passwordSetupMessage'),e?.message||'Une erreur est survenue. Réessaie.','error');}
+ finally{button.disabled=false;button.textContent='Enregistrer mon nouveau mot de passe';}
+}
 async function signInWithAffiliateCredentials(){
  const button=$("affiliatePasswordLogin");
  if(!client){notice($("authMessage"),"Le service de connexion ne se charge pas. Vérifie ta connexion Internet puis actualise la page.","error");return;}
@@ -250,6 +282,7 @@ async function signInWithAffiliateCredentials(){
  try{
   const {data,error}=await client.auth.signInWithPassword({email,password});
   if(error||!data.user){notice($("authMessage"),error?.message||"Email ou mot de passe incorrect. Vérifie les informations reçues par email.","error");return;}
+  if(data.user.app_metadata?.must_change_password===true){currentProfile=null;show("passwordSetupPanel");notice($("passwordSetupMessage"),"Ton mot de passe temporaire doit être remplacé avant de continuer.","note");return;}
   const {data:profile,error:profileError}=await client.from("dulonbet_affiliate_profiles").select("*").eq("user_id",data.user.id).maybeSingle();
   if(profileError||!profile||profile.status!=="active"){await client.auth.signOut();notice($("authMessage"),"Ce compte affilié n’est pas encore actif. Contacte l’administrateur.","error");return;}
   currentProfile=profile;adminMode=false;show("affiliatePanel");await refreshAffiliate();
@@ -257,6 +290,7 @@ async function signInWithAffiliateCredentials(){
  finally{button.disabled=false;button.textContent="Se connecter";}
 }
 async function loadAffiliate(user){
+ if(user.app_metadata?.must_change_password===true){currentProfile=null;adminMode=false;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
  if(profileError||!profile){
   await client.auth.signOut();
@@ -350,6 +384,8 @@ async function saveSettings(){
 window.dulonbetAffiliateLogin=signInWithAffiliateCredentials;
 $('sendOtp').addEventListener('click',signInEmail);
 $('affiliatePasswordLogin').addEventListener('click',signInWithAffiliateCredentials);
+$('saveInitialPassword').addEventListener('click',saveInitialPassword);
+$('passwordSetupLogout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('affiliatePassword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInWithAffiliateCredentials();}});
 $('affiliateEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInEmail();}});
 
@@ -368,6 +404,7 @@ async function initializeAffiliatePage(){
    const {data:isAdmin,error:adminError}=await client.rpc('dulonbet_affiliate_is_admin');
    if(adminError)console.warn('Vérification administrateur:',adminError);
    if(isAdmin){show('authPanel');$('authMessage').style.whiteSpace='pre-line';notice($('authMessage'),'Ce compte est administrateur.\nUtilise le menu AFFILIATION du tableau de bord.','error');return;}
+   if(session.user.app_metadata?.must_change_password===true){currentProfile=null;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
    const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
    if(profileError)throw profileError;
    if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}

@@ -366,7 +366,7 @@ async function initializeAffiliatePage(){
   if(session?.user){
    const {data:isAdmin,error:adminError}=await client.rpc('dulonbet_affiliate_is_admin');
    if(adminError)console.warn('Vérification administrateur:',adminError);
-   if(isAdmin){show('authPanel');notice($('authMessage'),'Ce compte est administrateur. Utilise le menu AFFILIATION du tableau de bord.','error');return;}
+   if(isAdmin){show('authPanel');$('authMessage').style.whiteSpace='pre-line';notice($('authMessage'),'Ce compte est administrateur.\nUtilise le menu AFFILIATION du tableau de bord.','error');return;}
    const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
    if(profileError)throw profileError;
    if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}

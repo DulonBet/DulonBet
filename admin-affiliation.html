@@ -172,9 +172,16 @@ button,.btn{white-space:normal}
 }
 #adminPanel>.card:first-child h2{text-align:center}
 #adminPanel>.card:first-child .muted{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
   text-align:center;
   white-space:nowrap;
-  font-size:clamp(9px,2.6vw,13px);
+  overflow:visible;
+  text-overflow:clip;
+  font-size:clamp(8px,2.7vw,13px);
+  letter-spacing:-.2px;
   line-height:1.35;
 }
 @media(max-width:760px){

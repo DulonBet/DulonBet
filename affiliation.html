@@ -100,6 +100,38 @@ button,.btn{white-space:normal}
  button:hover,.btn:hover{filter:none}
 }
 
+
+/* Présentation de la connexion affilié */
+#authPanel .affiliate-login-title{
+  display:block;
+  width:100%;
+  margin:0 0 16px!important;
+  padding:12px 14px;
+  text-align:center!important;
+  color:#fff!important;
+  background:#0c2857;
+  border:1px solid #2459b7;
+  border-radius:10px;
+  font-size:19px;
+  line-height:1.3;
+}
+#authPanel #affiliatePasswordLogin{
+  display:flex;
+  width:min(100%,260px);
+  margin:18px auto 0;
+  text-align:center;
+  justify-content:center;
+  background:#2459b7;
+  border:1px solid #1b478f;
+  border-radius:10px;
+  color:#fff;
+}
+#authPanel #affiliatePasswordLogin:hover{background:#17458f}
+#authPanel details summary{
+  color:#2459b7!important;
+  text-align:center;
+}
+
 </style>
 </head>
 <body>
@@ -108,12 +140,12 @@ button,.btn{white-space:normal}
 <section class="hero"><div class="eyebrow">Programme partenaire DulonBet</div><h1>Recommande. Partage. Gagne.</h1><p>Un espace dédié pour suivre tes filleuls, tes commissions et tes demandes de paiement. Les clients parrainés continuent d'utiliser le site sans créer de compte.</p></section>
 
 <section id="authPanel" class="card auth-card">
-<h2>Connexion affilié</h2>
+<h2 class="affiliate-login-title">Connexion affilié</h2>
 <div id="authMessage" class="note">Connecte-toi avec ton adresse email et le mot de passe reçus lors de l’activation.</div>
 <div class="field"><label for="affiliateLoginEmail">Adresse email</label><input id="affiliateLoginEmail" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
 <div class="field"><label for="affiliatePassword">Mot de passe</label><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></div>
 <button id="affiliatePasswordLogin" type="button" onclick="window.dulonbetAffiliateLogin ? window.dulonbetAffiliateLogin() : (document.getElementById('authMessage').textContent='Le service de connexion démarre. Actualise la page et réessaie.')">Se connecter</button>
-<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ? Recevoir un lien par email</summary>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ?</summary>
 <div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
 </details>
 <div id="emailSentNotice" class="note hidden">Un lien de connexion vient d’être envoyé. Ouvre-le depuis ta boîte email pour accéder à ton espace affilié.</div>

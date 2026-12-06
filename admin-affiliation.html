@@ -104,7 +104,27 @@ button,.btn{white-space:normal}
 /* Keep affiliate management actions on one line; the table can scroll horizontally on phones. */
 .affiliate-actions{display:flex;flex-wrap:nowrap!important;align-items:center;gap:6px;white-space:nowrap;min-width:300px}
 .affiliate-actions button{flex:0 0 auto!important;min-height:38px;padding:8px 10px;font-size:12px;white-space:nowrap}
-\n/* Header hierarchy: keep brand and navigation readable on narrow screens. */\n.brand{flex:0 0 auto;min-width:0}.brand>div{line-height:1.15}.brand small{display:block;margin-top:4px;font-size:11px;color:#c5d8f5;font-weight:700;letter-spacing:.04em}.header-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;min-width:0}.header-nav a{display:block}\n@media(max-width:760px){header{height:auto;min-height:0;padding:12px 14px!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}.brand{gap:10px;font-size:19px}.brand img{width:42px;height:42px;flex:0 0 42px}.header-nav{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding-left:52px}.header-nav .header-link{font-size:12px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}}\n</style>
+/* Header hierarchy: desktop keeps the brand and navigation on one row. */
+.brand{flex:0 0 auto;min-width:0}
+.brand>div{line-height:1.15}
+.brand small{display:block;margin-top:4px;font-size:11px;color:#c5d8f5;font-weight:700;letter-spacing:.04em}
+.header-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;min-width:0}
+.header-nav a{display:block}
+@media(max-width:760px){
+  header{height:auto!important;min-height:0;padding:12px 16px!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px}
+  .brand{width:100%;display:flex;align-items:center;gap:11px;font-size:20px;line-height:1.1}
+  .brand img{width:44px;height:44px;flex:0 0 44px}
+  .brand>div{min-width:0}
+  .brand small{font-size:11px;margin-top:4px}
+  .header-nav{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:0 0 0 55px;margin:0}
+  .header-nav .header-link{font-size:13px;line-height:1.35;white-space:normal;overflow-wrap:normal}
+}
+@media(max-width:380px){
+  .brand{font-size:18px}
+  .brand img{width:40px;height:40px;flex-basis:40px}
+  .header-nav{padding-left:51px}
+  .header-nav .header-link{font-size:12px}
+}\n</style>
 </head>
 <body>
 <header><div class="brand"><img src="/icons/dulonbet-google.svg" alt="DulonBet"><div>Dulon<span>Bet</span><small>GESTION ADMIN</small></div></div><nav class="header-nav"><a class="header-link" href="/#admin">← Retour au tableau de bord principal</a><a class="header-link" href="/">Retour au site DulonBet</a></nav></header>

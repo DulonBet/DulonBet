@@ -102,6 +102,7 @@ button,.btn{white-space:normal}
 
 
 /* Présentation de la connexion affilié */
+#authMessage{ text-align:center!important; white-space:pre-line; visibility:hidden; }
 #authPanel .affiliate-login-title{
   display:block;
   width:100%;
@@ -224,8 +225,8 @@ try{
  if(window.supabase?.createClient){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
 }catch(initError){console.error('Initialisation Supabase affilié:',initError);}
 let currentProfile=null, adminMode=false, pendingEmail='';
-function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');}
-function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));}
+function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');el.style.visibility='visible';el.style.textAlign='center';el.style.whiteSpace='pre-line';}
+function show(which){['authPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if(which==='authPanel'&&$('authMessage').style.visibility!=='visible')$('authMessage').style.visibility='visible';}
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);

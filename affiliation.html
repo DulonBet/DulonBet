@@ -19,7 +19,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px 45px}
 .card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 10px 28px rgba(2,18,48,.1);margin:15px 0}
 .card h2{font-size:18px;margin:0 0 13px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:linear-gradient(145deg,#fff,#f2f7ff);border:1px solid #dce8fa;border-radius:15px;padding:15px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:750}.metric strong{display:block;color:var(--navy);font-size:25px;margin-top:3px}
-input,select{width:100%;border:1px solid #cbd8ea;background:#fff;color:#12294f;border-radius:11px;padding:12px 13px;font:inherit;min-height:45px}label{font-size:13px;font-weight:800;display:block;margin-bottom:6px}.field{margin:11px 0}.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}
+input,select{width:100%;border:1px solid #cbd8ea;background:#fff;color:#12294f;border-radius:11px;padding:12px 13px;font:inherit;min-height:45px}.password-input-wrap{display:flex;align-items:stretch;position:relative}.password-input-wrap input{padding-right:54px}.password-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;width:42px;padding:6px;background:transparent;color:#2459b7;border:0;border-radius:8px;font-size:18px}.password-eye:hover{background:#edf3fc}label{font-size:13px;font-weight:800;display:block;margin-bottom:6px}.field{margin:11px 0}.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}
 button,.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--blue);color:white;font-weight:850;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}button.secondary{background:#eaf1fb;color:var(--navy)}button.dark{background:var(--navy)}button.red{background:#b83243}button:disabled{opacity:.55;cursor:not-allowed}
 .linkrow{display:flex;gap:8px}.linkrow input{font-weight:750;color:#123c82;background:#f5f8ff}.linkrow button{flex:0 0 auto}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#eaf1fb;color:var(--navy)}.tabs button.active{background:var(--navy);color:#fff}
@@ -165,7 +165,7 @@ button,.btn{white-space:normal}
 <h2 class="affiliate-login-title">Connexion affilié</h2>
 <div id="authMessage" class="note">Connecte-toi avec ton adresse email et le mot de passe reçus lors de l’activation.</div>
 <div class="field"><label for="affiliateLoginEmail">Adresse email</label><input id="affiliateLoginEmail" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
-<div class="field"><label for="affiliatePassword">Mot de passe</label><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></div>
+<div class="field"><label for="affiliatePassword">Mot de passe</label><div class="password-input-wrap"><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required><button class="password-eye" type="button" data-password-toggle="affiliatePassword" aria-label="Afficher le mot de passe" aria-pressed="false">◉</button></div></div>
 <button id="affiliatePasswordLogin" type="button" onclick="window.dulonbetAffiliateLogin ? window.dulonbetAffiliateLogin() : (document.getElementById('authMessage').textContent='Le service de connexion démarre. Actualise la page et réessaie.')">Se connecter</button>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ?</summary>
 <div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
@@ -178,9 +178,9 @@ button,.btn{white-space:normal}
 <section id="passwordSetupPanel" class="card auth-card password-card hidden">
 <h2>Sécurisation de votre compte</h2>
 <div id="passwordSetupMessage" class="note">Pour protéger ton compte, tu dois remplacer ton mot de passe temporaire avant d’accéder à ton espace affilié.</div>
-<div class="field"><label for="newAffiliatePassword">Nouveau mot de passe</label><input id="newAffiliatePassword" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
-<div class="field"><label for="confirmAffiliatePassword">Confirmer le nouveau mot de passe</label><input id="confirmAffiliatePassword" type="password" autocomplete="new-password" minlength="12" placeholder="Répète le nouveau mot de passe" required></div>
-<p class="muted small">Utilise au moins 12 caractères, avec une majuscule, une minuscule et un chiffre.</p>
+<div class="field"><label for="newAffiliatePassword">Nouveau mot de passe</label><div class="password-input-wrap"><input id="newAffiliatePassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required><button class="password-eye" type="button" data-password-toggle="newAffiliatePassword" aria-label="Afficher le mot de passe" aria-pressed="false">◉</button></div></div>
+<div class="field"><label for="confirmAffiliatePassword">Confirmer le nouveau mot de passe</label><div class="password-input-wrap"><input id="confirmAffiliatePassword" type="password" autocomplete="new-password" minlength="8" placeholder="Répète le nouveau mot de passe" required><button class="password-eye" type="button" data-password-toggle="confirmAffiliatePassword" aria-label="Afficher le mot de passe" aria-pressed="false">◉</button></div></div>
+<p class="muted small">Utilise au moins 8 caractères, avec une majuscule, une minuscule et un chiffre.</p>
 <button id="saveInitialPassword">Enregistrer mon nouveau mot de passe</button>
 <button id="passwordSetupLogout" class="secondary" style="margin-left:8px">Déconnexion</button>
 </section>
@@ -254,8 +254,8 @@ async function signInEmail(){
 
 async function saveInitialPassword(){
  const password=$('newAffiliatePassword').value, confirmation=$('confirmAffiliatePassword').value;
- if(password.length<12||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)){
-  notice($('passwordSetupMessage'),'Le mot de passe doit contenir au moins 12 caractères, une majuscule, une minuscule et un chiffre.','error');return;
+ if(password.length<8||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)){
+  notice($('passwordSetupMessage'),'Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.','error');return;
  }
  if(password!==confirmation){notice($('passwordSetupMessage'),'Les deux mots de passe ne correspondent pas.','error');return;}
  const button=$('saveInitialPassword');button.disabled=true;button.textContent='Enregistrement…';
@@ -382,6 +382,7 @@ async function saveSettings(){
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
 window.dulonbetAffiliateLogin=signInWithAffiliateCredentials;
+document.querySelectorAll('[data-password-toggle]').forEach(toggle=>{toggle.addEventListener('click',()=>{const field=$(toggle.dataset.passwordToggle);const reveal=field.type==='password';field.type=reveal?'text':'password';toggle.textContent=reveal?'◉̸':'◉';toggle.setAttribute('aria-label',reveal?'Masquer le mot de passe':'Afficher le mot de passe');toggle.setAttribute('aria-pressed',String(reveal));});});
 $('sendOtp').addEventListener('click',signInEmail);
 $('affiliatePasswordLogin').addEventListener('click',signInWithAffiliateCredentials);
 $('saveInitialPassword').addEventListener('click',saveInitialPassword);

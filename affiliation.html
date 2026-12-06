@@ -184,8 +184,8 @@ async function saveInitialPassword(){
  if(password!==confirmation){notice($('passwordSetupMessage'),'Les deux mots de passe ne correspondent pas.','error');return;}
  const button=$('saveInitialPassword');button.disabled=true;button.textContent='Enregistrement…';
  try{
-  const {data,error}=await client.functions.invoke('affiliate-set-initial-password',{body:{new_password:password}});
-  if(error||data?.error){notice($('passwordSetupMessage'),data?.error||error?.message||'Impossible de modifier le mot de passe. Réessaie.','error');return;}
+  const {error}=await client.auth.updateUser({password});
+  if(error){notice($('passwordSetupMessage'),error.message||'Impossible de modifier le mot de passe. Réessaie.','error');return;}
   const {data:sessionData,error:refreshError}=await client.auth.refreshSession();
   if(refreshError||sessionData?.user?.app_metadata?.must_change_password===true){
    await client.auth.signOut();currentProfile=null;show('authPanel');
@@ -208,15 +208,16 @@ async function signInEmail(){
  try{
   const {data,error}=await client.auth.signInWithPassword({email,password});
   if(error||!data?.user){notice($('authMessage'),'Adresse email ou mot de passe incorrect.','error');return;}
+  if(data.user.app_metadata?.must_change_password===true){currentProfile=null;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
   const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',data.user.id).maybeSingle();
   if(profileError||!profile){await client.auth.signOut();notice($('authMessage'),'Aucun compte affilié ne correspond à cette adresse email.','error');return;}
   if(profile.status!=='active'){await client.auth.signOut();notice($('authMessage'),'Ton compte affilié n’est pas encore activé.','error');return;}
-  if(data.user.app_metadata?.must_change_password===true){currentProfile=profile;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
   currentProfile=profile;show('affiliatePanel');await refreshAffiliate();
  }catch(e){notice($('authMessage'),'Connexion impossible : '+(e?.message||'réessaie.'),'error');}
  finally{button.disabled=false;button.textContent=original;}
 }
 async function loadAffiliate(user){
+ if(user.app_metadata?.must_change_password===true){currentProfile=null;adminMode=false;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
  const {data:profile,error:profileError}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',user.id).maybeSingle();
  if(profileError||!profile){
   await client.auth.signOut();
@@ -325,8 +326,9 @@ $('shareLink').addEventListener('click',async()=>{const url=$('referralLink').va
  if(session?.user){
   const {data:isAdmin}=await client.rpc('dulonbet_affiliate_is_admin');
   if(isAdmin){show('authPanel');notice($('authMessage'),'Ce compte est administrateur. Utilise le menu AFFILIATION du tableau de bord.','error');return;}
+  if(session.user.app_metadata?.must_change_password===true){currentProfile=null;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');return;}
   const {data:profile}=await client.from('dulonbet_affiliate_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
-  if(profile){if(session.user.app_metadata?.must_change_password===true){currentProfile=profile;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Ton mot de passe temporaire doit être remplacé avant de continuer.','note');}else{currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}}
+  if(profile){currentProfile=profile;show('affiliatePanel');await refreshAffiliate();}
   else show('authPanel');
  }else show('authPanel');
 })();

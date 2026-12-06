@@ -213,7 +213,13 @@ button,.btn{white-space:normal}
 </section>
 
 <section id="adminPanel" class="hidden">
-<div class="card"><div class="row" style="align-items:center"><div><h2>Administration des affiliés</h2><div class="muted small">Gestion des comptes, des commissions et des paiements.</div></div><button id="adminLogout" class="secondary">Déconnexion</button></div>
+<div class="card"><div class="row" style="align-items:center"><div><h2>Administration des affiliés</h2><div class="muted small">Gestion des comptes, des commissions et des paiements.</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button id="adminLogout" class="secondary">Déconnexion</button><button id="toggleNewAffiliateForm" class="secondary" type="button" aria-expanded="false" aria-controls="adminNewAffiliateForm">Inscription</button></div></div>
+<div id="adminNewAffiliateForm" class="card hidden" style="margin:14px 0 0">
+<h3 style="margin:0 0 8px;color:#0c2857">Inscrire un nouvel affilié</h3>
+<p class="muted small">Renseigne son nom complet, son email et son téléphone personnel. Le numéro Mobile Money pour recevoir les commissions sera renseigné séparément par l’affilié.</p>
+<div class="row"><div class="field"><label for="newAffiliateName">Nom de l’affilié</label><input id="newAffiliateName" maxlength="80" placeholder="Nom complet" required></div><div class="field"><label for="newAffiliateEmail">Adresse email</label><input id="newAffiliateEmail" type="email" maxlength="254" autocomplete="email" placeholder="nom@exemple.com" required></div><div class="field"><label for="newAffiliatePhone">Téléphone personnel</label><input id="newAffiliatePhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01 XX XX XX XX" required></div></div>
+<button id="createAffiliate">Créer le compte affilié</button><div id="createAffiliateMessage" class="note hidden" role="status"></div>
+</div>
 <div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="referrals">Filleuls</button><button data-tab="commissions">Commissions</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
 <div id="adminAffiliatesTab">
 <div class="card" style="margin:0 0 14px">
@@ -222,7 +228,6 @@ button,.btn{white-space:normal}
 <div class="tablewrap"><table><thead><tr><th>Date</th><th>Nom</th><th>Email</th><th>Statut</th><th>Décision</th></tr></thead><tbody id="adminApplicationRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
 <div id="adminApplicationMessage" class="note hidden" role="status"></div>
 </div>
-<div class="card" style="margin:0 0 14px"><h3 style="margin:0 0 8px;color:#0c2857">Inscrire un nouvel affilié</h3><p class="muted small">Renseigne son nom complet, son email et son téléphone personnel. Le numéro Mobile Money pour recevoir les commissions sera renseigné séparément par l’affilié.</p><div class="row"><div class="field"><label for="newAffiliateName">Nom de l’affilié</label><input id="newAffiliateName" maxlength="80" placeholder="Nom complet" required></div><div class="field"><label for="newAffiliateEmail">Adresse email</label><input id="newAffiliateEmail" type="email" maxlength="254" autocomplete="email" placeholder="nom@exemple.com" required></div><div class="field"><label for="newAffiliatePhone">Téléphone personnel</label><input id="newAffiliatePhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01 XX XX XX XX" required></div></div><button id="createAffiliate">Créer le compte affilié</button><div id="createAffiliateMessage" class="note hidden" role="status"></div></div>
 <div class="grid" style="margin-bottom:14px"><div class="metric"><span>Affiliés inscrits</span><strong id="adminCount">0</strong></div><div class="metric"><span>Actifs</span><strong id="adminActive">0</strong></div><div class="metric"><span>Commissions</span><strong id="adminCommissions">0 F</strong></div><div class="metric"><span>À payer</span><strong id="adminDue">0 F</strong></div></div>
 <div class="tablewrap"><table><thead><tr><th>Affilié</th><th>Code</th><th>Email de connexion</th><th>Coordonnées</th><th>Statut</th><th>Action</th></tr></thead><tbody id="adminAffiliateRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div>
 </div>
@@ -409,6 +414,7 @@ $('createAffiliate').addEventListener('click',createAffiliate);
 $('checkAdminSession').addEventListener('click',checkAdminSession);
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentProfile=null;show('authPanel');});
 $('adminLogout').addEventListener('click',async()=>{await client.auth.signOut();adminMode=false;show('authPanel');});
+$('toggleNewAffiliateForm').addEventListener('click',()=>{const panel=$('adminNewAffiliateForm');const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('toggleNewAffiliateForm').setAttribute('aria-expanded',String(opening));$('toggleNewAffiliateForm').textContent=opening?'Fermer':'Inscription';if(opening)panel.scrollIntoView({behavior:'smooth',block:'nearest'});});
 $('refreshAffiliate').addEventListener('click',refreshAffiliate);
 $('savePayoutDetails').addEventListener('click',savePayoutDetails);
 $('requestPayout').addEventListener('click',requestPayout);

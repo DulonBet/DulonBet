@@ -162,6 +162,82 @@ button,.btn{white-space:normal}
   .hero{box-sizing:border-box;max-width:100%;min-width:0;padding-left:16px!important;padding-right:16px!important}
   .hero h1{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:clamp(12px,4.5vw,18px)!important;line-height:1.2!important;letter-spacing:-.45px!important;white-space:nowrap!important;margin-left:0!important;margin-right:0!important}
 }
+
+/* Identité visuelle professionnelle — tableau de bord administrateur */
+#adminPanel{color:#172b4d}
+#adminPanel>.card:first-child{
+  position:relative;overflow:hidden;
+  background:linear-gradient(118deg,#ffffff 0%,#f4f8ff 62%,#eaf1ff 100%);
+  border:1px solid #cbdaf0;border-top:4px solid #2459b7;
+  box-shadow:0 16px 38px rgba(3,20,52,.18);
+  padding:24px 26px;border-radius:18px
+}
+#adminPanel>.card:first-child h2{font-size:clamp(20px,2.5vw,25px);letter-spacing:-.35px;margin:0;color:#0c2857}
+#adminPanel>.card:first-child .muted{font-size:13px;color:#647794}
+#adminLogout{background:#e7edf7;color:#17345f;border:1px solid #d2deef}
+#toggleNewAffiliateForm{background:linear-gradient(135deg,#bd3342,#962536);color:#fff;box-shadow:0 5px 13px rgba(189,51,66,.2)}
+#adminNewAffiliateForm{background:#f7faff;border:1px solid #d7e4f5;border-left:4px solid #bd3342;box-shadow:none}
+#adminNewAffiliateForm h3{color:#0c2857!important}
+#adminPanel .tabs{
+  display:flex;gap:8px;padding:9px;margin:16px 0;
+  background:rgba(7,27,64,.78);border:1px solid rgba(255,255,255,.16);
+  border-radius:15px;box-shadow:0 9px 22px rgba(0,0,0,.15)
+}
+#adminPanel .tabs button{
+  flex:1 1 auto;background:transparent;color:#d8e6fb;
+  border:1px solid transparent;border-radius:10px;
+  min-height:43px;padding:10px 14px;font-size:13px;font-weight:800;
+  transition:background .18s ease,transform .18s ease
+}
+#adminPanel .tabs button:hover{background:rgba(255,255,255,.1)}
+#adminPanel .tabs button.active{
+  color:#fff;background:linear-gradient(135deg,#2d68c8,#17458f);
+  border-color:rgba(255,255,255,.22);box-shadow:0 4px 12px rgba(0,0,0,.18)
+}
+#adminAffiliatesTab> .card:first-child{
+  background:linear-gradient(135deg,#fff 0%,#f5f8ff 100%);
+  border:1px solid #d3e0f2;border-left:4px solid #3676dc;
+  box-shadow:0 12px 28px rgba(3,20,52,.12);padding:21px
+}
+#adminAffiliatesTab> .card:first-child h3{color:#0c2857!important;font-size:18px}
+#adminAffiliatesTab> .card:first-child p{color:#637692;line-height:1.6}
+#adminPanel .grid .metric{
+  position:relative;overflow:hidden;border:1px solid #d8e4f5;
+  border-radius:15px;padding:17px 18px;
+  background:linear-gradient(145deg,#fff,#edf4ff);
+  box-shadow:0 8px 20px rgba(5,28,68,.09)
+}
+#adminPanel .grid .metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#3676dc}
+#adminPanel .grid .metric:nth-child(2):before{background:#15966a}
+#adminPanel .grid .metric:nth-child(3):before{background:#bd3342}
+#adminPanel .grid .metric:nth-child(4):before{background:#d69a26}
+#adminPanel .grid .metric span{color:#687b98;font-size:12px;text-transform:uppercase;letter-spacing:.045em}
+#adminPanel .grid .metric strong{font-size:clamp(22px,2.5vw,29px);color:#102f63}
+#adminPanel .tablewrap{
+  background:#fff;border:1px solid #d8e3f2;border-radius:14px;
+  box-shadow:0 8px 22px rgba(4,24,58,.08)
+}
+#adminPanel table{font-size:13px}
+#adminPanel th{background:#edf3fc;color:#385477;font-size:10px;letter-spacing:.075em;padding:13px 11px}
+#adminPanel td{padding:13px 11px;border-bottom:1px solid #e9eff7;color:#263d60}
+#adminPanel tbody tr:last-child td{border-bottom:0}
+#adminPanel tbody tr:hover td{background:#f7faff}
+#adminPanel tbody td[colspan]{text-align:center;color:#7b8ba4;padding:23px 12px;font-style:italic}
+#adminPanel .pill{padding:5px 10px;letter-spacing:.01em}
+#adminPanel .actions button{min-height:36px;padding:8px 12px;font-size:12px}
+#adminPanel .note{border-radius:11px}
+#adminPanel .hidden{display:none!important}
+@media(max-width:760px){
+ #adminPanel>.card:first-child{padding:17px 15px}
+ #adminPanel>.card:first-child>.row{align-items:flex-start!important;gap:12px}
+ #adminPanel>.card:first-child>.row>div:last-child{flex:0 0 auto;align-items:flex-end}
+ #adminPanel .tabs{top:60px;gap:5px;padding:7px;border-radius:12px}
+ #adminPanel .tabs button{flex:0 0 auto;padding:9px 12px;font-size:12px}
+ #adminAffiliatesTab> .card:first-child{padding:16px}
+ #adminPanel .grid .metric{padding:13px 12px}
+ #adminPanel th,#adminPanel td{padding:11px 9px}
+}
+
 </style>
 </head>
 <body>

@@ -163,6 +163,25 @@ button,.btn{white-space:normal}
   .hero h1{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:clamp(12px,4.5vw,18px)!important;line-height:1.2!important;letter-spacing:-.45px!important;white-space:nowrap!important;margin-left:0!important;margin-right:0!important}
 }
 
+
+/* Centrage du titre et sous-titre de l'administration */
+#adminPanel>.card:first-child>.row>div:first-child{
+  flex:1 1 100%;
+  min-width:0;
+  text-align:center;
+}
+#adminPanel>.card:first-child h2{text-align:center}
+#adminPanel>.card:first-child .muted{
+  text-align:center;
+  white-space:nowrap;
+  font-size:clamp(9px,2.6vw,13px);
+  line-height:1.35;
+}
+@media(max-width:760px){
+  #adminPanel>.card:first-child>.row{align-items:center!important}
+  #adminPanel>.card:first-child>.row>div:first-child{width:100%;flex:1 1 100%}
+}
+
 /* Identité visuelle professionnelle — tableau de bord administrateur */
 #adminPanel{color:#172b4d}
 #adminPanel>.card:first-child{

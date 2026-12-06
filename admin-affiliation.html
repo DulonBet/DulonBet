@@ -266,6 +266,39 @@ button,.btn{white-space:normal}
  #adminPanel th,#adminPanel td{padding:11px 9px}
 }
 
+
+/* Candidatures affiliés : panneau rectangulaire et tableaux plats, sans relief. */
+#adminPanel .tablewrap{
+  box-shadow:none!important;
+  border:1px solid #cbd8e9!important;
+  border-radius:8px!important;
+  background:#fff!important;
+}
+#adminPanel .tablewrap table,
+#adminPanel .tablewrap th,
+#adminPanel .tablewrap td{box-shadow:none!important}
+#adminPanel .tablewrap th{background:#edf3fc!important}
+#adminPanel .tablewrap tbody tr:hover td{background:#f7faff}
+#adminPanel .affiliate-applications-card{
+  border:1px solid #cbd8e9!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+#adminPanel .affiliate-applications-description{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0 0 13px;
+  color:#647794;
+  font-size:12px;
+  line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#adminPanel .affiliate-applications-table{border-radius:8px!important}
+
 </style>
 </head>
 <body>
@@ -324,10 +357,10 @@ button,.btn{white-space:normal}
 </div>
 <div class="tabs"><button class="active" data-tab="affiliates">Affiliés</button><button data-tab="referrals">Filleuls</button><button data-tab="commissions">Commissions</button><button data-tab="payments">Paiements</button><button data-tab="settings">Paramètres</button></div>
 <div id="adminAffiliatesTab">
-<div class="card" style="margin:0 0 14px">
+<div class="card affiliate-applications-card" style="margin:0 0 14px">
 <h3 style="margin:0 0 8px;color:#0c2857">Demandes pour devenir affilié</h3>
-<p class="muted small">Examine les demandes reçues depuis la page de connexion. Une approbation crée et active l’accès affilié ; un refus ne crée aucun compte.</p>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Nom</th><th>Email</th><th>Statut</th><th>Décision</th></tr></thead><tbody id="adminApplicationRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
+<p class="muted small affiliate-applications-description">Consulte les candidatures et décide qui peut devenir affilié. Un refus ne crée aucun compte.</p>
+<div class="tablewrap affiliate-applications-table"><table><thead><tr><th>Date</th><th>Nom</th><th>Email</th><th>Statut</th><th>Décision</th></tr></thead><tbody id="adminApplicationRows"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
 <div id="adminApplicationMessage" class="note hidden" role="status"></div>
 </div>
 <div class="grid" style="margin-bottom:14px"><div class="metric"><span>Affiliés inscrits</span><strong id="adminCount">0</strong></div><div class="metric"><span>Actifs</span><strong id="adminActive">0</strong></div><div class="metric"><span>Commissions</span><strong id="adminCommissions">0 F</strong></div><div class="metric"><span>À payer</span><strong id="adminDue">0 F</strong></div></div>

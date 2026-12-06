@@ -157,7 +157,12 @@ button,.btn{white-space:normal}
   .brand img{width:40px;height:40px;flex-basis:40px}
   .header-nav{padding-right:0}
   .header-nav .header-link{font-size:12px}
-}\n</style>
+}\n/* Final override: keep the affiliate hero heading inside its card on every phone width. */
+@media(max-width:760px){
+  .hero{box-sizing:border-box;max-width:100%;min-width:0;padding-left:16px!important;padding-right:16px!important}
+  .hero h1{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:clamp(12px,4.5vw,18px)!important;line-height:1.2!important;letter-spacing:-.45px!important;white-space:nowrap!important;margin-left:0!important;margin-right:0!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><img src="/icons/dulonbet-google.svg" alt="DulonBet"><div>Dulon<span>Bet</span><small>GESTION ADMIN</small></div></div><nav class="header-nav"><a class="header-link" href="/#admin">← Retour</a></nav></header>

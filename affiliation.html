@@ -203,9 +203,11 @@ button,.btn{white-space:normal}
 <div id="shareMessage" class="small muted" style="margin-top:8px"></div>
 </div>
 <div class="card">
-<h2>Mes coordonnées de paiement</h2>
-<div class="row"><div class="field"><label for="payoutPhone">Numéro Mobile Money</label><input id="payoutPhone" placeholder="01 XX XX XX XX"></div><div class="field"><label for="payoutNetwork">Réseau</label><select id="payoutNetwork"><option value="">Choisir</option><option>MTN</option><option>Moov</option><option>Celtiis</option></select></div></div>
-<button id="savePayoutDetails" class="secondary">Enregistrer mes coordonnées</button>
+<div class="row" style="align-items:center"><div><h2 style="margin:0">Mes coordonnées de paiement</h2><div id="payoutDetailsSummary" class="muted small">Aucune coordonnée enregistrée.</div></div><button id="togglePayoutForm" class="secondary" type="button">Ajouter mes coordonnées</button></div>
+<div id="payoutForm" class="hidden" style="margin-top:14px">
+<div class="row"><div class="field"><label for="payoutPhone">Numéro Mobile Money</label><input id="payoutPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 XX XX XX XX"></div><div class="field"><label for="payoutNetwork">Réseau</label><select id="payoutNetwork"><option value="">Choisir</option><option>MTN</option><option>Moov</option><option>Celtiis</option></select></div></div>
+<div class="actions"><button id="savePayoutDetails" type="button">Enregistrer mes coordonnées</button><button id="cancelPayoutForm" class="secondary" type="button">Annuler</button></div>
+</div>
 </div>
 <div class="card">
 <div class="row"><div><h2>Mes commissions</h2><div class="muted small">Les dépôts comptent après crédit 1XBET confirmé ; les retraits après validation 1XBET.</div></div><button id="refreshAffiliate" class="secondary">Actualiser</button></div>

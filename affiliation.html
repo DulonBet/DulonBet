@@ -112,7 +112,7 @@ button,.btn{white-space:normal}
 <div id="authMessage" class="note">Connecte-toi avec ton adresse email et le mot de passe reçus lors de l’activation.</div>
 <div class="field"><label for="affiliateLoginEmail">Adresse email</label><input id="affiliateLoginEmail" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
 <div class="field"><label for="affiliatePassword">Mot de passe</label><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></div>
-<button id="affiliatePasswordLogin" type="button" onclick="document.getElementById('authMessage').textContent='Connexion en cours…';">Se connecter</button>
+<button id="affiliatePasswordLogin" type="button" onclick="window.dulonbetAffiliateLogin ? window.dulonbetAffiliateLogin() : (document.getElementById('authMessage').textContent='Le service de connexion démarre. Actualise la page et réessaie.')">Se connecter</button>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ? Recevoir un lien par email</summary>
 <div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
 </details>
@@ -293,6 +293,7 @@ async function saveSettings(){
  if(error){notice($('adminMessage'),error.message,'error');return;}
  notice($('adminMessage'),'Paramètres enregistrés.','success');
 }
+window.dulonbetAffiliateLogin=signInWithAffiliateCredentials;
 $('sendOtp').addEventListener('click',signInEmail);
 $('affiliatePasswordLogin').addEventListener('click',signInWithAffiliateCredentials);
 $('affiliatePassword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signInWithAffiliateCredentials();}});

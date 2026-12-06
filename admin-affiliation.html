@@ -104,10 +104,10 @@ button,.btn{white-space:normal}
 /* Keep affiliate management actions on one line; the table can scroll horizontally on phones. */
 .affiliate-actions{display:flex;flex-wrap:nowrap!important;align-items:center;gap:6px;white-space:nowrap;min-width:300px}
 .affiliate-actions button{flex:0 0 auto!important;min-height:38px;padding:8px 10px;font-size:12px;white-space:nowrap}
-</style>
+\n/* Header hierarchy: keep brand and navigation readable on narrow screens. */\n.brand{flex:0 0 auto;min-width:0}.brand>div{line-height:1.15}.brand small{display:block;margin-top:4px;font-size:11px;color:#c5d8f5;font-weight:700;letter-spacing:.04em}.header-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;min-width:0}.header-nav a{display:block}\n@media(max-width:760px){header{height:auto;min-height:0;padding:12px 14px!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}.brand{gap:10px;font-size:19px}.brand img{width:42px;height:42px;flex:0 0 42px}.header-nav{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding-left:52px}.header-nav .header-link{font-size:12px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}}\n</style>
 </head>
 <body>
-<header><div class="brand"><img src="/icons/dulonbet-google.svg" alt="DulonBet"><div>Dulon<span>Bet</span> <small style="font-size:11px;color:#c5d8f5;font-weight:700">GESTION ADMIN</small></div></div><nav style="display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap"><a class="header-link" href="/#admin">← Retour au tableau de bord principal</a><a class="header-link" href="/">Retour au site DulonBet</a></nav></header>
+<header><div class="brand"><img src="/icons/dulonbet-google.svg" alt="DulonBet"><div>Dulon<span>Bet</span><small>GESTION ADMIN</small></div></div><nav class="header-nav"><a class="header-link" href="/#admin">← Retour au tableau de bord principal</a><a class="header-link" href="/">Retour au site DulonBet</a></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">Programme partenaire DulonBet</div><h1>Recommande. Partage. Gagne.</h1><p>Un espace dédié pour suivre tes filleuls, tes commissions et tes demandes de paiement. Les clients parrainés continuent d'utiliser le site sans créer de compte.</p></section>
 

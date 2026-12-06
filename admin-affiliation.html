@@ -519,7 +519,7 @@ async function resendAffiliateEmail(button){
  try{
   const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'activate',user_id:user}});
   if(error||data?.error){notice($('adminMessage'),data?.error||error?.message||'Renvoi de l’e-mail impossible.','error');return;}
-  notice($('adminMessage'),data?.email_sent?'Nouvel e-mail d’activation envoyé à '+(data.email||email)+'. Le mot de passe temporaire a été renouvelé.':(data?.warning||'Le compte a été réinitialisé, mais l’e-mail n’a pas pu être envoyé.'),'success'===data?.email_sent?'success':'error');
+  notice($('adminMessage'),data?.email_sent?'Nouvel e-mail d’activation envoyé à '+(data.email||email)+'. Le mot de passe temporaire a été renouvelé.':(data?.warning||'Le compte a été réinitialisé, mais l’e-mail n’a pas pu être envoyé.'),data?.email_sent?'success':'error');
   await refreshAdmin();
  }catch(err){notice($('adminMessage'),'Erreur pendant le renvoi : '+(err?.message||'erreur inconnue'),'error');}
  finally{button.disabled=false;button.textContent=oldText;}

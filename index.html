@@ -6,7 +6,7 @@
 <script id="dulonbet-panel-route-early">
 (function(){
   const panel = window.location.hash.slice(1).toLowerCase();
-  if (['login','admin'].includes(panel)) {
+  if (['deposit','withdraw','login','admin'].includes(panel)) {
     document.documentElement.classList.add('dulon-route-pending');
   }
 })();

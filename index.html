@@ -5984,6 +5984,27 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
 
 
 
+
+<style id="dulonbet-header-operators-no-flash">
+/* Appliquer avant le premier rendu : logo et opérateurs toujours visibles, sans animation. */
+header.dulon-header-hd .dulon-hd-brand,
+header.dulon-header-hd .mark,
+header.dulon-header-hd .mark img,
+body:not(.operation-view) #home-view .dulon-operators-section,
+body:not(.operation-view) #home-view .dulon-operators-section *,
+body:not(.operation-view) #home-view .dulon-operators-section .logo-only-card,
+body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+header.dulon-header-hd .mark img,
+body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only {
+  display: block !important;
+}
+</style>
 </head>
 <body>
 <div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement du tableau de bord DulonBet">
@@ -10920,26 +10941,7 @@ body:not(.operation-view) #home-view > .promo-carousel .promo-slide.active{
 }
 </style>
 
-<style id="dulonbet-header-operators-no-flash">
-/* Logo d'en-tête et opérateurs : affichage stable dès le premier rendu. */
-header.dulon-header-hd .dulon-hd-brand,
-header.dulon-header-hd .mark,
-header.dulon-header-hd .mark img,
-body:not(.operation-view) #home-view .dulon-operators-section,
-body:not(.operation-view) #home-view .dulon-operators-section *,
-body:not(.operation-view) #home-view .dulon-operators-section .logo-only-card,
-body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only{
-  opacity:1!important;
-  visibility:visible!important;
-  animation:none!important;
-  transition:none!important;
-  transform:none!important;
-}
-header.dulon-header-hd .mark img,
-body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only{
-  display:block!important;
-}
-</style>
+
 </body>
 </html>
 

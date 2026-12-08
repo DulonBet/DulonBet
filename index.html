@@ -6186,6 +6186,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 </div><div aria-hidden="true" class="promo-ticket">🎁</div>
 </article>
 </div>
+<div class="promo-tree" aria-hidden="true"><img src="/santa-promo.webp" alt="" loading="eager" decoding="async"></div>
 <div class="promo-controls">
 <button aria-label="Cadre précédent" class="promo-arrow" id="promoPrev" onclick="changePromoSlide(-1)" type="button">‹</button>
 <div class="promo-dots">
@@ -11164,3 +11165,12 @@ html[data-theme="dark"] #adminOperationsView tbody tr.operation-alert-row .opera
 @media(prefers-reduced-motion:reduce){#dulon-install-banner a#dulon-share-button .dulon-support-red-dot{animation:none!important;opacity:1!important}}
 </style>
 <script src="/admin-notifications.js?v=1" defer></script>
+
+
+<style id="dulonbet-christmas-promo-santa">
+/* Image du Père Noël sur la bannière, sans modifier les corrections visuelles existantes. */
+#home-view>.promo-carousel{position:relative!important}
+#home-view>.promo-carousel>.promo-tree{position:absolute!important;z-index:9!important;top:6px!important;right:-8px!important;width:94px!important;height:116px!important;display:block!important;pointer-events:none!important;overflow:visible!important}
+#home-view>.promo-carousel>.promo-tree img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center top!important}
+@media(max-width:520px){#home-view>.promo-carousel>.promo-tree{top:6px!important;right:-6px!important;width:82px!important;height:104px!important}}
+</style>

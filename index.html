@@ -7243,7 +7243,7 @@ body.operation-view #withdraw .withdraw-location-item span{
 document.addEventListener('DOMContentLoaded',function(){
   const home=document.getElementById('home-view');
   if(!home || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const targets=home.querySelectorAll(':scope > section:not(.promo-carousel):not(.actions), .actions .action:not(.dulon-operation-card)');
+  const targets=home.querySelectorAll(':scope > section:not(.promo-carousel):not(.actions):not(.dulon-operators-section):not(#dulon-how), .actions .action:not(.dulon-operation-card)');
   targets.forEach(function(el){el.classList.add('scroll-reveal');});
   const observer=new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -10917,6 +10917,27 @@ body:not(.operation-view) #home-view > .promo-carousel .promo-slide.active{
   transform:none!important;
   animation:none!important;
   transition:none!important;
+}
+</style>
+
+<style id="dulonbet-header-operators-no-flash">
+/* Logo d'en-tête et opérateurs : affichage stable dès le premier rendu. */
+header.dulon-header-hd .dulon-hd-brand,
+header.dulon-header-hd .mark,
+header.dulon-header-hd .mark img,
+body:not(.operation-view) #home-view .dulon-operators-section,
+body:not(.operation-view) #home-view .dulon-operators-section *,
+body:not(.operation-view) #home-view .dulon-operators-section .logo-only-card,
+body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only{
+  opacity:1!important;
+  visibility:visible!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+}
+header.dulon-header-hd .mark img,
+body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only{
+  display:block!important;
 }
 </style>
 </body>

@@ -193,9 +193,9 @@ button,.btn{white-space:normal}
 <div class="field"><label for="affiliatePassword">Mot de passe</label><div class="password-input-wrap"><input id="affiliatePassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required><button class="password-eye" type="button" data-password-toggle="affiliatePassword" aria-label="Afficher le mot de passe" aria-pressed="false">◉</button></div></div>
 <button id="affiliatePasswordLogin" type="button" onclick="window.dulonbetAffiliateLogin ? window.dulonbetAffiliateLogin() : (document.getElementById('authMessage').textContent='Le service de connexion démarre. Actualise la page et réessaie.')">Se connecter</button>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:750;color:#38547c">Mot de passe oublié ?</summary>
-<div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Recevoir un lien par email</button></div>
+<div id="emailStep" style="margin-top:12px"><div class="field"><label for="affiliateEmail">Adresse email</label><input id="affiliateEmail" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div><button id="sendOtp" class="secondary">Réinitialiser mon mot de passe</button></div>
 </details>
-<div id="emailSentNotice" class="note hidden">Un lien de connexion vient d’être envoyé. Ouvre-le depuis ta boîte email pour accéder à ton espace affilié.</div>
+<div id="emailSentNotice" class="note hidden">Un lien sécurisé de réinitialisation vient d’être envoyé. Ouvre-le depuis ta boîte email pour choisir un nouveau mot de passe.</div>
 <hr style="border:0;border-top:1px solid #e5edf7;margin:22px 0">
 
 </section>
@@ -274,19 +274,19 @@ let client=null;
 try{
  if(window.supabase?.createClient){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
 }catch(initError){console.error('Initialisation Supabase affilié:',initError);}
-let currentProfile=null, adminMode=false, pendingEmail='';
+let currentProfile=null, adminMode=false, pendingEmail='', recoveryMode=window.location.hash.includes('type=recovery');
 function notice(el,msg,type='note'){el.className='note '+(type==='error'?'error':type==='success'?'success':'');el.textContent=msg;el.classList.remove('hidden');el.style.visibility='visible';el.style.textAlign='center';el.style.whiteSpace='pre-line';}
 function show(which){['authPanel','passwordSetupPanel','affiliatePanel'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if(which==='authPanel'&&$('authMessage').style.visibility!=='visible')$('authMessage').style.visibility='visible';}
 function normalizeEmail(value){return String(value||'').trim().toLowerCase();}
 async function signInEmail(){
  const email=normalizeEmail($('affiliateEmail').value);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){notice($('authMessage'),'Saisis une adresse email valide.','error');return;}
  const button=$('sendOtp'), original=button.textContent;
  button.disabled=true;button.textContent='Envoi en cours…';
  try{
-  const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'login',email}});
-  if(error||data?.error){notice($('authMessage'),data?.error||error?.message||'Envoi du lien impossible. Réessaie.','error');return;}
-  notice($('authMessage'),data?.message||'Lien de connexion envoyé. Vérifie ta boîte email.','success');
+  const {data,error}=await client.functions.invoke('affiliate-email-access',{body:{action:'reset_password',email}});
+  if(error||data?.error){notice($('authMessage'),data?.error||error?.message||'Envoi du lien de réinitialisation impossible. Réessaie.','error');return;}
+  notice($('authMessage'),data?.message||'Si cette adresse correspond à un compte affilié actif, un lien de réinitialisation a été envoyé.','success');
   $('emailSentNotice').classList.remove('hidden');
  }catch(e){notice($('authMessage'),'Une erreur empêche l’envoi du lien : '+(e?.message||'réessaie.'),'error');}
  finally{button.disabled=false;button.textContent=original;}
@@ -302,6 +302,13 @@ async function saveInitialPassword(){
  try{
   const {error}=await client.auth.updateUser({password});
   if(error){notice($('passwordSetupMessage'),error.message||'Impossible de modifier le mot de passe. Réessaie.','error');return;}
+  if(recoveryMode){
+   recoveryMode=false;
+   $('newAffiliatePassword').value='';$('confirmAffiliatePassword').value='';
+   await client.auth.signOut();currentProfile=null;show('authPanel');
+   notice($('authMessage'),'Ton mot de passe a été réinitialisé avec succès. Tu peux maintenant te connecter avec ton nouveau mot de passe.','success');
+   return;
+  }
   const {data:sessionData,error:refreshError}=await client.auth.refreshSession();
   if(refreshError||sessionData?.user?.app_metadata?.must_change_password===true){
    await client.auth.signOut();currentProfile=null;show('authPanel');
@@ -423,6 +430,12 @@ async function saveSettings(){
 }
 window.dulonbetAffiliateLogin=signInWithAffiliateCredentials;
 document.querySelectorAll('[data-password-toggle]').forEach(toggle=>{toggle.addEventListener('click',()=>{const field=$(toggle.dataset.passwordToggle);const reveal=field.type==='password';field.type=reveal?'text':'password';toggle.textContent=reveal?'◉̸':'◉';toggle.setAttribute('aria-label',reveal?'Masquer le mot de passe':'Afficher le mot de passe');toggle.setAttribute('aria-pressed',String(reveal));});});
+client.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  recoveryMode=true;currentProfile=null;show('passwordSetupPanel');
+  notice($('passwordSetupMessage'),'Lien vérifié. Choisis maintenant un nouveau mot de passe.','note');
+ }
+});
 $('sendOtp').addEventListener('click',signInEmail);
 $('affiliatePasswordLogin').addEventListener('click',signInWithAffiliateCredentials);
 $('saveInitialPassword').addEventListener('click',saveInitialPassword);
@@ -462,6 +475,7 @@ async function initializeAffiliatePage(){
   const {data:{session},error}=await client.auth.getSession();
   if(error)throw error;
   if(session?.user){
+   if(recoveryMode){currentProfile=null;show('passwordSetupPanel');notice($('passwordSetupMessage'),'Choisis un nouveau mot de passe pour ton compte affilié.','note');return;}
    const {data:isAdmin,error:adminError}=await client.rpc('dulonbet_affiliate_is_admin');
    if(adminError)console.warn('Vérification administrateur:',adminError);
    if(isAdmin){show('authPanel');$('authMessage').style.whiteSpace='pre-line';notice($('authMessage'),'Ce compte est administrateur.\nUtilise le menu AFFILIATION du tableau de bord.','error');return;}

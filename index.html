@@ -5984,14 +5984,6 @@ html[data-theme="dark"] #admin .visitor-row{border-color:#40516d!important}html[
 
 
 
-<style id="dulon-hero-no-refresh-flash">
-/* Le bandeau principal reste immédiatement visible au chargement/actualisation. */
-#home-view .promo-slide.hero-slide.active{
-  animation:none!important;
-  opacity:1!important;
-  transform:none!important;
-}
-</style>
 </head>
 <body>
 <div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement du tableau de bord DulonBet">
@@ -6153,7 +6145,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div id="home-view">
 <section aria-label="Présentation et code promo" class="promo-carousel">
 <div class="promo-slides">
-<article class="promo-slide hero-slide">
+<article class="promo-slide hero-slide active">
 <div>
 <div class="eyebrow">SERVICE MOBILE MONEY</div>
 <h1 class="trust-headline">Recharge et retrait 1XBET en Afrique francophone avec DulonBet.</h1>
@@ -10915,6 +10907,18 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
 }
 </style>
 
+
+<style id="dulonbet-promo-no-flash-final">
+/* Le premier bandeau est rendu visible dès le HTML, sans fondu au chargement ni au changement de carte. */
+body:not(.operation-view) #home-view > .promo-carousel .promo-slide.active{
+  display:flex!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+}
+</style>
 </body>
 </html>
 

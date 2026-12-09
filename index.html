@@ -7166,13 +7166,13 @@ async function loadCouponAvailability(){
   if(result.available){
    status.classList.add('is-available');
    status.textContent='✓ COUPON DU JOUR DISPONIBLE';
-   if(promoMessage)promoMessage.textContent='Un coupon du jour est disponible ! Accède à la rubrique pour le découvrir.';
-   if(promoButton)promoButton.textContent='VOIR LE COUPON';
+   if(promoMessage)promoMessage.textContent='Le coupon du jour est disponible.';
+   if(promoButton)promoButton.textContent='Accès à la rubrique pour le découvrir';
   }else{
    status.classList.add('is-unavailable');
    status.textContent='AUCUN COUPON DISPONIBLE POUR LE MOMENT';
    if(promoMessage)promoMessage.textContent='Aucun coupon du jour n’est disponible pour le moment. Reviens plus tard.';
-   if(promoButton)promoButton.textContent='ACCÉDER À LA RUBRIQUE';
+   if(promoButton)promoButton.textContent='Accès à la rubrique pour le découvrir';
   }
  }catch(_){
   status.classList.remove('is-loading','is-available','is-unavailable');

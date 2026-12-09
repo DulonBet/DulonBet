@@ -11662,6 +11662,8 @@ body.coupon-unlocked-view #coupon>.operation-footer{display:none!important}
 body.coupon-unlocked-view #coupon{padding-top:12px!important}
 body.coupon-unlocked-view #coupon>#couponUnlocked{display:block!important;margin:0 auto!important}
 
-/* Retire uniquement le fond du bandeau inférieur de cote totale. */
-#coupon .daily-coupon-total{background:transparent!important}
+/* Supprime le grand tableau de fond derrière le coupon et conserve le tableau lui-même. */
+#coupon .daily-coupon-page{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* Conserve le fond d'origine du bandeau COTE TOTALE. */
+#coupon .daily-coupon-total{background:rgba(2,15,40,.38)!important}
 </style>

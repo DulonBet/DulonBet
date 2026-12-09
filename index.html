@@ -6008,12 +6008,13 @@ body:not(.operation-view) #home-view .dulon-operators-section .brand-logo-only {
 <link rel="preload" href="/icons/dulonbet-app.svg" as="image" type="image/svg+xml" fetchpriority="high">
 <link rel="preload" href="/santa-promo.webp" as="image" type="image/webp" fetchpriority="high">
 <style id="dulonbet-santa-first-paint">
-/* Positionner le Père Noël avant le premier affichage : il ne passe jamais dans le flux des boutons. */
+/* Père Noël peint comme une couche décorative du bandeau, sans élément image indépendant. */
 html body #home-view > .promo-carousel {
   position: relative !important;
   isolation: isolate !important;
 }
-html body #home-view > .promo-carousel > .promo-tree {
+html body #home-view > .promo-carousel::after {
+  content: "" !important;
   position: absolute !important;
   top: 6px !important;
   right: -8px !important;
@@ -6025,28 +6026,18 @@ html body #home-view > .promo-carousel > .promo-tree {
   height: 116px !important;
   margin: 0 !important;
   padding: 0 !important;
+  background-image: url("/santa-promo.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: contain !important;
   opacity: 1 !important;
   visibility: visible !important;
-  transform: none !important;
   animation: none !important;
   transition: none !important;
   pointer-events: none !important;
 }
-html body #home-view > .promo-carousel > .promo-tree img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  object-position: center top !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-  animation: none !important;
-  transition: none !important;
-}
 @media (max-width: 520px) {
-  html body #home-view > .promo-carousel > .promo-tree {
+  html body #home-view > .promo-carousel::after {
     top: 6px !important;
     right: -6px !important;
     width: 82px !important;
@@ -6234,7 +6225,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 </div><div aria-hidden="true" class="promo-ticket">🎁</div>
 </article>
 </div>
-<div class="promo-tree" aria-hidden="true"><img src="/santa-promo.webp" alt="" width="94" height="116" loading="eager" fetchpriority="high" decoding="sync"></div>
+
 <div class="promo-controls">
 <button aria-label="Cadre précédent" class="promo-arrow" id="promoPrev" onclick="changePromoSlide(-1)" type="button">‹</button>
 <div class="promo-dots">

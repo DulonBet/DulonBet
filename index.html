@@ -6410,7 +6410,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 #coupon .daily-coupon-row{min-height:54px;margin-top:6px;padding:7px 9px;border:1px solid rgba(190,220,255,.15);border-radius:11px;background:rgba(255,255,255,.075)}
 #coupon .daily-coupon-fixture{min-width:0}
 #coupon .daily-coupon-fixture small{display:block;margin-bottom:2px;color:#91c8fa;font-size:8px;font-weight:800;letter-spacing:.08em}
-#coupon .daily-coupon-fixture strong{display:block;overflow:hidden;color:#fff;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+#coupon .daily-coupon-fixture strong{display:block;overflow:visible;color:#fff;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 #coupon .daily-coupon-fixture i{padding:0 3px;color:#8ecfff;font-size:9px;font-style:normal}
 #coupon .daily-coupon-pick{justify-self:center;padding:6px 7px;border-radius:7px;background:#dff2ff;color:#10396e;font-size:10px;font-weight:900;text-align:center;white-space:nowrap}
 #coupon .daily-coupon-odd{color:#fff;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
@@ -6420,7 +6420,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 #coupon .daily-coupon-total strong{color:#d8eaff;font-size:10px;font-weight:600}
 #coupon .daily-coupon-total>b{color:#fff;font-size:23px;font-weight:950;font-variant-numeric:tabular-nums}
 #coupon .daily-coupon-disclaimer{margin:9px 2px 0;color:#b9d2f1;font-size:9px;line-height:1.35;text-align:center}
-@media(max-width:420px){#coupon .daily-coupon-page{padding:13px;border-radius:15px}#coupon .daily-coupon-columns,#coupon .daily-coupon-row{grid-template-columns:minmax(0,1fr) 82px 43px;gap:5px}#coupon .daily-coupon-row{padding:7px 6px;min-height:51px}#coupon .daily-coupon-fixture strong{font-size:11px}#coupon .daily-coupon-pick{padding:6px 4px;font-size:9px}#coupon .daily-coupon-odd{font-size:12px}}
+@media(max-width:420px){#coupon .daily-coupon-page{padding:13px;border-radius:15px}#coupon .daily-coupon-columns,#coupon .daily-coupon-row{grid-template-columns:minmax(0,1fr) 82px 43px;gap:5px}#coupon .daily-coupon-row{padding:7px 6px;min-height:51px}#coupon .daily-coupon-fixture strong{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}#coupon .daily-coupon-pick{padding:6px 4px;font-size:9px}#coupon .daily-coupon-odd{font-size:12px}}
 </style>
 <section class="panel" id="admin">
 <div class="admin-shell" id="adminShell">

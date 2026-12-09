@@ -7096,6 +7096,7 @@ loadCouponAvailability();
    }
    renderUnlockedCoupon(result.coupon||{});
    gate.hidden=true;
+   document.body.classList.add('coupon-unlocked-view');
    unlocked.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(error){
    feedback.textContent=error.message||'Impossible de vérifier le dépôt. Réessaie plus tard.';
@@ -11650,4 +11651,14 @@ body.operation-view #coupon .coupon-availability-status.is-error{border-color:rg
 
 <style id="dulonbet-coupon-access-notice-white">
 body.operation-view #coupon .operations-page-head .small{color:#ffffff!important}
+</style>
+
+
+<style id="dulonbet-coupon-only-table-after-unlock">
+/* Après validation du dépôt, le client ne voit que le tableau du coupon. */
+body.coupon-unlocked-view #coupon>.operations-page-head,
+body.coupon-unlocked-view #coupon>#couponAvailabilityStatus,
+body.coupon-unlocked-view #coupon>.operation-footer{display:none!important}
+body.coupon-unlocked-view #coupon{padding-top:12px!important}
+body.coupon-unlocked-view #coupon>#couponUnlocked{display:block!important;margin:0 auto!important}
 </style>

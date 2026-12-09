@@ -7159,6 +7159,7 @@ async function loadCouponAvailability(){
   status.classList.remove('is-loading','is-available','is-unavailable');
   const promoMessage=document.getElementById('dailyCouponPromoMessage');
   const promoButton=document.querySelector('#daily-coupon-promo .coupon-slide-button');
+  window.dailyCouponAvailable=!!result.available;
   if(result.available){
    status.classList.add('is-available');
    status.textContent='✓ COUPON DU JOUR DISPONIBLE';
@@ -7171,6 +7172,7 @@ async function loadCouponAvailability(){
    if(promoButton)promoButton.textContent='ACCÉDER À LA RUBRIQUE';
   }
  }catch(_){
+  window.dailyCouponAvailable=false;
   status.classList.remove('is-loading','is-available','is-unavailable');
   status.classList.add('is-error');
   status.textContent='Disponibilité du coupon momentanément impossible à vérifier.';
@@ -7179,6 +7181,7 @@ async function loadCouponAvailability(){
   const promoButton=document.querySelector('#daily-coupon-promo .coupon-slide-button');
   if(promoButton)promoButton.textContent='ACCÉDER À LA RUBRIQUE';
  }
+ if(typeof showPromoSlide==='function' && promoSlideIndex===2)showPromoSlide(2);
 }
 loadCouponAvailability();
 
@@ -7253,6 +7256,13 @@ function copyPromoCode(){
 </script>
 <script>
 let promoSlideIndex = 0;
+let promoSlideTimer = null;
+window.dailyCouponAvailable = false;
+function schedulePromoSlide(){
+ if(promoSlideTimer)window.clearTimeout(promoSlideTimer);
+ const delay = promoSlideIndex===2 && window.dailyCouponAvailable ? 10000 : 5000;
+ promoSlideTimer = window.setTimeout(()=>showPromoSlide(promoSlideIndex+1),delay);
+}
 function showPromoSlide(index){
  const slides = document.querySelectorAll('.promo-slide');
  const dots = document.querySelectorAll('.promo-dot');
@@ -7262,12 +7272,11 @@ function showPromoSlide(index){
  dots.forEach((dot,i)=>dot.classList.toggle('active',i===promoSlideIndex));
  const next = document.getElementById('promoNext');
  if(next) next.innerHTML = promoSlideIndex===0 ? 'Suivant <span aria-hidden="true">›</span>' : 'Précédent <span aria-hidden="true">‹</span>';
+ schedulePromoSlide();
 }
 function changePromoSlide(direction){showPromoSlide(promoSlideIndex+direction);}
 document.addEventListener('DOMContentLoaded',()=>{
  showPromoSlide(0);
- // Alterne automatiquement les trois cadres toutes les 5 secondes, en continu.
- window.setInterval(()=>showPromoSlide(promoSlideIndex+1),5000);
 });
 </script>
 <script>

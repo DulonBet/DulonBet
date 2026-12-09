@@ -8988,33 +8988,101 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
   const button = document.getElementById('dulon-install-button');
   if (!button) return;
 
+  const isStandalone = function(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  };
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const reminderKey = 'dulonbet-install-reminder-until';
+  let installDialog = null;
+
   window.addEventListener('beforeinstallprompt', function(event){
     event.preventDefault();
     installPromptEvent = event;
   });
 
-  button.addEventListener('click', async function(){
-    if (installPromptEvent) {
-      installPromptEvent.prompt();
-      try { await installPromptEvent.userChoice; } catch(e) {}
-      installPromptEvent = null;
-      return;
+  function closeInstallDialog(remindLater){
+    if (installDialog) installDialog.remove();
+    installDialog = null;
+    if (remindLater) {
+      try { localStorage.setItem(reminderKey, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch(e) {}
     }
-    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-      alert('DulonBet est déjà installé sur cet appareil.');
-      return;
-    }
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  }
+
+  function showInstallInstructions(){
     if (isIOS) {
-      alert('Pour installer DulonBet : appuyez sur le bouton Partager de Safari, puis sur « Sur l’écran d’accueil ».');
+      alert('Pour installer DulonBet : ouvrez le bouton Partager de Safari, puis choisissez « Sur l’écran d’accueil ».');
     } else {
       alert('Pour installer DulonBet : ouvrez le menu ⋮ de votre navigateur, puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».');
     }
-  });
+  }
+
+  async function startInstallation(){
+    if (isStandalone()) {
+      closeInstallDialog(false);
+      alert('DulonBet est déjà installé sur cet appareil.');
+      return;
+    }
+    if (installPromptEvent) {
+      const promptEvent = installPromptEvent;
+      installPromptEvent = null;
+      try {
+        await promptEvent.prompt();
+        await promptEvent.userChoice;
+      } catch(e) {
+        showInstallInstructions();
+      }
+      closeInstallDialog(false);
+      return;
+    }
+    showInstallInstructions();
+  }
+
+  function showAutomaticInstallDialog(){
+    if (isStandalone()) return;
+    try {
+      if (Number(localStorage.getItem(reminderKey) || 0) > Date.now()) return;
+    } catch(e) {}
+
+    const style = document.createElement('style');
+    style.id = 'dulonbet-auto-install-dialog-style';
+    style.textContent = `
+      #dulonbet-auto-install-dialog{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,13,38,.72);backdrop-filter:blur(5px)}
+      #dulonbet-auto-install-dialog .dib-card{width:min(100%,390px);padding:25px 22px 20px;border:1px solid rgba(87,190,255,.7);border-radius:23px;background:linear-gradient(155deg,#0b2d69,#06163e);color:#fff;text-align:center;box-shadow:0 20px 65px rgba(0,0,0,.38)}
+      #dulonbet-auto-install-dialog .dib-logo{width:62px;height:62px;object-fit:contain;margin:0 auto 12px;display:block}
+      #dulonbet-auto-install-dialog h2{font-size:22px;line-height:1.2;margin:0 0 9px;color:#fff}
+      #dulonbet-auto-install-dialog p{font-size:14px;line-height:1.5;color:#dceaff;margin:0 0 19px}
+      #dulonbet-auto-install-dialog .dib-install{width:100%;min-height:49px;border:0;border-radius:12px;background:#35a9ff;color:#041b42;font-size:15px;font-weight:850}
+      #dulonbet-auto-install-dialog .dib-later{margin-top:10px;width:100%;min-height:42px;border:1px solid rgba(220,235,255,.3);border-radius:12px;background:transparent;color:#eaf3ff;font-size:14px;font-weight:700}
+    `;
+    document.head.appendChild(style);
+
+    installDialog = document.createElement('div');
+    installDialog.id = 'dulonbet-auto-install-dialog';
+    installDialog.setAttribute('role','dialog');
+    installDialog.setAttribute('aria-modal','true');
+    installDialog.setAttribute('aria-labelledby','dulonbet-auto-install-title');
+    installDialog.innerHTML = `
+      <div class="dib-card">
+        <img class="dib-logo" src="/icons/dulonbet-app.svg" alt="DulonBet">
+        <h2 id="dulonbet-auto-install-title">Installez DulonBet sur votre téléphone</h2>
+        <p>Ajoutez DulonBet à votre écran d’accueil pour retrouver la plateforme plus rapidement, comme une application.</p>
+        <button class="dib-install" type="button">INSTALLER MAINTENANT</button>
+        <button class="dib-later" type="button">PLUS TARD</button>
+      </div>`;
+    document.body.appendChild(installDialog);
+    installDialog.querySelector('.dib-install').addEventListener('click', startInstallation);
+    installDialog.querySelector('.dib-later').addEventListener('click', function(){ closeInstallDialog(true); });
+  }
+
+  button.addEventListener('click', startInstallation);
 
   window.addEventListener('appinstalled', function(){
+    closeInstallDialog(false);
     button.innerHTML = '<span class="dulon-install-icon" aria-hidden="true">✓</span><span>DulonBet installé</span>';
   });
+
+  window.setTimeout(showAutomaticInstallDialog, 3000);
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function(){

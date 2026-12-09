@@ -13,7 +13,7 @@ function cors(origin: string) {
   return {
     "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "https://www.dulonbet.com",
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Vary": "Origin",
     "Cache-Control": "no-store, max-age=0",
   };
@@ -53,6 +53,21 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: cors(origin) });
   }
+  if (req.method === "GET") {
+    const current = coupon();
+    const matches = Array.isArray(current.matches) ? current.matches : [];
+    const hasRealSelections = matches.length > 0 && matches.every((match) =>
+      [match.home, match.away, match.pick, match.odd].every((value) =>
+        typeof value === "string" && value.trim().length > 0 && !/^à vérifier$/i.test(value.trim())
+      )
+    );
+    const hasRealTotalOdd = typeof current.totalOdd === "string" && current.totalOdd.trim().length > 0 && !/^à vérifier$/i.test(current.totalOdd.trim());
+    const available = hasRealSelections && hasRealTotalOdd;
+    return json({
+      available,
+      message: available ? "Coupon du jour disponible." : "Aucun coupon disponible pour le moment.",
+    }, 200, origin);
+  }
   if (req.method !== "POST") return json({ error: "Méthode non autorisée." }, 405, origin);
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
     console.error("COUPON_ACCESS_CONFIGURATION_MISSING");
@@ -69,6 +84,22 @@ Deno.serve(async (req: Request) => {
   const xbetId = String(body?.xbet_id ?? "").trim();
   if (!/^[A-Za-z0-9_-]{3,40}$/.test(xbetId)) {
     return json({ error: "Saisis un ID 1XBET valide." }, 400, origin);
+  }
+
+  const currentCoupon = coupon();
+  const currentMatches = Array.isArray(currentCoupon.matches) ? currentCoupon.matches : [];
+  const couponPublished = currentMatches.length > 0 && currentMatches.every((match) =>
+    [match.home, match.away, match.pick, match.odd].every((value) =>
+      typeof value === "string" && value.trim().length > 0 && !/^à vérifier$/i.test(value.trim())
+    )
+  ) && typeof currentCoupon.totalOdd === "string" && currentCoupon.totalOdd.trim().length > 0 && !/^à vérifier$/i.test(currentCoupon.totalOdd.trim());
+
+  if (!couponPublished) {
+    return json({
+      eligible: false,
+      coupon_available: false,
+      message: "Aucun coupon du jour n’est disponible pour le moment. Reviens plus tard.",
+    }, 200, origin);
   }
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
@@ -102,5 +133,5 @@ Deno.serve(async (req: Request) => {
     }, 200, origin);
   }
 
-  return json({ eligible: true, coupon: coupon() }, 200, origin);
+  return json({ eligible: true, coupon: currentCoupon }, 200, origin);
 });

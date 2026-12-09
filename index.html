@@ -6435,6 +6435,47 @@ body.operation-view #dulon-install-banner{display:none!important}
 #coupon .coupon-deposit-cta{margin-top:5px;padding:11px 15px;border:1px solid #8dcfff;border-radius:11px;background:transparent;color:#fff;font-weight:800}
 #coupon #couponUnlocked[hidden],#coupon #couponGate[hidden]{display:none!important}
 @media(max-width:420px){#coupon .coupon-access-gate{padding:17px 14px}}
+
+/* Fond dédié à toute la page Coupon du jour */
+#coupon{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ min-height:calc(100vh - 110px);
+ padding:clamp(14px,3vw,26px);
+ border:1px solid rgba(91,169,239,.28);
+ border-radius:22px;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(31,139,229,.28) 0,transparent 38%),
+  radial-gradient(ellipse at 92% 82%,rgba(16,91,177,.3) 0,transparent 42%),
+  linear-gradient(155deg,#041329 0%,#071f45 46%,#092e61 100%);
+ box-shadow:inset 0 1px 0 rgba(206,232,255,.09),0 14px 35px rgba(2,18,48,.18);
+}
+#coupon::before,#coupon::after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ pointer-events:none;
+ border-radius:50%;
+ filter:blur(2px);
+}
+#coupon::before{
+ width:210px;height:210px;top:90px;right:-115px;
+ background:radial-gradient(circle,rgba(56,166,239,.16),transparent 70%);
+}
+#coupon::after{
+ width:250px;height:250px;bottom:-150px;left:-115px;
+ background:radial-gradient(circle,rgba(31,115,220,.18),transparent 70%);
+}
+#coupon>.operations-page-head,#coupon>.coupon-access-gate,#coupon>#couponUnlocked{
+ position:relative;
+ z-index:1;
+}
+#coupon>.operations-page-head h2{color:#fff;text-shadow:0 2px 12px rgba(75,167,255,.25)}
+#coupon>.operations-page-head .small{color:#c6def8}
+@media(max-width:600px){
+ #coupon{min-height:calc(100vh - 84px);padding:13px 10px 24px;border-radius:17px}
+}
 </style>
 <section class="panel" id="admin">
 <div class="admin-shell" id="adminShell">

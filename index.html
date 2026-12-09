@@ -6472,7 +6472,20 @@ body.operation-view #dulon-install-banner{display:none!important}
  position:relative;
  z-index:1;
 }
-#coupon>.operations-page-head h2{color:#fff;text-shadow:0 2px 12px rgba(75,167,255,.25)}
+#coupon>.operations-page-head h2{
+  grid-area:title!important;
+  justify-self:center!important;
+  width:100%!important;
+  margin:4px 0!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  color:#ffffff!important;
+  font-size:clamp(21px,4.8vw,28px)!important;
+  font-weight:950!important;
+  letter-spacing:.035em!important;
+  line-height:1.2!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.65),0 0 16px rgba(75,167,255,.55)!important;
+}
 #coupon>.operations-page-head .small{color:#c6def8}
 @media(max-width:600px){
  #coupon{min-height:calc(100vh - 84px);padding:13px 10px 24px;border-radius:17px}
@@ -9130,6 +9143,19 @@ body.operation-view #coupon .operations-page-head .small{
 body.operation-view #coupon .daily-coupon-pick{
   background:#e8f5ff!important;
   color:#082b55!important;
+}
+</style>
+
+<style id="dulonbet-coupon-title-center">
+body.operation-view #coupon .operations-page-head h2{
+  justify-self:center!important;
+  width:100%!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  color:#ffffff!important;
+  font-weight:950!important;
+  letter-spacing:.035em!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.7),0 0 14px rgba(70,165,255,.5)!important;
 }
 </style>
 

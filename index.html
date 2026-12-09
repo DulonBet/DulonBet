@@ -6379,22 +6379,21 @@ body.operation-view #dulon-install-banner{display:none!important}
  <div class="operations-page-head">
   <button class="operations-back" onclick="goHome()" type="button">← Accueil</button>
   <h2>⚽ Coupon du jour</h2>
-  <p class="small">Une sélection courte, claire et facile à consulter.</p>
+  <p class="small">Accès réservé aux ID 1XBET ayant effectué un dépôt confirmé sur DulonBet.</p>
  </div>
- <div class="daily-coupon-page">
-  <div class="daily-coupon-head">
-   <div><span class="daily-coupon-kicker">DULONBET · FOOTBALL · 09/12/2026</span><h3>Coupon du jour</h3><p>3 matchs · Ligue des champions</p></div>
-   <span class="daily-coupon-ball" aria-hidden="true">⚽</span>
-  </div>
-  <div class="daily-coupon-table" role="table" aria-label="Coupon du jour du 9 décembre 2026">
-   <div class="daily-coupon-columns" role="row"><span role="columnheader">MATCH · 21H00</span><span role="columnheader">CHOIX</span><span role="columnheader">COTE</span></div>
-   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 01</small><strong>Arsenal <i>VS</i> Real Madrid</strong></div><span class="daily-coupon-pick" role="cell">À vérifier</span><strong class="daily-coupon-odd" role="cell">À vérifier</strong></div>
-   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 02</small><strong>Liverpool <i>VS</i> FC Porto</strong></div><span class="daily-coupon-pick" role="cell">À vérifier</span><strong class="daily-coupon-odd" role="cell">À vérifier</strong></div>
-   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 03</small><strong>Borussia Dortmund <i>VS</i> Inter</strong></div><span class="daily-coupon-pick" role="cell">À vérifier</span><strong class="daily-coupon-odd" role="cell">À vérifier</strong></div>
-  </div>
-  <div class="daily-coupon-total"><span><small>COTE TOTALE</small><strong>3 sélections combinées</strong></span><b>À vérifier</b></div>
-  <p class="daily-coupon-disclaimer">Pronostics indicatifs. Les cotes doivent être vérifiées sur 1XBET avant de jouer. Aucun gain n’est garanti.</p>
+ <div class="coupon-access-gate" id="couponGate">
+  <div class="coupon-access-icon" aria-hidden="true">🔒</div>
+  <h3>Débloquer le coupon du jour</h3>
+  <p>Effectue un dépôt d’au moins <strong>900 F CFA</strong> sur DulonBet. Après confirmation du paiement et du crédit sur 1XBET, saisis ton ID 1XBET ci-dessous pour accéder au coupon.</p>
+  <form id="couponAccessForm">
+   <label for="couponXbetId">Ton ID 1XBET</label>
+   <input id="couponXbetId" name="xbet_id" type="text" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="Saisis ton ID 1XBET" required>
+   <button class="btn-blue" id="couponAccessSubmit" type="submit">Vérifier mon dépôt</button>
+  </form>
+  <p class="coupon-access-feedback" id="couponAccessFeedback" role="status" aria-live="polite"></p>
+  <button class="coupon-deposit-cta" type="button" onclick="showPanel('deposit')">Faire un dépôt de 900 F minimum</button>
  </div>
+ <div id="couponUnlocked" hidden></div>
 </section>
 <style id="dulonbet-coupon-page-style">
 #coupon .daily-coupon-page{width:100%;max-width:620px;margin:14px auto 24px;padding:18px;border:1px solid #285b9a;border-radius:18px;background:linear-gradient(145deg,#071b3d,#0b3470 70%,#07529a);color:#fff;box-shadow:0 10px 24px rgba(7,35,83,.16)}
@@ -6421,6 +6420,21 @@ body.operation-view #dulon-install-banner{display:none!important}
 #coupon .daily-coupon-total>b{color:#fff;font-size:23px;font-weight:950;font-variant-numeric:tabular-nums}
 #coupon .daily-coupon-disclaimer{margin:9px 2px 0;color:#b9d2f1;font-size:9px;line-height:1.35;text-align:center}
 @media(max-width:420px){#coupon .daily-coupon-page{padding:13px;border-radius:15px}#coupon .daily-coupon-columns,#coupon .daily-coupon-row{grid-template-columns:minmax(0,1fr) 82px 43px;gap:5px}#coupon .daily-coupon-row{padding:7px 6px;min-height:51px}#coupon .daily-coupon-fixture strong{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}#coupon .daily-coupon-pick{padding:6px 4px;font-size:9px}#coupon .daily-coupon-odd{font-size:12px}}
+
+#coupon .coupon-access-gate{width:100%;max-width:520px;margin:18px auto 24px;padding:22px;border:1px solid #c9dafa;border-radius:18px;background:linear-gradient(145deg,#071b3d,#0b3470 70%,#07529a);color:#fff;text-align:center;box-shadow:0 10px 24px rgba(7,35,83,.14)}
+#coupon .coupon-access-icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:rgba(125,211,252,.16);font-size:25px}
+#coupon .coupon-access-gate h3{margin:5px 0 8px;color:#fff;font-size:21px}
+#coupon .coupon-access-gate>p{color:#d7e8ff;font-size:13px;line-height:1.5}
+#coupon .coupon-access-gate>p strong{color:#fff}
+#coupon #couponAccessForm{display:grid;gap:9px;margin-top:16px;text-align:left}
+#coupon #couponAccessForm label{color:#e8f4ff;font-size:13px;font-weight:800}
+#coupon #couponXbetId{width:100%;min-height:52px;border:1px solid #9bc8f5;border-radius:11px;background:#fff;color:#14284b;font-size:16px;padding:12px 14px}
+#coupon #couponAccessSubmit{min-height:50px;border-radius:11px;background:#38a8ed;color:#06254b;font-weight:900}
+#coupon #couponAccessSubmit:disabled{opacity:.65;cursor:wait}
+#coupon .coupon-access-feedback{min-height:18px;margin:10px 0 0;color:#fff;font-size:12px}
+#coupon .coupon-deposit-cta{margin-top:5px;padding:11px 15px;border:1px solid #8dcfff;border-radius:11px;background:transparent;color:#fff;font-weight:800}
+#coupon #couponUnlocked[hidden],#coupon #couponGate[hidden]{display:none!important}
+@media(max-width:420px){#coupon .coupon-access-gate{padding:17px 14px}}
 </style>
 <section class="panel" id="admin">
 <div class="admin-shell" id="adminShell">
@@ -6880,6 +6894,64 @@ function goHome(){
  document.body.classList.add('home-view');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
+function couponEscape(value){
+ return String(value??'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});
+}
+function renderUnlockedCoupon(data){
+ const box=document.getElementById('couponUnlocked');
+ const matches=Array.isArray(data.matches)?data.matches:[];
+ const rows=matches.map(function(match,index){
+  return '<div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>'+couponEscape(match.label||('MATCH '+String(index+1).padStart(2,'0')) )+'</small><strong>'+couponEscape(match.home)+' <i>VS</i> '+couponEscape(match.away)+'</strong></div><span class="daily-coupon-pick" role="cell">'+couponEscape(match.pick||'À vérifier')+'</span><strong class="daily-coupon-odd" role="cell">'+couponEscape(match.odd||'À vérifier')+'</strong></div>';
+ }).join('');
+ box.innerHTML='<div class="daily-coupon-page"><div class="daily-coupon-head"><div><span class="daily-coupon-kicker">DULONBET · FOOTBALL · '+couponEscape(data.date)+'</span><h3>Coupon du jour</h3><p>'+couponEscape(matches.length)+' matchs · '+couponEscape(data.league)+'</p></div><span class="daily-coupon-ball" aria-hidden="true">⚽</span></div><div class="daily-coupon-table" role="table" aria-label="Coupon du jour"><div class="daily-coupon-columns" role="row"><span role="columnheader">MATCH · '+couponEscape(data.time)+'</span><span role="columnheader">CHOIX</span><span role="columnheader">COTE</span></div>'+rows+'</div><div class="daily-coupon-total"><span><small>COTE TOTALE</small><strong>'+couponEscape(data.totalLabel)+'</strong></span><b>'+couponEscape(data.totalOdd)+'</b></div><p class="daily-coupon-disclaimer">'+couponEscape(data.disclaimer)+'</p></div>';
+ box.hidden=false;
+}
+(function initCouponAccess(){
+ const form=document.getElementById('couponAccessForm');
+ if(!form)return;
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const input=document.getElementById('couponXbetId');
+  const button=document.getElementById('couponAccessSubmit');
+  const feedback=document.getElementById('couponAccessFeedback');
+  const gate=document.getElementById('couponGate');
+  const unlocked=document.getElementById('couponUnlocked');
+  const xbetId=String(input.value||'').trim();
+  if(!/^[A-Za-z0-9_-]{3,40}$/.test(xbetId)){
+   feedback.textContent='Saisis un ID 1XBET valide.';
+   return;
+  }
+  button.disabled=true;
+  button.textContent='Vérification…';
+  feedback.textContent='Vérification sécurisée de ton dépôt…';
+  try{
+   const anonKey='sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd';
+   const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/coupon-access',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':anonKey,'Authorization':'Bearer '+anonKey},
+    body:JSON.stringify({xbet_id:xbetId}),
+    cache:'no-store'
+   });
+   let result={};
+   try{result=await response.json();}catch(_){}
+   if(!response.ok)throw new Error(result.error||'La vérification est momentanément indisponible.');
+   if(!result.eligible){
+    feedback.textContent=result.message||'Aucun dépôt éligible trouvé pour cet ID 1XBET.';
+    return;
+   }
+   renderUnlockedCoupon(result.coupon||{});
+   gate.hidden=true;
+   unlocked.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(error){
+   feedback.textContent=error.message||'Impossible de vérifier le dépôt. Réessaie plus tard.';
+  }finally{
+   button.disabled=false;
+   button.textContent='Vérifier mon dépôt';
+  }
+ });
+})();
+
 document.body.classList.add('home-view');
 
 </script>

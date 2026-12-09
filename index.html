@@ -9056,7 +9056,7 @@ body.operation-view #withdraw .support-whatsapp-icon::before{
 body.operation-view #coupon .operations-page-head{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 58px!important;
-  grid-template-areas:"back whatsapp" "title whatsapp" "subtitle whatsapp"!important;
+  grid-template-areas:"back whatsapp" "title ." "subtitle ."!important;
   align-items:center!important;
   column-gap:10px!important;
   row-gap:10px!important;
@@ -9080,7 +9080,8 @@ body.operation-view #coupon .support-whatsapp-icon-wrap{
   width:58px!important;
   height:58px!important;
   justify-self:end!important;
-  margin-right:-10px!important;
+  align-self:start!important;
+  margin:0 -10px 0 0!important;
   overflow:visible!important;
 }
 body.operation-view #coupon .support-whatsapp-icon{
@@ -9104,6 +9105,31 @@ body.operation-view #coupon .support-whatsapp-icon::before{
 @media(prefers-reduced-motion:reduce){
   body.operation-view #coupon .support-whatsapp-icon,
   body.operation-view #coupon .support-whatsapp-icon::before{animation:none!important}
+}
+</style>
+
+<style id="dulonbet-coupon-blue-text-contrast">
+/* Contraste renforcé : aucun texte bleu sombre sur le fond bleu de la page Coupon. */
+body.operation-view #coupon .operations-page-head .operations-back{
+  color:#ffffff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.45)!important;
+}
+body.operation-view #coupon .daily-coupon-kicker,
+body.operation-view #coupon .daily-coupon-columns,
+body.operation-view #coupon .daily-coupon-fixture small,
+body.operation-view #coupon .daily-coupon-fixture i,
+body.operation-view #coupon .daily-coupon-total small{
+  color:#ffffff!important;
+}
+body.operation-view #coupon .daily-coupon-head p,
+body.operation-view #coupon .daily-coupon-total strong,
+body.operation-view #coupon .daily-coupon-disclaimer,
+body.operation-view #coupon .operations-page-head .small{
+  color:#f4f8ff!important;
+}
+body.operation-view #coupon .daily-coupon-pick{
+  background:#e8f5ff!important;
+  color:#082b55!important;
 }
 </style>
 

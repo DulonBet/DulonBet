@@ -6244,6 +6244,42 @@ body.operation-view #dulon-install-banner{display:none!important}
 <button class="promo-next" id="promoNext" onclick="changePromoSlide(1)" type="button">Suivant <span aria-hidden="true">›</span></button>
 </div>
 </section>
+<style id="dulonbet-daily-coupon-preview">
+#dulon-daily-coupon{margin:22px 0 24px;padding:clamp(17px,3vw,26px);border:1px solid #b9d8ff;border-radius:22px;background:linear-gradient(135deg,#071d45 0%,#0c3474 58%,#0754a7 100%);color:#fff;box-shadow:0 12px 28px rgba(7,35,83,.16)}
+#dulon-daily-coupon .coupon-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#dulon-daily-coupon .coupon-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9d9ff}
+#dulon-daily-coupon h2{margin:4px 0 0;font-size:clamp(21px,3vw,27px);font-weight:900;color:#fff}
+#dulon-daily-coupon .coupon-demo{padding:7px 10px;border:1px solid rgba(180,220,255,.45);border-radius:999px;background:rgba(255,255,255,.09);font-size:10px;font-weight:800;letter-spacing:.06em;color:#d9edff}
+#dulon-daily-coupon .coupon-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 14px;margin-top:9px;border:1px solid rgba(196,224,255,.17);border-radius:14px;background:rgba(255,255,255,.08)}
+#dulon-daily-coupon .coupon-teams{font-size:14px;font-weight:800;color:#fff}
+#dulon-daily-coupon .coupon-market{margin-top:4px;font-size:11px;color:#c4dcfa}
+#dulon-daily-coupon .coupon-pick{min-width:62px;text-align:center;padding:8px 10px;border-radius:10px;background:#e8f4ff;color:#07336f;font-size:13px;font-weight:900}
+#dulon-daily-coupon .coupon-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 15px;border-radius:14px;background:rgba(2,15,40,.42)}
+#dulon-daily-coupon .coupon-total span{font-size:12px;color:#d4e7ff}
+#dulon-daily-coupon .coupon-total strong{font-size:22px;color:#fff}
+#dulon-daily-coupon .coupon-note{margin:12px 2px 0;font-size:11px;line-height:1.5;color:#c2d8f3}
+@media(max-width:420px){#dulon-daily-coupon .coupon-match{padding:11px 10px}#dulon-daily-coupon .coupon-teams{font-size:12px}}
+</style>
+<section id="dulon-daily-coupon" aria-label="Aperçu du coupon du jour">
+  <div class="coupon-head">
+    <div><div class="coupon-kicker">SÉLECTION FOOTBALL</div><h2>⚽ COUPON DU JOUR</h2></div>
+    <span class="coupon-demo">APERÇU · EXEMPLE</span>
+  </div>
+  <div class="coupon-match">
+    <div><div class="coupon-teams">Équipe A – Équipe B</div><div class="coupon-market">Résultat du match · Exemple de pronostic</div></div>
+    <span class="coupon-pick">1</span>
+  </div>
+  <div class="coupon-match">
+    <div><div class="coupon-teams">Équipe C – Équipe D</div><div class="coupon-market">Plus de 1,5 buts · Exemple de pronostic</div></div>
+    <span class="coupon-pick">1,5+</span>
+  </div>
+  <div class="coupon-match">
+    <div><div class="coupon-teams">Équipe E – Équipe F</div><div class="coupon-market">Double chance · Exemple de pronostic</div></div>
+    <span class="coupon-pick">1X</span>
+  </div>
+  <div class="coupon-total"><span>COTE TOTALE (EXEMPLE)</span><strong>2,85</strong></div>
+  <p class="coupon-note">Exemple de présentation uniquement : les équipes, pronostics et cotes ne sont pas des rencontres réelles ni des conseils de pari.</p>
+</section>
 <section class="actions dulon-operations-cards" aria-label="Opérations Dépôt et Retrait">
 <article class="action dulon-operation-card dulon-deposit-card">
   <div class="dulon-operation-icon" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><defs><linearGradient id="dulonDepositGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45e7ff"/><stop offset="1" stop-color="#0754ff"/></linearGradient></defs><path d="M32 5v31M18 23l14 15 14-15" fill="none" stroke="url(#dulonDepositGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 42h48v11H8z" rx="5" fill="#0754ff" stroke="#32d9ff" stroke-width="3"/><path d="M15 42l17 8 17-8" fill="none" stroke="#56eaff" stroke-width="3"/></svg></div>

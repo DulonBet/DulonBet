@@ -7048,14 +7048,16 @@ loadCouponAvailability();
   feedback.textContent='Vérification sécurisée de ton dépôt…';
   try{
    const anonKey='sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd';
-   let authorization='Bearer '+anonKey;
-   try{
-    const authClient=window.dulonSupabaseClient;
-    if(authClient){
-     const {data:{session}}=await authClient.auth.getSession();
-     if(session&&session.access_token)authorization='Bearer '+session.access_token;
-    }
-   }catch(_){}
+   if(window.dulonAdminAuthReady)await window.dulonAdminAuthReady;
+   const authClient=window.dulonSupabaseClient;
+   if(!authClient||!window.dulonAdminAuthorized){
+    throw new Error('Connecte-toi à ton compte administrateur avant d’ouvrir le coupon.');
+   }
+   const {data:{session},error:sessionError}=await authClient.auth.getSession();
+   if(sessionError||!session||!session.access_token){
+    throw new Error('Ta session administrateur a expiré. Reconnecte-toi puis réessaie.');
+   }
+   const authorization='Bearer '+session.access_token;
    const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/coupon-access',{
     method:'POST',
     headers:{'Content-Type':'application/json','apikey':anonKey,'Authorization':authorization},

@@ -6,7 +6,7 @@
 <script id="dulonbet-panel-route-early">
 (function(){
   const panel = window.location.hash.slice(1).toLowerCase();
-  if (['deposit','withdraw','login','admin'].includes(panel)) {
+  if (['deposit','withdraw','login','admin','coupon'].includes(panel)) {
     document.documentElement.classList.add('dulon-route-pending');
   }
 })();
@@ -6244,42 +6244,6 @@ body.operation-view #dulon-install-banner{display:none!important}
 <button class="promo-next" id="promoNext" onclick="changePromoSlide(1)" type="button">Suivant <span aria-hidden="true">›</span></button>
 </div>
 </section>
-<style id="dulonbet-daily-coupon-preview">
-#dulon-daily-coupon{margin:22px 0 24px;padding:clamp(17px,3vw,26px);border:1px solid #b9d8ff;border-radius:22px;background:linear-gradient(135deg,#071d45 0%,#0c3474 58%,#0754a7 100%);color:#fff;box-shadow:0 12px 28px rgba(7,35,83,.16)}
-#dulon-daily-coupon .coupon-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-#dulon-daily-coupon .coupon-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9d9ff}
-#dulon-daily-coupon h2{margin:4px 0 0;font-size:clamp(21px,3vw,27px);font-weight:900;color:#fff}
-#dulon-daily-coupon .coupon-demo{padding:7px 10px;border:1px solid rgba(180,220,255,.45);border-radius:999px;background:rgba(255,255,255,.09);font-size:10px;font-weight:800;letter-spacing:.06em;color:#d9edff}
-#dulon-daily-coupon .coupon-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 14px;margin-top:9px;border:1px solid rgba(196,224,255,.17);border-radius:14px;background:rgba(255,255,255,.08)}
-#dulon-daily-coupon .coupon-teams{font-size:14px;font-weight:800;color:#fff}
-#dulon-daily-coupon .coupon-market{margin-top:4px;font-size:11px;color:#c4dcfa}
-#dulon-daily-coupon .coupon-pick{min-width:62px;text-align:center;padding:8px 10px;border-radius:10px;background:#e8f4ff;color:#07336f;font-size:13px;font-weight:900}
-#dulon-daily-coupon .coupon-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 15px;border-radius:14px;background:rgba(2,15,40,.42)}
-#dulon-daily-coupon .coupon-total span{font-size:12px;color:#d4e7ff}
-#dulon-daily-coupon .coupon-total strong{font-size:22px;color:#fff}
-#dulon-daily-coupon .coupon-note{margin:12px 2px 0;font-size:11px;line-height:1.5;color:#c2d8f3}
-@media(max-width:420px){#dulon-daily-coupon .coupon-match{padding:11px 10px}#dulon-daily-coupon .coupon-teams{font-size:12px}}
-</style>
-<section id="dulon-daily-coupon" aria-label="Aperçu du coupon du jour">
-  <div class="coupon-head">
-    <div><div class="coupon-kicker">SÉLECTION FOOTBALL</div><h2>⚽ COUPON DU JOUR</h2></div>
-    <span class="coupon-demo">APERÇU · EXEMPLE</span>
-  </div>
-  <div class="coupon-match">
-    <div><div class="coupon-teams">Équipe A – Équipe B</div><div class="coupon-market">Résultat du match · Exemple de pronostic</div></div>
-    <span class="coupon-pick">1</span>
-  </div>
-  <div class="coupon-match">
-    <div><div class="coupon-teams">Équipe C – Équipe D</div><div class="coupon-market">Plus de 1,5 buts · Exemple de pronostic</div></div>
-    <span class="coupon-pick">1,5+</span>
-  </div>
-  <div class="coupon-match">
-    <div><div class="coupon-teams">Équipe E – Équipe F</div><div class="coupon-market">Double chance · Exemple de pronostic</div></div>
-    <span class="coupon-pick">1X</span>
-  </div>
-  <div class="coupon-total"><span>COTE TOTALE (EXEMPLE)</span><strong>2,85</strong></div>
-  <p class="coupon-note">Exemple de présentation uniquement : les équipes, pronostics et cotes ne sont pas des rencontres réelles ni des conseils de pari.</p>
-</section>
 <section class="actions dulon-operations-cards" aria-label="Opérations Dépôt et Retrait">
 <article class="action dulon-operation-card dulon-deposit-card">
   <div class="dulon-operation-icon" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><defs><linearGradient id="dulonDepositGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45e7ff"/><stop offset="1" stop-color="#0754ff"/></linearGradient></defs><path d="M32 5v31M18 23l14 15 14-15" fill="none" stroke="url(#dulonDepositGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 42h48v11H8z" rx="5" fill="#0754ff" stroke="#32d9ff" stroke-width="3"/><path d="M15 42l17 8 17-8" fill="none" stroke="#56eaff" stroke-width="3"/></svg></div>
@@ -6411,6 +6375,36 @@ body.operation-view #dulon-install-banner{display:none!important}
 
 <div aria-label="Pied de page" class="operation-footer dulon-footer-brand"><span class="dulon-footer-title">Dulon<span>Bet</span></span><span class="dulon-footer-subtitle">Dépôt &amp; Retrait</span><span class="dulon-footer-platform">1XBET</span></div>
 </section>
+<section class="panel" id="coupon">
+<div class="operations-page-head">
+<button class="operations-back" onclick="goHome()" type="button">← Accueil</button>
+<h2>⚽ Coupon du jour</h2>
+<p class="small">Retrouve ici la sélection du jour.</p>
+</div>
+<div class="daily-coupon-page">
+<div class="daily-coupon-title"><span>SÉLECTION FOOTBALL</span><strong>COUPON DU JOUR</strong><small>APERÇU DE PRÉSENTATION</small></div>
+<div class="daily-coupon-match"><div><strong>Équipe A – Équipe B</strong><small>Résultat du match · Exemple de pronostic</small></div><b>1</b></div>
+<div class="daily-coupon-match"><div><strong>Équipe C – Équipe D</strong><small>Plus de 1,5 buts · Exemple de pronostic</small></div><b>1,5+</b></div>
+<div class="daily-coupon-match"><div><strong>Équipe E – Équipe F</strong><small>Double chance · Exemple de pronostic</small></div><b>1X</b></div>
+<div class="daily-coupon-total"><span>COTE TOTALE (EXEMPLE)</span><strong>2,85</strong></div>
+<p class="daily-coupon-disclaimer">Les équipes, pronostics et cotes affichés sont fictifs et servent uniquement à montrer la présentation de cette page.</p>
+</div>
+</section>
+<style id="dulonbet-coupon-page-style">
+#coupon .daily-coupon-page{max-width:720px;margin:18px auto 30px;padding:clamp(16px,3vw,26px);border:1px solid #b9d8ff;border-radius:22px;background:linear-gradient(135deg,#071d45,#0c3474 58%,#0754a7);color:#fff;box-shadow:0 12px 28px rgba(7,35,83,.14)}
+#coupon .daily-coupon-title{display:flex;flex-direction:column;gap:5px;margin-bottom:17px}
+#coupon .daily-coupon-title span{font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9d9ff}
+#coupon .daily-coupon-title strong{font-size:clamp(22px,4vw,29px);color:#fff}
+#coupon .daily-coupon-title small{font-size:10px;font-weight:800;letter-spacing:.06em;color:#d9edff}
+#coupon .daily-coupon-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;margin-top:9px;border:1px solid rgba(196,224,255,.17);border-radius:14px;background:rgba(255,255,255,.08)}
+#coupon .daily-coupon-match strong{display:block;font-size:14px;color:#fff}
+#coupon .daily-coupon-match small{display:block;margin-top:4px;font-size:11px;color:#c4dcfa}
+#coupon .daily-coupon-match b{min-width:60px;padding:9px;text-align:center;border-radius:10px;background:#e8f4ff;color:#07336f}
+#coupon .daily-coupon-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:14px;background:rgba(2,15,40,.42)}
+#coupon .daily-coupon-total span{font-size:11px;color:#d4e7ff}
+#coupon .daily-coupon-total strong{font-size:22px;color:#fff}
+#coupon .daily-coupon-disclaimer{margin:12px 2px 0;font-size:11px;line-height:1.5;color:#c2d8f3}
+</style>
 <section class="panel" id="admin">
 <div class="admin-shell" id="adminShell">
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigation administrateur">
@@ -6507,7 +6501,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const panels=['deposit','withdraw','login','admin'];let transactions=[];
+const panels=['deposit','withdraw','login','admin','coupon'];let transactions=[];
 function showPanel(id){
  if(id==='admin' && !window.dulonAdminAuthorized){id='login';}
  if(id==='admin' && window.dulonAdminAuthorized && window.loadDulonAdminDashboard){setTimeout(window.loadDulonAdminDashboard,0);}
@@ -8729,6 +8723,7 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
  </div>
  <div class="drawer-links">
   <button class="drawer-link" id="dulon-drawer-operations" type="button"><span class="drawer-link-icon" aria-hidden="true">↕</span><span>Opérations</span></button>
+  <button class="drawer-link" id="dulon-drawer-coupon" type="button"><span class="drawer-link-icon" aria-hidden="true">⚽</span><span>Coupon du jour</span></button>
   <a class="drawer-link" id="dulon-drawer-registration" href="https://1xbet.bj/fr/registration" target="_blank" rel="noopener"><span class="drawer-link-icon" aria-hidden="true">↗</span><span>Inscription 1XBET</span></a>
   <button class="drawer-link" id="dulon-drawer-track" type="button"><span class="drawer-link-icon" aria-hidden="true">⌕</span><span>Suivre ma demande</span></button>
   <a class="drawer-link" id="dulon-drawer-help-centre" href="/centre-aide.html"><span class="drawer-link-icon" aria-hidden="true">☷</span><span>Centre d’aide DulonBet</span></a>
@@ -8753,6 +8748,7 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
  backdrop.addEventListener('click',closeMenu);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
  document.getElementById('dulon-drawer-operations').addEventListener('click',function(){closeMenu();if(document.body.classList.contains('operation-view')){goHome();}else{showPanel('deposit');}});
+ document.getElementById('dulon-drawer-coupon').addEventListener('click',function(){closeMenu();showPanel('coupon');});
  document.getElementById('dulon-drawer-registration').addEventListener('click',function(event){
   event.preventDefault();
   closeMenu();

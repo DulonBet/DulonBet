@@ -11662,9 +11662,12 @@ body.coupon-unlocked-view #coupon>.operation-footer{display:none!important}
 body.coupon-unlocked-view #coupon{padding-top:12px!important}
 body.coupon-unlocked-view #coupon>#couponUnlocked{display:block!important;margin:0 auto!important}
 
-/* Le cadre épouse la largeur réelle du contenu du coupon. */
-#coupon .daily-coupon-page{width:fit-content!important;max-width:100%!important;box-sizing:border-box!important;margin:14px auto 24px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-#coupon .daily-coupon-head,#coupon .daily-coupon-table,#coupon .daily-coupon-total,#coupon .daily-coupon-disclaimer{box-sizing:border-box!important;width:100%!important}
-/* Conserve le fond d'origine du bandeau COTE TOTALE. */
-#coupon .daily-coupon-total{background:rgba(2,15,40,.38)!important}
+/* Le bloc du coupon et son tableau se limitent à la largeur utile du contenu. */
+#coupon>#couponUnlocked{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
+#coupon .daily-coupon-page{display:inline-block!important;vertical-align:top!important;width:max-content!important;max-width:100%!important;box-sizing:border-box!important;margin:14px auto 24px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#coupon .daily-coupon-head{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
+#coupon .daily-coupon-table{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
+#coupon .daily-coupon-columns,#coupon .daily-coupon-row{width:100%!important;box-sizing:border-box!important}
+#coupon .daily-coupon-total{width:100%!important;box-sizing:border-box!important;background:rgba(2,15,40,.38)!important}
+#coupon .daily-coupon-disclaimer{width:100%!important;max-width:360px!important;box-sizing:border-box!important}
 </style>

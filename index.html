@@ -6998,7 +6998,7 @@ function renderUnlockedCoupon(data){
  const rows=matches.map(function(match,index){
   return '<div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>'+couponEscape(match.label||('MATCH '+String(index+1).padStart(2,'0')) )+'</small><strong>'+couponEscape(match.home)+' <i>VS</i> '+couponEscape(match.away)+'</strong></div><span class="daily-coupon-pick" role="cell">'+couponEscape(match.pick||'À vérifier')+'</span><strong class="daily-coupon-odd" role="cell">'+couponEscape(match.odd||'À vérifier')+'</strong></div>';
  }).join('');
- box.innerHTML='<div class="daily-coupon-page"><div class="daily-coupon-head"><div><span class="daily-coupon-kicker">DULONBET · FOOTBALL · '+couponEscape(data.date)+'</span><h3>Coupon du jour</h3><p>'+couponEscape(matches.length)+' matchs · '+couponEscape(data.league)+'</p></div><span class="daily-coupon-ball" aria-hidden="true">⚽</span></div><div class="daily-coupon-table" role="table" aria-label="Coupon du jour"><div class="daily-coupon-columns" role="row"><span role="columnheader">MATCH · '+couponEscape(data.time)+'</span><span role="columnheader">CHOIX</span><span role="columnheader">COTE</span></div>'+rows+'</div><div class="daily-coupon-total"><span><small>COTE TOTALE</small><strong>'+couponEscape(data.totalLabel)+'</strong></span><b>'+couponEscape(data.totalOdd)+'</b></div><p class="daily-coupon-disclaimer">'+couponEscape(data.disclaimer)+'</p></div>';
+ box.innerHTML='<div class="daily-coupon-modal" role="dialog" aria-modal="true" aria-label="Coupon du jour"><button class="daily-coupon-close-x" type="button" aria-label="Fermer" onclick="closeUnlockedCoupon()">×</button><div class="daily-coupon-page"><div class="daily-coupon-head"><div><span class="daily-coupon-kicker">DULONBET · FOOTBALL · '+couponEscape(data.date)+'</span><h3>Coupon du jour</h3><p>'+couponEscape(matches.length)+' matchs · '+couponEscape(data.league)+'</p></div><span class="daily-coupon-ball" aria-hidden="true">⚽</span></div><div class="daily-coupon-table" role="table" aria-label="Coupon du jour"><div class="daily-coupon-columns" role="row"><span role="columnheader">MATCH · '+couponEscape(data.time)+'</span><span role="columnheader">CHOIX</span><span role="columnheader">COTE</span></div>'+rows+'</div><div class="daily-coupon-total"><span><small>COTE TOTALE</small><strong>'+couponEscape(data.totalLabel)+'</strong></span><b>'+couponEscape(data.totalOdd)+'</b></div><p class="daily-coupon-disclaimer">'+couponEscape(data.disclaimer)+'</p><div class="daily-coupon-actions"><button class="daily-coupon-close-btn" type="button" onclick="closeUnlockedCoupon()">Fermer</button></div></div></div>';
  box.hidden=false;
 }
 async function openAdminCouponTable(){
@@ -7020,8 +7020,10 @@ async function openAdminCouponTable(){
   });
   const result=await response.json();
   if(!response.ok||!result.eligible||!result.admin_access)throw new Error(result.error||'Accès au tableau du coupon refusé.');
+  window.couponOpenedFromAdmin=true;
   renderUnlockedCoupon(result.coupon||{});
   gate.hidden=true;
+  document.body.classList.add('coupon-unlocked-view');
   unlocked.scrollIntoView({behavior:'smooth',block:'start'});
   if(feedback)feedback.textContent='';
  }catch(error){
@@ -7029,6 +7031,23 @@ async function openAdminCouponTable(){
  }
 }
 window.openAdminCouponTable=openAdminCouponTable;
+function closeUnlockedCoupon(){
+ const unlocked=document.getElementById('couponUnlocked');
+ const gate=document.getElementById('couponGate');
+ if(unlocked){unlocked.hidden=true;unlocked.innerHTML='';}
+ document.body.classList.remove('coupon-unlocked-view');
+ if(window.couponOpenedFromAdmin){
+  window.couponOpenedFromAdmin=false;
+  showPanel('admin');
+  const operationsTab=document.querySelector('[data-admin-tab="operations"]');
+  if(operationsTab)operationsTab.click();
+ }else if(gate){
+  gate.hidden=false;
+  const status=document.getElementById('couponAvailabilityStatus');
+  if(status)status.hidden=false;
+ }
+}
+window.closeUnlockedCoupon=closeUnlockedCoupon;
 
 async function loadCouponAvailability(){
  const status=document.getElementById('couponAvailabilityStatus');
@@ -7094,6 +7113,7 @@ loadCouponAvailability();
     feedback.textContent=result.message||'Aucun dépôt éligible trouvé pour cet ID 1XBET.';
     return;
    }
+   window.couponOpenedFromAdmin=false;
    renderUnlockedCoupon(result.coupon||{});
    gate.hidden=true;
    document.body.classList.add('coupon-unlocked-view');
@@ -11697,5 +11717,59 @@ body.coupon-unlocked-view #coupon .daily-coupon-total{
 }
 body.coupon-unlocked-view #coupon .daily-coupon-disclaimer{
  width:100%!important;max-width:360px!important;box-sizing:border-box!important
+}
+</style>
+
+<style id="dulonbet-coupon-modal-controls">
+/* Tableau du coupon présenté comme une fenêtre compacte, indépendante de la page d'accès. */
+body.coupon-unlocked-view{overflow:hidden!important}
+body.coupon-unlocked-view #coupon>#couponUnlocked:not([hidden]){
+ position:fixed!important;inset:0!important;z-index:12000!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:16px!important;box-sizing:border-box!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ background:rgba(2,10,28,.82)!important;
+ backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
+}
+body.coupon-unlocked-view #coupon .daily-coupon-modal{
+ position:relative!important;width:min(100%,620px)!important;max-height:calc(100dvh - 32px)!important;
+ margin:auto!important;padding:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ border:1px solid rgba(91,169,239,.58)!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#071b3d,#0b3470 70%,#07529a)!important;
+ box-shadow:0 22px 65px rgba(0,0,0,.48),inset 0 1px 0 rgba(206,232,255,.12)!important;
+}
+body.coupon-unlocked-view #coupon .daily-coupon-page{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:22px 20px 16px!important;box-sizing:border-box!important;
+ border:0!important;border-radius:inherit!important;background:transparent!important;box-shadow:none!important;
+}
+body.coupon-unlocked-view #coupon .daily-coupon-head,
+body.coupon-unlocked-view #coupon .daily-coupon-table{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+body.coupon-unlocked-view #coupon .daily-coupon-close-x{
+ position:absolute!important;top:9px!important;right:10px!important;z-index:3!important;
+ display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-height:36px!important;
+ padding:0!important;border:1px solid rgba(190,220,255,.36)!important;border-radius:50%!important;
+ background:rgba(4,20,49,.88)!important;color:#fff!important;font-size:25px!important;font-weight:500!important;line-height:1!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.2)!important;cursor:pointer!important
+}
+body.coupon-unlocked-view #coupon .daily-coupon-head{padding-right:40px!important}
+body.coupon-unlocked-view #coupon .daily-coupon-actions{
+ display:flex!important;justify-content:center!important;width:100%!important;margin:16px auto 0!important;padding-top:13px!important;
+ border-top:1px solid rgba(190,220,255,.2)!important
+}
+body.coupon-unlocked-view #coupon .daily-coupon-close-btn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:150px!important;min-height:44px!important;padding:10px 28px!important;
+ border:1px solid #8ed7ff!important;border-radius:12px!important;
+ background:linear-gradient(180deg,#65d5ff,#229fe8)!important;color:#06254b!important;
+ font-size:14px!important;font-weight:900!important;box-shadow:0 4px 12px rgba(0,145,230,.24)!important
+}
+@media(max-width:480px){
+ body.coupon-unlocked-view #coupon>#couponUnlocked:not([hidden]){padding:10px!important}
+ body.coupon-unlocked-view #coupon .daily-coupon-modal{max-height:calc(100dvh - 20px)!important;border-radius:16px!important}
+ body.coupon-unlocked-view #coupon .daily-coupon-page{padding:20px 12px 13px!important}
+ body.coupon-unlocked-view #coupon .daily-coupon-head h3{font-size:19px!important}
+ body.coupon-unlocked-view #coupon .daily-coupon-close-x{top:7px!important;right:7px!important;width:33px!important;height:33px!important;min-height:33px!important}
 }
 </style>

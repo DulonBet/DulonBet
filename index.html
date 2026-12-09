@@ -6376,34 +6376,51 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div aria-label="Pied de page" class="operation-footer dulon-footer-brand"><span class="dulon-footer-title">Dulon<span>Bet</span></span><span class="dulon-footer-subtitle">Dépôt &amp; Retrait</span><span class="dulon-footer-platform">1XBET</span></div>
 </section>
 <section class="panel" id="coupon">
-<div class="operations-page-head">
-<button class="operations-back" onclick="goHome()" type="button">← Accueil</button>
-<h2>⚽ Coupon du jour</h2>
-<p class="small">Retrouve ici la sélection du jour.</p>
-</div>
-<div class="daily-coupon-page">
-<div class="daily-coupon-title"><span>SÉLECTION FOOTBALL</span><strong>COUPON DU JOUR</strong><small>APERÇU DE PRÉSENTATION</small></div>
-<div class="daily-coupon-match"><div><strong>Équipe A – Équipe B</strong><small>Résultat du match · Exemple de pronostic</small></div><b>1</b></div>
-<div class="daily-coupon-match"><div><strong>Équipe C – Équipe D</strong><small>Plus de 1,5 buts · Exemple de pronostic</small></div><b>1,5+</b></div>
-<div class="daily-coupon-match"><div><strong>Équipe E – Équipe F</strong><small>Double chance · Exemple de pronostic</small></div><b>1X</b></div>
-<div class="daily-coupon-total"><span>COTE TOTALE (EXEMPLE)</span><strong>2,85</strong></div>
-<p class="daily-coupon-disclaimer">Les équipes, pronostics et cotes affichés sont fictifs et servent uniquement à montrer la présentation de cette page.</p>
-</div>
+ <div class="operations-page-head">
+  <button class="operations-back" onclick="goHome()" type="button">← Accueil</button>
+  <h2>⚽ Coupon du jour</h2>
+  <p class="small">Une sélection courte, claire et facile à consulter.</p>
+ </div>
+ <div class="daily-coupon-page">
+  <div class="daily-coupon-head">
+   <div><span class="daily-coupon-kicker">DULONBET · FOOTBALL</span><h3>Coupon du jour</h3><p>3 matchs · Sélection exemple</p></div>
+   <span class="daily-coupon-ball" aria-hidden="true">⚽</span>
+  </div>
+  <div class="daily-coupon-table" role="table" aria-label="Sélection du coupon du jour">
+   <div class="daily-coupon-columns" role="row"><span role="columnheader">MATCH</span><span role="columnheader">CHOIX</span><span role="columnheader">COTE</span></div>
+   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 01</small><strong>Équipe A <i>VS</i> Équipe B</strong></div><span class="daily-coupon-pick" role="cell">1</span><strong class="daily-coupon-odd" role="cell">1.40</strong></div>
+   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 02</small><strong>Équipe C <i>VS</i> Équipe D</strong></div><span class="daily-coupon-pick" role="cell">+1,5 buts</span><strong class="daily-coupon-odd" role="cell">1.35</strong></div>
+   <div class="daily-coupon-row" role="row"><div class="daily-coupon-fixture" role="cell"><small>MATCH 03</small><strong>Équipe E <i>VS</i> Équipe F</strong></div><span class="daily-coupon-pick" role="cell">1X</span><strong class="daily-coupon-odd" role="cell">1.51</strong></div>
+  </div>
+  <div class="daily-coupon-total"><span><small>COTE TOTALE</small><strong>3 sélections combinées</strong></span><b>2.85</b></div>
+  <p class="daily-coupon-disclaimer">Exemple de présentation : équipes, choix et cotes fictifs.</p>
+ </div>
 </section>
 <style id="dulonbet-coupon-page-style">
-#coupon .daily-coupon-page{max-width:720px;margin:18px auto 30px;padding:clamp(16px,3vw,26px);border:1px solid #b9d8ff;border-radius:22px;background:linear-gradient(135deg,#071d45,#0c3474 58%,#0754a7);color:#fff;box-shadow:0 12px 28px rgba(7,35,83,.14)}
-#coupon .daily-coupon-title{display:flex;flex-direction:column;gap:5px;margin-bottom:17px}
-#coupon .daily-coupon-title span{font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9d9ff}
-#coupon .daily-coupon-title strong{font-size:clamp(22px,4vw,29px);color:#fff}
-#coupon .daily-coupon-title small{font-size:10px;font-weight:800;letter-spacing:.06em;color:#d9edff}
-#coupon .daily-coupon-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;margin-top:9px;border:1px solid rgba(196,224,255,.17);border-radius:14px;background:rgba(255,255,255,.08)}
-#coupon .daily-coupon-match strong{display:block;font-size:14px;color:#fff}
-#coupon .daily-coupon-match small{display:block;margin-top:4px;font-size:11px;color:#c4dcfa}
-#coupon .daily-coupon-match b{min-width:60px;padding:9px;text-align:center;border-radius:10px;background:#e8f4ff;color:#07336f}
-#coupon .daily-coupon-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:14px;background:rgba(2,15,40,.42)}
-#coupon .daily-coupon-total span{font-size:11px;color:#d4e7ff}
-#coupon .daily-coupon-total strong{font-size:22px;color:#fff}
-#coupon .daily-coupon-disclaimer{margin:12px 2px 0;font-size:11px;line-height:1.5;color:#c2d8f3}
+#coupon .daily-coupon-page{width:100%;max-width:620px;margin:14px auto 24px;padding:18px;border:1px solid #285b9a;border-radius:18px;background:linear-gradient(145deg,#071b3d,#0b3470 70%,#07529a);color:#fff;box-shadow:0 10px 24px rgba(7,35,83,.16)}
+#coupon .daily-coupon-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 13px;border-bottom:1px solid rgba(190,220,255,.2)}
+#coupon .daily-coupon-kicker{font-size:9px;font-weight:900;letter-spacing:.14em;color:#8fd7ff}
+#coupon .daily-coupon-head h3{margin:3px 0 1px;font-size:21px;line-height:1.15;color:#fff}
+#coupon .daily-coupon-head p{margin:0;font-size:11px;color:#c4dcfa}
+#coupon .daily-coupon-ball{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(125,211,252,.13);font-size:23px}
+#coupon .daily-coupon-table{margin-top:12px}
+#coupon .daily-coupon-columns,#coupon .daily-coupon-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 54px;align-items:center;gap:8px}
+#coupon .daily-coupon-columns{padding:0 9px 7px;color:#9fc7f4;font-size:9px;font-weight:900;letter-spacing:.08em}
+#coupon .daily-coupon-columns span:nth-child(2),#coupon .daily-coupon-columns span:nth-child(3){text-align:center}
+#coupon .daily-coupon-row{min-height:54px;margin-top:6px;padding:7px 9px;border:1px solid rgba(190,220,255,.15);border-radius:11px;background:rgba(255,255,255,.075)}
+#coupon .daily-coupon-fixture{min-width:0}
+#coupon .daily-coupon-fixture small{display:block;margin-bottom:2px;color:#91c8fa;font-size:8px;font-weight:800;letter-spacing:.08em}
+#coupon .daily-coupon-fixture strong{display:block;overflow:hidden;color:#fff;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+#coupon .daily-coupon-fixture i{padding:0 3px;color:#8ecfff;font-size:9px;font-style:normal}
+#coupon .daily-coupon-pick{justify-self:center;padding:6px 7px;border-radius:7px;background:#dff2ff;color:#10396e;font-size:10px;font-weight:900;text-align:center;white-space:nowrap}
+#coupon .daily-coupon-odd{color:#fff;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+#coupon .daily-coupon-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:11px 13px;border:1px solid rgba(125,211,252,.35);border-radius:12px;background:rgba(2,15,40,.38)}
+#coupon .daily-coupon-total span{display:flex;flex-direction:column;gap:2px}
+#coupon .daily-coupon-total small{color:#8fd7ff;font-size:9px;font-weight:900;letter-spacing:.1em}
+#coupon .daily-coupon-total strong{color:#d8eaff;font-size:10px;font-weight:600}
+#coupon .daily-coupon-total>b{color:#fff;font-size:23px;font-weight:950;font-variant-numeric:tabular-nums}
+#coupon .daily-coupon-disclaimer{margin:9px 2px 0;color:#b9d2f1;font-size:9px;line-height:1.35;text-align:center}
+@media(max-width:420px){#coupon .daily-coupon-page{padding:13px;border-radius:15px}#coupon .daily-coupon-columns,#coupon .daily-coupon-row{grid-template-columns:minmax(0,1fr) 82px 43px;gap:5px}#coupon .daily-coupon-row{padding:7px 6px;min-height:51px}#coupon .daily-coupon-fixture strong{font-size:11px}#coupon .daily-coupon-pick{padding:6px 4px;font-size:9px}#coupon .daily-coupon-odd{font-size:12px}}
 </style>
 <section class="panel" id="admin">
 <div class="admin-shell" id="adminShell">

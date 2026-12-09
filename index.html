@@ -6054,6 +6054,17 @@ html body #home-view > .promo-carousel > .promo-tree img {
   }
 }
 </style>
+
+<style id="daily-coupon-promo-slide-style">
+#home-view .promo-slide.coupon-slide{background:linear-gradient(115deg,#092653 0%,#124b91 62%,#0874b8 100%)!important;color:#fff!important;border:1px solid rgba(160,215,255,.22)}
+#home-view .coupon-slide .promo-label{color:#bfe7ff!important;font-size:11px;font-weight:900;letter-spacing:.12em}
+#home-view .coupon-slide h2{margin:8px 0 9px;color:#fff;font-size:clamp(22px,3vw,29px);line-height:1.12;font-weight:950}
+#home-view .coupon-slide p{margin:0 0 13px;color:#e5f3ff;font-size:14px;line-height:1.45;max-width:620px}
+#home-view .coupon-slide-button{border:0;border-radius:10px;padding:10px 16px;background:#fff;color:#124b91;font-size:12px;font-weight:900;letter-spacing:.03em;cursor:pointer;min-height:39px}
+#home-view .coupon-slide-button:focus-visible{outline:3px solid #8edaff;outline-offset:3px}
+#home-view .coupon-slide-icon{font-size:58px;opacity:.9;padding:0 12px}
+@media(max-width:520px){#home-view .promo-slide.coupon-slide{padding:20px 18px;min-height:164px}#home-view .coupon-slide h2{font-size:21px}#home-view .coupon-slide p{font-size:12px;line-height:1.35}#home-view .coupon-slide-icon{display:none}#home-view .coupon-slide-button{font-size:11px;padding:8px 12px;min-height:35px}}
+</style>
 </head>
 <body class="home-view">
 <div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement du tableau de bord DulonBet">
@@ -6213,7 +6224,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 </div>
 </div>
 <div id="home-view">
-<section aria-label="Présentation et code promo" class="promo-carousel">
+<section aria-label="Présentation, code promo et coupon du jour" class="promo-carousel">
 <div class="promo-slides">
 <article class="promo-slide hero-slide active">
 <div>
@@ -6233,6 +6244,15 @@ body.operation-view #dulon-install-banner{display:none!important}
 <p>Utilise FPIMI lors de ton inscription ou de ton premier dépôt.</p>
 </div><div aria-hidden="true" class="promo-ticket">🎁</div>
 </article>
+<article class="promo-slide coupon-slide" id="daily-coupon-promo">
+<div class="coupon-slide-copy">
+<div class="promo-label">⚽ PRONOSTICS DULONBET</div>
+<h2>COUPON DU JOUR</h2>
+<p id="dailyCouponPromoMessage" aria-live="polite">Vérification de la disponibilité du coupon…</p>
+<button class="coupon-slide-button" type="button" onclick="showPanel('coupon')">ACCÉDER À LA RUBRIQUE</button>
+</div>
+<div class="coupon-slide-icon" aria-hidden="true">⚽</div>
+</article>
 </div>
 <div class="promo-tree" aria-hidden="true"><img src="/santa-promo.webp" alt="" width="94" height="116" loading="eager" fetchpriority="high" decoding="sync"></div>
 <div class="promo-controls">
@@ -6240,6 +6260,7 @@ body.operation-view #dulon-install-banner{display:none!important}
 <div class="promo-dots">
 <button aria-label="Voir la présentation" class="promo-dot active" onclick="showPromoSlide(0)" type="button"></button>
 <button aria-label="Voir le code promo" class="promo-dot" onclick="showPromoSlide(1)" type="button"></button>
+<button aria-label="Voir le coupon du jour" class="promo-dot" onclick="showPromoSlide(2)" type="button"></button>
 </div>
 <button class="promo-next" id="promoNext" onclick="changePromoSlide(1)" type="button">Suivant <span aria-hidden="true">›</span></button>
 </div>
@@ -7125,17 +7146,27 @@ async function loadCouponAvailability(){
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'Disponibilité indisponible');
   status.classList.remove('is-loading','is-available','is-unavailable');
+  const promoMessage=document.getElementById('dailyCouponPromoMessage');
+  const promoButton=document.querySelector('#daily-coupon-promo .coupon-slide-button');
   if(result.available){
    status.classList.add('is-available');
    status.textContent='✓ COUPON DU JOUR DISPONIBLE';
+   if(promoMessage)promoMessage.textContent='Un coupon du jour est disponible ! Accède à la rubrique pour le découvrir.';
+   if(promoButton)promoButton.textContent='VOIR LE COUPON';
   }else{
    status.classList.add('is-unavailable');
    status.textContent='AUCUN COUPON DISPONIBLE POUR LE MOMENT';
+   if(promoMessage)promoMessage.textContent='Aucun coupon du jour n’est disponible pour le moment. Reviens plus tard.';
+   if(promoButton)promoButton.textContent='ACCÉDER À LA RUBRIQUE';
   }
  }catch(_){
   status.classList.remove('is-loading','is-available','is-unavailable');
   status.classList.add('is-error');
   status.textContent='Disponibilité du coupon momentanément impossible à vérifier.';
+  const promoMessage=document.getElementById('dailyCouponPromoMessage');
+  if(promoMessage)promoMessage.textContent='La disponibilité du coupon ne peut pas être vérifiée pour le moment. Consulte la rubrique.';
+  const promoButton=document.querySelector('#daily-coupon-promo .coupon-slide-button');
+  if(promoButton)promoButton.textContent='ACCÉDER À LA RUBRIQUE';
  }
 }
 loadCouponAvailability();

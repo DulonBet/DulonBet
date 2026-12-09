@@ -7021,6 +7021,7 @@ async function openAdminCouponTable(){
   const result=await response.json();
   if(!response.ok||!result.eligible||!result.admin_access)throw new Error(result.error||'Accès au tableau du coupon refusé.');
   window.couponOpenedFromAdmin=true;
+  persistUnlockedCoupon(result.coupon||{},true);
   renderUnlockedCoupon(result.coupon||{});
   gate.hidden=true;
   document.body.classList.add('coupon-unlocked-view');
@@ -7031,7 +7032,52 @@ async function openAdminCouponTable(){
  }
 }
 window.openAdminCouponTable=openAdminCouponTable;
+const COUPON_SESSION_KEY='dulonbet_coupon_unlocked_session';
+let couponIdleTimer=null;
+function persistUnlockedCoupon(coupon,isAdmin){
+ const session={coupon,isAdmin:!!isAdmin,lastActivity:Date.now()};
+ try{sessionStorage.setItem(COUPON_SESSION_KEY,JSON.stringify(session));}catch(_){}
+ resetCouponIdleTimer();
+}
+function resetCouponIdleTimer(){
+ if(couponIdleTimer)clearTimeout(couponIdleTimer);
+ let session;
+ try{session=JSON.parse(sessionStorage.getItem(COUPON_SESSION_KEY)||'null');}catch(_){}
+ if(!session)return;
+ session.lastActivity=Date.now();
+ try{sessionStorage.setItem(COUPON_SESSION_KEY,JSON.stringify(session));}catch(_){}
+ couponIdleTimer=setTimeout(()=>{
+  try{sessionStorage.removeItem(COUPON_SESSION_KEY);}catch(_){}
+  closeUnlockedCoupon();
+ },5*60*1000);
+}
+function restoreUnlockedCouponSession(){
+ let session;
+ try{session=JSON.parse(sessionStorage.getItem(COUPON_SESSION_KEY)||'null');}catch(_){}
+ if(!session||!session.coupon||!session.lastActivity)return;
+ const elapsed=Date.now()-Number(session.lastActivity);
+ if(elapsed>=5*60*1000||elapsed<0){try{sessionStorage.removeItem(COUPON_SESSION_KEY);}catch(_){}return;}
+ window.couponOpenedFromAdmin=!!session.isAdmin;
+ renderUnlockedCoupon(session.coupon);
+ const gate=document.getElementById('couponGate');
+ const unlocked=document.getElementById('couponUnlocked');
+ const status=document.getElementById('couponAvailabilityStatus');
+ if(gate)gate.hidden=true;
+ if(status)status.hidden=true;
+ if(unlocked)unlocked.hidden=false;
+ document.body.classList.add('coupon-unlocked-view');
+ if(couponIdleTimer)clearTimeout(couponIdleTimer);
+ couponIdleTimer=setTimeout(()=>{
+  try{sessionStorage.removeItem(COUPON_SESSION_KEY);}catch(_){}
+  closeUnlockedCoupon();
+ },5*60*1000-elapsed);
+}
+['pointerdown','touchstart','keydown','scroll','click'].forEach(type=>document.addEventListener(type,()=>{
+ if(document.body.classList.contains('coupon-unlocked-view'))resetCouponIdleTimer();
+ },{passive:true}));
 function closeUnlockedCoupon(){
+ if(couponIdleTimer){clearTimeout(couponIdleTimer);couponIdleTimer=null;}
+ try{sessionStorage.removeItem(COUPON_SESSION_KEY);}catch(_){}
  const unlocked=document.getElementById('couponUnlocked');
  const gate=document.getElementById('couponGate');
  if(unlocked){unlocked.hidden=true;unlocked.innerHTML='';}
@@ -7048,6 +7094,7 @@ function closeUnlockedCoupon(){
  }
 }
 window.closeUnlockedCoupon=closeUnlockedCoupon;
+restoreUnlockedCouponSession();
 
 async function loadCouponAvailability(){
  const status=document.getElementById('couponAvailabilityStatus');
@@ -7114,6 +7161,7 @@ loadCouponAvailability();
     return;
    }
    window.couponOpenedFromAdmin=false;
+   persistUnlockedCoupon(result.coupon||{},false);
    renderUnlockedCoupon(result.coupon||{});
    gate.hidden=true;
    document.body.classList.add('coupon-unlocked-view');

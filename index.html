@@ -11655,19 +11655,47 @@ body.operation-view #coupon .operations-page-head .small{color:#ffffff!important
 
 
 <style id="dulonbet-coupon-only-table-after-unlock">
-/* Après validation du dépôt, le client ne voit que le tableau du coupon. */
+/* Après validation du dépôt, le coupon devient un bloc autonome : aucun décor ni hauteur hérités de la page d'accès. */
 body.coupon-unlocked-view #coupon>.operations-page-head,
 body.coupon-unlocked-view #coupon>#couponAvailabilityStatus,
 body.coupon-unlocked-view #coupon>.operation-footer{display:none!important}
-body.coupon-unlocked-view #coupon{padding-top:12px!important}
-body.coupon-unlocked-view #coupon>#couponUnlocked{display:block!important;margin:0 auto!important}
+body.coupon-unlocked-view #coupon{
+ min-height:0!important;height:auto!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ overflow:visible!important;isolation:auto!important;
+}
+body.coupon-unlocked-view #coupon::before,
+body.coupon-unlocked-view #coupon::after{display:none!important;content:none!important}
+body.coupon-unlocked-view #coupon>#couponUnlocked{
+ display:block!important;width:max-content!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;margin:0 auto!important;
+ padding:0!important;box-sizing:border-box!important;
+}
 
-/* Le bloc du coupon et son tableau se limitent à la largeur utile du contenu. */
-#coupon>#couponUnlocked{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
-#coupon .daily-coupon-page{display:inline-block!important;vertical-align:top!important;width:max-content!important;max-width:100%!important;box-sizing:border-box!important;margin:14px auto 24px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-#coupon .daily-coupon-head{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
-#coupon .daily-coupon-table{width:max-content!important;max-width:100%!important;box-sizing:border-box!important}
-#coupon .daily-coupon-columns,#coupon .daily-coupon-row{width:100%!important;box-sizing:border-box!important}
-#coupon .daily-coupon-total{width:100%!important;box-sizing:border-box!important;background:rgba(2,15,40,.38)!important}
-#coupon .daily-coupon-disclaimer{width:100%!important;max-width:360px!important;box-sizing:border-box!important}
+/* Le coupon conserve uniquement la taille nécessaire à son propre contenu. */
+body.coupon-unlocked-view #coupon .daily-coupon-page{
+ display:block!important;vertical-align:top!important;
+ width:max-content!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;
+ box-sizing:border-box!important;margin:0 auto 10px!important;
+ background:transparent!important;border:0!important;
+ box-shadow:none!important;padding:0!important;
+}
+body.coupon-unlocked-view #coupon .daily-coupon-head,
+body.coupon-unlocked-view #coupon .daily-coupon-table{
+ width:max-content!important;max-width:100%!important;box-sizing:border-box!important
+}
+body.coupon-unlocked-view #coupon .daily-coupon-columns,
+body.coupon-unlocked-view #coupon .daily-coupon-row{
+ width:100%!important;box-sizing:border-box!important
+}
+body.coupon-unlocked-view #coupon .daily-coupon-total{
+ width:100%!important;box-sizing:border-box!important;
+ background:rgba(2,15,40,.38)!important
+}
+body.coupon-unlocked-view #coupon .daily-coupon-disclaimer{
+ width:100%!important;max-width:360px!important;box-sizing:border-box!important
+}
 </style>

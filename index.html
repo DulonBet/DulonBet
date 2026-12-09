@@ -10898,7 +10898,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
 <script id="dulonbet-panel-url-routing">
 (function(){
   // Conserve le panneau affiché dans l'URL sans modifier les traitements métier.
-  const validPanels = new Set(['deposit','withdraw','login','admin']);
+  const validPanels = new Set(['deposit','withdraw','login','admin','coupon']);
   const originalShowPanel = window.showPanel;
   const originalGoHome = window.goHome;
   if (typeof originalShowPanel !== 'function' || typeof originalGoHome !== 'function') return;
@@ -10907,7 +10907,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
   let restoreSequence = 0;
 
   function getActivePanel(){
-    return ['deposit','withdraw','login','admin'].find(function(id){
+    return ['deposit','withdraw','login','admin','coupon'].find(function(id){
       const panel = document.getElementById(id);
       return panel && panel.classList.contains('active');
     }) || null;

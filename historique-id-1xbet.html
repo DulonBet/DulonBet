@@ -149,12 +149,12 @@ body.results-open{overflow:hidden}
 }
 
 /* Ajustement demandé : bouton X sur sa propre ligne en haut, titre blanc centré */
-#historyResults .results-topbar{position:relative;display:block;text-align:center;padding:0 0 12px;margin:0 0 14px}
-#historyResults .results-topbar h1{display:block;width:100%;margin:0;padding:42px 8px 0;text-align:center;color:#ffffff!important;font-size:clamp(18px,3.5vw,23px);line-height:1.25}
+#historyResults .results-topbar{position:relative;display:block;text-align:center;padding:0 0 8px;margin:0 0 10px}
+#historyResults .results-topbar h1{display:block;width:100%;margin:0;padding:38px 8px 0;text-align:center;color:#ffffff!important;font-size:clamp(18px,3.5vw,23px);line-height:1.25}
 #historyResults .close-x{position:absolute;top:0;right:0;display:grid;place-items:center;margin:0}
 @media(max-width:560px){
  #historyResults .results-topbar{padding-bottom:10px;margin-bottom:10px}
- #historyResults .results-topbar h1{padding-top:40px}
+ #historyResults .results-topbar h1{padding-top:36px}
 }
 </style>
 </head>
@@ -187,7 +187,7 @@ body.results-open{overflow:hidden}
 <div class="results-topbar"><h1 id="historyResultsTitle">Historique des opérations</h1><button type="button" class="close-x" id="historyCloseTop" aria-label="Fermer">×</button></div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
+<thead><tr><th>Référence</th><th>Date et heure</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
 <tbody id="historyRows"></tbody>
 </table>
 </div>
@@ -214,7 +214,9 @@ const results=document.getElementById("historyResults");
 const rows=document.getElementById("historyRows");
 const closeButton=document.getElementById("historyClose");
 const closeTopButton=document.getElementById("historyCloseTop");
-function closeHistoryResults(){results.hidden=true;results.setAttribute("aria-hidden","true");document.body.classList.remove("results-open");}
+let historyRefreshTimer=null;
+let historyRequestInProgress=false;
+function closeHistoryResults(){results.hidden=true;results.setAttribute("aria-hidden","true");document.body.classList.remove("results-open");if(historyRefreshTimer){clearInterval(historyRefreshTimer);historyRefreshTimer=null;}}
 closeButton.addEventListener("click",closeHistoryResults);
 closeTopButton.addEventListener("click",closeHistoryResults);
 const yearElement=document.getElementById("year");if(yearElement)yearElement.textContent=String(new Date().getFullYear());
@@ -223,22 +225,24 @@ function statusLabel(status){
  const labels={approved:"Confirmé",xbet_validated:"Validé",rejected:"Refusé",verification_required:"À vérifier",pending:"En cours",processing:"En cours"};
  return labels[status]||"En traitement";
 }
+function formatOperationDate(value){
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "—";
+ return new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Porto-Novo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(date);
+}
 function renderOperations(operations){
  rows.innerHTML="";
  for(const item of operations){
   const status=String(item.status||"unknown");
   const amount=Number(item.amount_fcfa||0).toLocaleString("fr-FR")+" F";
   const tr=document.createElement("tr");
-  tr.innerHTML="<td>"+escapeHtml(item.reference)+"</td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(item.phone||"—")+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
+  tr.innerHTML="<td>"+escapeHtml(item.reference)+"</td><td>"+escapeHtml(formatOperationDate(item.created_at))+"</td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(item.phone||"—")+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
   rows.appendChild(tr);
  }
- results.hidden=operations.length===0;
 }
-form.addEventListener("submit",async event=>{
- event.preventDefault();
- const xbet_id=input.value.trim();
- if(!/^[0-9]{1,30}$/.test(xbet_id)){feedback.textContent="Saisis un ID-1XBET valide.";results.hidden=true;return;}
- submit.disabled=true;submit.textContent="RECHERCHE…";feedback.textContent="Vérification de ton ID-1XBET…";results.hidden=true;
+async function refreshHistoryOperations(xbet_id){
+ if(historyRequestInProgress)return;
+ historyRequestInProgress=true;
  try{
   const response=await fetch(SUPABASE_URL+"/functions/v1/xbet-history",{
    method:"POST",
@@ -248,13 +252,27 @@ form.addEventListener("submit",async event=>{
   });
   const payload=await response.json();
   if(!response.ok)throw new Error(payload.error||"La consultation est momentanément indisponible.");
-  if(!payload.eligible){feedback.textContent=payload.message||"Aucun dépôt confirmé via DulonBet n’a été trouvé pour cet ID-1XBET.";return;}
-  if(!Array.isArray(payload.operations)||payload.operations.length===0){feedback.textContent="Aucune opération enregistrée pour cet ID-1XBET.";return;}
-  renderOperations(payload.operations);
+  if(!payload.eligible)throw new Error(payload.message||"Cet ID-1XBET n’est plus autorisé à consulter l’historique.");
+  renderOperations(Array.isArray(payload.operations)?payload.operations:[]);
+  return true;
+ }finally{historyRequestInProgress=false;}
+}
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const xbet_id=input.value.trim();
+ if(!/^[0-9]{1,30}$/.test(xbet_id)){feedback.textContent="Saisis un ID-1XBET valide.";results.hidden=true;return;}
+ if(historyRefreshTimer){clearInterval(historyRefreshTimer);historyRefreshTimer=null;}
+ submit.disabled=true;submit.textContent="RECHERCHE…";feedback.textContent="Vérification de ton ID-1XBET…";results.hidden=true;
+ try{
+  await refreshHistoryOperations(xbet_id);
   results.hidden=false;
   results.setAttribute("aria-hidden","false");
   document.body.classList.add("results-open");
   feedback.textContent="";
+  historyRefreshTimer=setInterval(async()=>{
+   if(results.hidden){clearInterval(historyRefreshTimer);historyRefreshTimer=null;return;}
+   try{await refreshHistoryOperations(xbet_id);}catch(error){console.warn("Actualisation de l’historique impossible",error);}
+  },30000);
  }catch(error){feedback.textContent=error.message||"Une erreur est survenue. Réessaie.";}
  finally{submit.disabled=false;submit.textContent="CONSULTER";}
 });

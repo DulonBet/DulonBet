@@ -36,6 +36,21 @@ button{min-height:52px;border:0;border-radius:11px;padding:0 22px;background:lin
 button:disabled{opacity:.65;cursor:wait}
 .feedback{min-height:22px;margin:12px 0 0;color:#fff;font-size:13px;line-height:1.45}
 .results{margin-top:22px}
+body.results-open{overflow:hidden}
+body.results-open .history-content-panel main{margin:0 auto}
+body.results-open .page-head,body.results-open #historyForm,body.results-open #historyFeedback,body.results-open .privacy-note{display:none!important}
+body.results-open .history-card{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;margin:0!important;padding:clamp(14px,3vw,28px)!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overflow-x:hidden!important;background:linear-gradient(145deg,#061a3a,#0b3470 72%,#07529a)!important;box-shadow:none!important}
+body.results-open .results{display:block!important;margin:0 auto!important;width:min(1100px,100%)!important}
+.results-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1100px,100%);margin:0 auto 22px;padding-bottom:14px;border-bottom:1px solid rgba(190,220,255,.25)}
+.results-topbar h1{margin:0;color:#fff;font-size:clamp(19px,4vw,26px)}
+.results-actions{display:flex;gap:8px;flex-wrap:wrap}
+.results-actions button{min-height:40px;padding:0 15px;font-size:13px}
+.results-actions .close-results{background:#fff;color:#164b80;border:1px solid #b8d9f5}
+.results .table-wrap{max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#54c7ff #092653}
+.results table{min-width:700px}
+body.results-open .history-content-panel{width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.results-open .home-text-link-wrap,body.results-open footer.home-footer{display:none!important}
+@media(max-width:560px){body.results-open .history-card{padding:14px!important}.results-topbar{align-items:flex-start;flex-direction:column}.results-actions{width:100%}.results-actions button{flex:1}}
 .results h2{font-size:17px;margin:0 0 12px;color:#fff}
 .table-wrap{overflow-x:auto;border:1px solid rgba(190,220,255,.22);border-radius:12px}
 table{width:100%;min-width:620px;border-collapse:collapse;background:rgba(3,19,46,.4);font-size:13px}
@@ -151,7 +166,7 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 </form>
 <p class="feedback" id="historyFeedback" role="status" aria-live="polite"></p>
 <div class="results" id="historyResults" hidden>
-<h2>Les 5 dernières opérations</h2>
+<div class="results-topbar"><h1>Historique ID-1XBET</h1><div class="results-actions"><button type="button" id="historyBack">← Retour</button><button type="button" class="close-results" id="historyClose">FERMER</button></div></div><h2>Les 5 dernières opérations</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Montant</th><th>Statut</th></tr></thead>
@@ -177,6 +192,10 @@ const submit=document.getElementById("historySubmit");
 const feedback=document.getElementById("historyFeedback");
 const results=document.getElementById("historyResults");
 const rows=document.getElementById("historyRows");
+const backButton=document.getElementById("historyBack");
+const closeButton=document.getElementById("historyClose");
+backButton.addEventListener("click",()=>{document.body.classList.remove("results-open");results.hidden=true;feedback.textContent="";input.focus();});
+closeButton.addEventListener("click",()=>{window.location.href="/";});
 const yearElement=document.getElementById("year");if(yearElement)yearElement.textContent=String(new Date().getFullYear());
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function statusLabel(status){
@@ -211,7 +230,8 @@ form.addEventListener("submit",async event=>{
   if(!payload.eligible){feedback.textContent=payload.message||"Aucun dépôt confirmé via DulonBet n’a été trouvé pour cet ID-1XBET.";return;}
   if(!Array.isArray(payload.operations)||payload.operations.length===0){feedback.textContent="Aucune opération enregistrée pour cet ID-1XBET.";return;}
   renderOperations(payload.operations);
-  feedback.textContent="Historique chargé : "+payload.operations.length+" opération(s).";
+  document.body.classList.add("results-open");
+  feedback.textContent="";
  }catch(error){feedback.textContent=error.message||"Une erreur est survenue. Réessaie.";}
  finally{submit.disabled=false;submit.textContent="CONSULTER";}
 });

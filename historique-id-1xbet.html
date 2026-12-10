@@ -191,8 +191,10 @@ body.results-open{overflow:hidden}
 
 
 /* La page reste à la hauteur de l'écran : seul le tableau des opérations défile */
-html,body.home-view{height:100%;min-height:100%;overflow:hidden}
-body.home-view{height:100dvh;min-height:100dvh;max-height:100dvh}
+html,body.home-view{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important}
+body.home-view{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important}
+body.home-view::-webkit-scrollbar,html.home-view::-webkit-scrollbar{display:none!important}
+body.home-view>footer.home-footer{flex:0 0 auto!important;display:block!important;position:relative!important;visibility:visible!important;}
 body.home-view>.operations-brand{flex:0 0 auto;margin-top:8px;margin-bottom:8px}
 body.home-view>.history-content-panel{flex:0 0 auto;min-height:auto;overflow:visible;margin-top:4px;margin-bottom:4px}
 body.home-view>footer.home-footer{flex:0 0 auto;margin-top:8px!important;margin-bottom:0!important}

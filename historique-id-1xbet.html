@@ -169,7 +169,7 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 <div class="results-topbar"><h1>Historique ID-1XBET</h1><div class="results-actions"><button type="button" id="historyBack">← Retour</button><button type="button" class="close-results" id="historyClose">FERMER</button></div></div><h2>Les 5 dernières opérations</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Montant</th><th>Statut</th></tr></thead>
+<thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
 <tbody id="historyRows"></tbody>
 </table>
 </div>
@@ -208,7 +208,7 @@ function renderOperations(operations){
   const status=String(item.status||"unknown");
   const amount=Number(item.amount_fcfa||0).toLocaleString("fr-FR")+" F";
   const tr=document.createElement("tr");
-  tr.innerHTML="<td>"+escapeHtml(item.reference)+"</td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
+  tr.innerHTML="<td>"+escapeHtml(item.reference)+"</td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(item.phone||"—")+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
   rows.appendChild(tr);
  }
  results.hidden=operations.length===0;

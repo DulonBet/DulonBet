@@ -149,13 +149,16 @@ body.results-open{overflow:hidden}
 }
 
 /* Ajustement demandé : bouton X sur sa propre ligne en haut, titre blanc centré */
-#historyResults .results-topbar{position:relative;display:block;text-align:center;padding:0 0 8px;margin:0 0 10px}
-#historyResults .results-topbar h1{display:block;width:100%;margin:0;padding:38px 8px 0;text-align:center;color:#ffffff!important;font-size:clamp(18px,3.5vw,23px);line-height:1.25}
-#historyResults .close-x{position:absolute;top:0;right:0;display:grid;place-items:center;margin:0}
+#historyResults .results-topbar{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center;padding:0 0 8px;margin:0 0 10px}
+#historyResults .results-topbar h1{display:block;width:100%;margin:0;padding:0 8px;text-align:center;color:#ffffff!important;font-size:clamp(18px,3.5vw,23px);line-height:1.25}
+#historyResults .close-x{position:static;align-self:flex-end;display:grid;place-items:center;margin:0 0 2px;width:30px;min-width:30px;height:28px;min-height:28px;flex:0 0 28px;font-size:25px}
 @media(max-width:560px){
- #historyResults .results-topbar{padding-bottom:10px;margin-bottom:10px}
- #historyResults .results-topbar h1{padding-top:36px}
+ #historyResults .results-topbar{padding-bottom:8px;margin-bottom:9px}
+ #historyResults .results-topbar h1{padding:0 8px}
 }
+
+#historyResults .history-reference{display:inline-block;font-weight:600;color:#fff}
+#historyResults .history-date{display:inline-block;margin-top:4px;color:#b9d8f8;font-size:10px;white-space:nowrap}
 </style>
 </head>
 <body class="home-view">
@@ -187,7 +190,7 @@ body.results-open{overflow:hidden}
 <div class="results-topbar"><h1 id="historyResultsTitle">Historique des opérations</h1><button type="button" class="close-x" id="historyCloseTop" aria-label="Fermer">×</button></div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Référence</th><th>Date et heure</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
+<thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
 <tbody id="historyRows"></tbody>
 </table>
 </div>
@@ -236,7 +239,7 @@ function renderOperations(operations){
   const status=String(item.status||"unknown");
   const amount=Number(item.amount_fcfa||0).toLocaleString("fr-FR")+" F";
   const tr=document.createElement("tr");
-  tr.innerHTML="<td>"+escapeHtml(item.reference)+"</td><td>"+escapeHtml(formatOperationDate(item.created_at))+"</td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(item.phone||"—")+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
+  tr.innerHTML="<td><span class='history-reference'>"+escapeHtml(item.reference)+"</span><br><small class='history-date'>"+escapeHtml(formatOperationDate(item.created_at))+"</small></td><td>"+escapeHtml(item.operation)+"</td><td>"+escapeHtml(item.xbet_id)+"</td><td>"+escapeHtml(item.phone||"—")+"</td><td>"+escapeHtml(amount)+"</td><td><span class='status status-"+escapeHtml(status)+"'>"+escapeHtml(statusLabel(status))+"</span></td>";
   rows.appendChild(tr);
  }
 }

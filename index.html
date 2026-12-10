@@ -7078,12 +7078,12 @@ function renderUnlockedCoupon(data){
 async function loadCouponResults(displayDate){
  const parts=String(displayDate||'').split('/');
  const iso=parts.length===3?parts[2]+'-'+parts[1]+'-'+parts[0]:String(displayDate||'');
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso))return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return;
  try{
   const response=await fetch('https://abagofwqjostilsilafk.supabase.co/functions/v1/coupon-results-sync?date='+encodeURIComponent(iso),{method:'GET',headers:{'apikey':'sb_publishable_DMHadyt-Bq_bvqM2Wbj9Nw_0tBHcINd'},cache:'no-store'});
   if(!response.ok)return;
   const result=await response.json();
-  const norm=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   document.querySelectorAll('#couponUnlocked .daily-coupon-row[data-match-home]').forEach(row=>{
    const home=norm(row.dataset.matchHome),away=norm(row.dataset.matchAway);
    const match=(result.matches||[]).find(item=>{const h=norm(item.home),a=norm(item.away);return (h===home||h.includes(home)||home.includes(h))&&(a===away||a.includes(away)||away.includes(a));});

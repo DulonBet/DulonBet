@@ -189,6 +189,11 @@ body.results-open{overflow:hidden}
 }
 
 
+
+/* Couleurs simples des messages de consultation */
+#historyFeedback.feedback-verifying{color:#16803c!important}
+#historyFeedback.feedback-no-deposit{color:#d62828!important}
+
 </style>
 </head>
 <body class="home-view">
@@ -295,7 +300,7 @@ form.addEventListener("submit",async event=>{
  const xbet_id=input.value.trim();
  if(!/^[0-9]{1,30}$/.test(xbet_id)){feedback.textContent="Saisis un ID-1XBET valide.";results.hidden=true;return;}
  if(historyRefreshTimer){clearInterval(historyRefreshTimer);historyRefreshTimer=null;}
- submit.disabled=true;submit.textContent="RECHERCHE…";feedback.textContent="Vérification de ton ID-1XBET…";results.hidden=true;
+ submit.disabled=true;submit.textContent="RECHERCHE…";feedback.className="feedback feedback-verifying";feedback.textContent="Vérification de ton ID-1XBET…";results.hidden=true;
  try{
   await refreshHistoryOperations(xbet_id);
   results.hidden=false;
@@ -306,7 +311,7 @@ form.addEventListener("submit",async event=>{
    if(results.hidden){clearInterval(historyRefreshTimer);historyRefreshTimer=null;return;}
    try{await refreshHistoryOperations(xbet_id);}catch(error){console.warn("Actualisation de l’historique impossible",error);}
   },30000);
- }catch(error){feedback.textContent=error.message||"Une erreur est survenue. Réessaie.";}
+ }catch(error){const message=error.message||"Une erreur est survenue. Réessaie.";feedback.className=message.includes("Aucun dépôt confirmé via DulonBet n’a été trouvé pour cet ID-1XBET.")?"feedback feedback-no-deposit":"feedback";feedback.textContent=message;}
  finally{submit.disabled=false;submit.textContent="CONSULTER";}
 });
 </script>

@@ -139,6 +139,62 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 .privacy-note{color:#58718d!important}
 .home-text-link{color:#1263ad!important}
 .history-intro{font-weight:800!important;}
+
+/* La page Historique reste entièrement dans la hauteur visible, sans défilement vertical */
+html,body{height:100%;min-height:0}
+body.home-view{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+body.home-view .operations-brand{flex:0 0 auto;margin:0 auto;width:100%;min-height:0}
+body.home-view .history-content-panel{flex:1 1 0;min-height:0;overflow:hidden;margin:0 auto;padding:8px 20px 10px}
+body.home-view .history-content-panel main{margin:8px auto 0}
+body.home-view .history-content-panel .page-head{margin-bottom:12px}
+body.home-view .history-content-panel .page-head h1{margin:5px 0;font-size:clamp(21px,4vw,30px)}
+body.home-view .history-content-panel .page-head p{font-size:13px;line-height:1.35}
+body.home-view .history-content-panel .history-card{padding:14px 18px}
+body.home-view footer.home-footer{flex:0 0 auto;margin:0!important;padding:8px 10px!important}
+body.home-view footer.home-footer .home-footer-brand-name{font-size:18px!important}
+body.home-view footer.home-footer .home-footer-brand-tagline{font-size:10px!important}
+body.home-view footer.home-footer .home-footer-brand-platform{padding:3px 10px!important}
+body.results-open{height:100dvh;min-height:0;overflow:hidden!important}
+body.results-open .history-card{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+body.results-open .results{max-height:calc(100dvh - 105px);overflow:hidden}
+body.results-open .results .table-wrap{overflow-x:hidden!important;overflow-y:hidden!important}
+body.results-open .results table{width:100%;min-width:0;table-layout:fixed;font-size:11px}
+body.results-open .results th,body.results-open .results td{padding:8px 5px;white-space:normal;overflow-wrap:anywhere}
+body.results-open .results th{font-size:10px}
+body.results-open .results-bottom{margin:12px auto 0}
+body.results-open .results-bottom .close-results{min-height:42px}
+html,body{scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.history-content-panel::-webkit-scrollbar,.history-card::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+@media(max-width:560px){
+ body.home-view .operations-brand{padding:10px 14px;margin:0}
+ body.home-view .operations-brand-mark{width:44px;height:44px;flex-basis:44px}
+ body.home-view .operations-brand-name{font-size:19px}
+ body.home-view .history-content-panel{width:100%;padding:7px 12px 8px;margin:0;border-radius:0}
+ body.home-view .history-content-panel main{margin-top:6px}
+ body.home-view .history-content-panel .page-head{margin-bottom:10px}
+ body.home-view .history-content-panel .page-head .eyebrow{font-size:10px}
+ body.home-view .history-content-panel .page-head h1{font-size:22px;margin:4px 0}
+ body.home-view .history-content-panel .page-head p{font-size:12px}
+ body.home-view .history-content-panel .history-card{padding:12px}
+ body.home-view .history-content-panel input,body.home-view .history-content-panel form button{height:46px;min-height:46px}
+ body.home-view .history-content-panel .privacy-note{font-size:10px;margin-top:9px}
+ body.home-view footer.home-footer{padding:6px 8px!important}
+ body.results-open .history-card{padding:10px!important}
+ body.results-open .results-topbar{margin-bottom:9px;padding-bottom:8px}
+ body.results-open .results-topbar h1{font-size:18px}
+ body.results-open .close-x{width:36px;min-width:36px;height:36px;min-height:36px;font-size:26px}
+ body.results-open .results th,body.results-open .results td{padding:7px 3px;font-size:9px}
+ body.results-open .results th{font-size:9px}
+ body.results-open .results-bottom{margin-top:10px}
+}
+@media(max-height:700px){
+ body.home-view .operations-brand{padding-top:7px;padding-bottom:7px}
+ body.home-view .operations-brand-mark{width:40px;height:40px;flex-basis:40px}
+ body.home-view .history-content-panel .page-head{margin-bottom:7px}
+ body.home-view .history-content-panel .history-card{padding:9px 14px}
+ body.home-view .history-content-panel .privacy-note{margin-top:6px;font-size:9px}
+ body.home-view footer.home-footer{padding:4px 8px!important}
+}
 </style>
 </head>
 <body class="home-view">

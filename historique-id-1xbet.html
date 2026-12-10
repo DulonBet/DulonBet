@@ -36,21 +36,6 @@ button{min-height:52px;border:0;border-radius:11px;padding:0 22px;background:lin
 button:disabled{opacity:.65;cursor:wait}
 .feedback{min-height:22px;margin:12px 0 0;color:#fff;font-size:13px;line-height:1.45}
 .results{margin-top:22px}
-body.results-open{overflow:hidden}
-body.results-open .history-content-panel main{margin:0 auto}
-body.results-open .page-head,body.results-open #historyForm,body.results-open #historyFeedback,body.results-open .privacy-note{display:none!important}
-body.results-open .history-card{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;margin:0!important;padding:clamp(14px,3vw,28px)!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overflow-x:hidden!important;background:linear-gradient(145deg,#061a3a,#0b3470 72%,#07529a)!important;box-shadow:none!important}
-body.results-open .results{display:block!important;margin:0 auto!important;width:min(1100px,100%)!important}
-.results-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1100px,100%);margin:0 auto 22px;padding-bottom:14px;border-bottom:1px solid rgba(190,220,255,.25)}
-.results-topbar h1{margin:0;color:#fff;font-size:clamp(19px,4vw,26px)}
-.close-x{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:30px;font-weight:400;line-height:1}
-.results-bottom{display:flex;justify-content:center;margin:24px auto 8px}
-.results-bottom .close-results{min-width:180px;min-height:46px;background:#fff;color:#164b80;border:1px solid #b8d9f5}
-.results .table-wrap{max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#54c7ff #092653}
-.results table{min-width:700px}
-body.results-open .history-content-panel{width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-body.results-open .home-text-link-wrap,body.results-open footer.home-footer{display:none!important}
-@media(max-width:560px){body.results-open .history-card{padding:14px!important}.results-topbar{align-items:center;flex-direction:row}.close-x{flex:0 0 42px}}
 .results h2{font-size:17px;margin:0 0 12px;color:#fff}
 .table-wrap{overflow-x:auto;border:1px solid rgba(190,220,255,.22);border-radius:12px}
 table{width:100%;min-width:620px;border-collapse:collapse;background:rgba(3,19,46,.4);font-size:13px}
@@ -140,16 +125,28 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 .home-text-link{color:#1263ad!important}
 .history-intro{font-weight:800!important;}
 
-/* Garder la mise en page et tous ses espacements; désactiver uniquement le défilement vertical */
-html,body{height:100%;min-height:0}
-body.home-view{height:100vh;height:100dvh;min-height:0;overflow:hidden}
-body.home-view .history-content-panel{flex:1 1 auto;min-height:0}
-body.results-open{height:100vh;height:100dvh;min-height:0;overflow:hidden!important}
-body.results-open .history-card{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
-body.results-open .results{overflow:hidden}
-body.results-open .results .table-wrap{overflow-x:auto!important;overflow-y:hidden!important}
-html,body{scrollbar-width:none!important}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Historique : fenêtre récapitulative centrée, sur le modèle du panneau Coupon du jour */
+#historyResults[hidden]{display:none!important}
+#historyResults:not([hidden]){position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,10,26,.72);backdrop-filter:blur(3px)}
+#historyResults .history-results-dialog{width:min(100%,1040px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden;padding:clamp(15px,3vw,24px);border:1px solid #397bb7;border-radius:18px;background:linear-gradient(145deg,#071b3d,#0b3470 72%,#07529a);box-shadow:0 18px 55px rgba(0,0,0,.42)}
+#historyResults .results-topbar{width:100%;flex:0 0 auto;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid rgba(190,220,255,.25)}
+#historyResults .results-topbar h1{font-size:clamp(18px,3.5vw,23px);line-height:1.25}
+#historyResults .close-x{flex:0 0 38px;width:38px;min-width:38px;height:38px;min-height:38px;font-size:27px}
+#historyResults .table-wrap{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(190,220,255,.25);border-radius:10px;scrollbar-width:thin;scrollbar-color:#54c7ff #092653}
+#historyResults table{min-width:700px;font-size:12px}
+#historyResults th,#historyResults td{padding:11px 10px}
+#historyResults .results-bottom{flex:0 0 auto;margin:14px auto 0}
+#historyResults .results-bottom .close-results{min-width:150px;min-height:43px;background:#fff;color:#164b80;border:1px solid #b8d9f5}
+body.results-open{overflow:hidden}
+@media(max-width:560px){
+ #historyResults:not([hidden]){padding:10px}
+ #historyResults .history-results-dialog{max-height:calc(100dvh - 20px);padding:13px;border-radius:15px}
+ #historyResults .results-topbar{margin-bottom:10px;padding-bottom:9px}
+ #historyResults table{min-width:680px}
+ #historyResults th,#historyResults td{padding:9px 8px;font-size:11px}
+ #historyResults .results-bottom{margin-top:11px}
+}
 </style>
 </head>
 <body class="home-view">
@@ -176,8 +173,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 <button id="historySubmit" type="submit">CONSULTER</button>
 </form>
 <p class="feedback" id="historyFeedback" role="status" aria-live="polite"></p>
-<div class="results" id="historyResults" hidden>
-<div class="results-topbar"><h1>Historique des opérations</h1><button type="button" class="close-x" id="historyCloseTop" aria-label="Fermer">×</button></div>
+<div class="results" id="historyResults" hidden aria-hidden="true">
+<div class="history-results-dialog" role="dialog" aria-modal="true" aria-labelledby="historyResultsTitle">
+<div class="results-topbar"><h1 id="historyResultsTitle">Historique des opérations</h1><button type="button" class="close-x" id="historyCloseTop" aria-label="Fermer">×</button></div>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Référence</th><th>Opérations</th><th>ID</th><th>Téléphone</th><th>Montant</th><th>Statut</th></tr></thead>
@@ -185,6 +183,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 </table>
 </div>
 <div class="results-bottom"><button type="button" class="close-results" id="historyClose">FERMER</button></div>
+</div>
 </div>
 <p class="privacy-note">Pour des raisons de confidentialité, seules les informations nécessaires à l'historique des opérations sont affichées. L'accès se fait avec l'ID-1XBET uniquement, comme prévu.</p>
 </section>
@@ -206,7 +205,7 @@ const results=document.getElementById("historyResults");
 const rows=document.getElementById("historyRows");
 const closeButton=document.getElementById("historyClose");
 const closeTopButton=document.getElementById("historyCloseTop");
-function closeHistoryResults(){window.location.href="/";}
+function closeHistoryResults(){results.hidden=true;results.setAttribute("aria-hidden","true");document.body.classList.remove("results-open");}
 closeButton.addEventListener("click",closeHistoryResults);
 closeTopButton.addEventListener("click",closeHistoryResults);
 const yearElement=document.getElementById("year");if(yearElement)yearElement.textContent=String(new Date().getFullYear());
@@ -243,6 +242,8 @@ form.addEventListener("submit",async event=>{
   if(!payload.eligible){feedback.textContent=payload.message||"Aucun dépôt confirmé via DulonBet n’a été trouvé pour cet ID-1XBET.";return;}
   if(!Array.isArray(payload.operations)||payload.operations.length===0){feedback.textContent="Aucune opération enregistrée pour cet ID-1XBET.";return;}
   renderOperations(payload.operations);
+  results.hidden=false;
+  results.setAttribute("aria-hidden","false");
   document.body.classList.add("results-open");
   feedback.textContent="";
  }catch(error){feedback.textContent=error.message||"Une erreur est survenue. Réessaie.";}

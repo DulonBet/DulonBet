@@ -250,6 +250,10 @@ body.home-view>footer.home-footer{margin-bottom:0!important;padding-bottom:14px!
 /* Coller le pied de page au bas de l'écran lorsqu'il reste de la place */
 body.home-view{display:flex!important;flex-direction:column!important;min-height:100dvh!important;margin:0!important}
 body.home-view>footer.home-footer{margin-top:auto!important;margin-bottom:0!important}
+
+/* Réduire visuellement le vide en prolongeant le fond du panneau, sans déplacer le pied de page */
+body.home-view>.history-content-panel{flex:1 0 auto!important}
+body.home-view>footer.home-footer{margin-top:8px!important}
 </style>
 </head>
 <body class="home-view">

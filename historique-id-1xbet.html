@@ -234,8 +234,11 @@ html.dulon-route-pending #dulon-route-loader{
 }
 #dulon-route-loader{display:none}
 #dulon-route-loader .dulon-loader-logo{
-  display:block;width:82px;height:82px;object-fit:contain;border-radius:20px;
-  filter:drop-shadow(0 8px 20px rgba(0,0,0,.22));
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:1!important;flex:0 0 82px!important;
+  width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;
+  object-fit:contain!important;border-radius:20px;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.22))!important;
 }
 #dulon-route-loader .dulon-loader-title{
   margin:0;color:#fff;font-size:23px;line-height:1.2;font-weight:900;letter-spacing:.2px

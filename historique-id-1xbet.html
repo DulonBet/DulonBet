@@ -194,7 +194,7 @@ body.results-open{overflow:hidden}
 html,body.home-view{height:100%;min-height:100%;overflow:hidden}
 body.home-view{height:100dvh;min-height:100dvh;max-height:100dvh}
 body.home-view>.operations-brand{flex:0 0 auto;margin-top:8px;margin-bottom:8px}
-body.home-view>.history-content-panel{flex:0 0 auto;min-height:auto;overflow:visible;margin-top:16px;margin-bottom:0}
+body.home-view>.history-content-panel{flex:0 0 auto;min-height:auto;overflow:visible;margin-top:4px;margin-bottom:4px}
 body.home-view>footer.home-footer{flex:0 0 auto;margin-top:8px!important;margin-bottom:0!important}
 @media(max-height:700px){
  body.home-view>.operations-brand{padding-top:8px;padding-bottom:8px}
@@ -213,51 +213,6 @@ body.home-view>footer.home-footer{flex:0 0 auto;margin-top:8px!important;margin-
 @media(max-width:560px){.history-content-panel{padding-bottom:8px!important}}
 /* Maintenir le pied de page en bas sans étirer le panneau de contenu */
 body.home-view>footer.home-footer{margin-top:auto!important}
-/* Corriger le pied de page : bas de page sans couper son contenu */
-html,body.home-view{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important}
-body.home-view{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
-body.home-view>footer.home-footer{margin-top:8px!important;flex:0 0 auto!important}
-/* Mouvement très discret à l'ouverture et pendant le défilement */
-@keyframes history-page-arrive{
-  from{opacity:.96;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
-}
-body.home-view>.operations-brand,
-body.home-view>.history-content-panel,
-body.home-view>footer.home-footer{
-  animation:history-page-arrive 420ms ease-out both;
-}
-body.home-view>.history-content-panel{
-  transition:transform 150ms ease-out;
-  will-change:transform;
-}
-html{scroll-behavior:smooth}
-body.home-view{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
-@media(prefers-reduced-motion:reduce){
-  body.home-view>.operations-brand,
-  body.home-view>.history-content-panel,
-  body.home-view>footer.home-footer{animation:none!important}
-  body.home-view>.history-content-panel{transition:none!important}
-  html{scroll-behavior:auto}
-}
-
-/* Supprimer tout espace extérieur sous le pied de page */
-html,body.home-view{margin-bottom:0!important;padding-bottom:0!important}
-html{background:#061a3a!important}
-body.home-view>footer.home-footer{margin-bottom:0!important;padding-bottom:14px!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}
-
-
-/* Coller le pied de page au bas de l'écran lorsqu'il reste de la place */
-body.home-view{display:flex!important;flex-direction:column!important;min-height:100dvh!important;margin:0!important}
-body.home-view>footer.home-footer{margin-top:auto!important;margin-bottom:0!important}
-
-/* Réduire visuellement le vide en prolongeant le fond du panneau, sans déplacer le pied de page */
-body.home-view>.history-content-panel{flex:1 0 auto!important}
-body.home-view>footer.home-footer{margin-top:8px!important}
-
-/* Le panneau garde sa taille naturelle : le fond seul remplit l’espace restant */
-body.home-view>.history-content-panel{flex:0 0 auto!important}
-body.home-view{background:#F1F6FC!important}
 </style>
 </head>
 <body class="home-view">
@@ -378,22 +333,6 @@ form.addEventListener("submit",async event=>{
  }catch(error){const message=error.message||"Une erreur est survenue. Réessaie.";feedback.className=message.includes("Aucun dépôt confirmé via DulonBet n’a été trouvé pour cet ID-1XBET.")?"feedback feedback-no-deposit":"feedback";feedback.textContent=message;}
  finally{submit.disabled=false;submit.textContent="CONSULTER";}
 });
-// Micro-mouvement du panneau selon le sens du glissement (amplitude maximale : 1,5 px).
-let previousScrollY=window.scrollY;
-let scrollMotionFrame=0;
-window.addEventListener("scroll",()=>{
- if(scrollMotionFrame)return;
- scrollMotionFrame=requestAnimationFrame(()=>{
-  const currentScrollY=window.scrollY;
-  const delta=currentScrollY-previousScrollY;
-  previousScrollY=currentScrollY;
-  const nudge=Math.max(-1.5,Math.min(1.5,delta*0.08));
-  const panel=document.querySelector("body.home-view>.history-content-panel");
-  if(panel)panel.style.transform="translateY("+nudge.toFixed(2)+"px)";
-  scrollMotionFrame=0;
- });
-},{passive:true});
-
 </script>
 </body>
 </html>

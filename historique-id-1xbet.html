@@ -84,6 +84,24 @@ body.home-view footer.home-footer .home-footer-brand-tagline{color:#ffffff!impor
 body.home-view footer.home-footer .home-footer-brand-platform{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:72px!important;box-sizing:border-box!important;margin-top:2px!important;padding:4px 12px!important;border:1px solid #9bd9ff!important;border-radius:999px!important;background:linear-gradient(180deg,#eaf7ff 0%,#d8edff 100%)!important;color:#24558e!important;font-size:10px!important;font-weight:900!important;letter-spacing:2px!important;line-height:1.1!important;box-shadow:0 2px 5px #123c7a12!important}
 @media(max-width:360px){body.home-view footer.home-footer{padding:10px 8px 12px!important}body.home-view footer.home-footer .home-footer-brand-name{font-size:19px!important}}
 
+
+/* Un seul panneau bleu regroupe le lien Retour et tout le contenu de l'historique */
+.history-content-panel{width:min(960px,calc(100% - 28px));margin:12px auto 14px;padding:16px 20px 22px;border:1px solid #2c75b8;border-radius:16px;background:linear-gradient(110deg,#061a3a 0%,#0b3470 58%,#1263ad 100%);box-shadow:0 8px 24px rgba(7,35,75,.14)}
+.history-content-panel .home-text-link-wrap{width:100%;margin:0 auto;text-align:left}
+.history-content-panel .home-text-link{color:#ffffff!important}
+.history-content-panel main{width:100%;margin:14px auto 0}
+.history-content-panel .page-head h1{color:#ffffff!important}
+.history-content-panel .page-head .eyebrow{color:#8edaff!important}
+.history-content-panel .page-head p,.history-content-panel .history-intro{color:#ffffff!important}
+.history-content-panel .history-card{background:rgba(3,19,46,.22)!important;border:1px solid rgba(190,220,255,.32)!important;box-shadow:none!important}
+.history-content-panel label,.history-content-panel .feedback,.history-content-panel .results h2,.history-content-panel .privacy-note{color:#ffffff!important}
+.history-content-panel .table-wrap{border-color:rgba(190,220,255,.35)!important}
+.history-content-panel table{background:rgba(3,19,46,.35)!important}
+.history-content-panel th{background:rgba(3,17,42,.7)!important;color:#a9dcff!important}
+.history-content-panel td{color:#ffffff!important;border-bottom-color:rgba(190,220,255,.16)!important}
+.history-content-panel .empty{color:#ffffff!important;border-color:rgba(190,220,255,.35)!important}
+@media(max-width:560px){.history-content-panel{padding:14px 14px 18px;margin:10px auto 12px}.history-content-panel main{margin-top:12px}.history-content-panel .page-head{margin-bottom:16px}}
+
 /* Fond clair : seul l'en-tête conserve le fond bleu DulonBet */
 :root{color-scheme:light}
 body{background:#ffffff!important;color:#10284b!important}
@@ -113,6 +131,7 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 </div>
 
 </div>
+<div class="history-content-panel">
 <div class="home-text-link-wrap"><a class="home-text-link" href="/" aria-label="Retour à l’accueil DulonBet">← Retour</a></div>
 <main>
 <div class="page-head">
@@ -139,6 +158,7 @@ td{color:#17365f!important;border-bottom-color:#e1ebf5!important}
 <p class="privacy-note">Pour des raisons de confidentialité, seules les informations nécessaires à l'historique des opérations sont affichées. L'accès se fait avec l'ID-1XBET uniquement, comme prévu.</p>
 </section>
 </main>
+</div>
 <footer class="home-footer">
 <div class="home-footer-main">
 <div class="home-footer-brand"><span class="home-footer-brand-name"><span>Dulon</span><span>Bet</span></span><span class="home-footer-brand-tagline">Dépôt &amp; Retrait</span><span class="home-footer-brand-platform">1XBET</span></div>

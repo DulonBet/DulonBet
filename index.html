@@ -6769,7 +6769,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
   note.textContent='Consultez votre téléphone pour autoriser le paiement Mobile Money.';
   box.appendChild(note);
  }
- if(attempt<13){
+ if(attempt<10){
   const timer=window.setTimeout(async()=>{
    try{
     const result=await callFeexPay('verify',{reference,token});
@@ -6809,15 +6809,21 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   if(modal.dataset.paymentTimeout)window.clearTimeout(Number(modal.dataset.paymentTimeout));
   delete modal.dataset.paymentTimedOut;
   modal.dataset.paymentTimeout=String(window.setTimeout(function(){
-   if(!modal.classList.contains('is-open')||modal.classList.contains('is-credited')||modal.classList.contains('is-approved')||modal.classList.contains('is-payment-confirmed-credit-pending')||modal.classList.contains('is-failed'))return;
+   if(!modal.classList.contains('is-open')||modal.classList.contains('is-credited')||modal.classList.contains('is-failed'))return;
    modal.dataset.paymentTimedOut='1';
-   modal.classList.remove('is-pending','is-approved','is-credited','is-payment-confirmed-credit-pending');
-   modal.classList.add('is-failed','is-not-confirmed');
-   title.textContent='PAIEMENT NON CONFIRMÉ';
-   intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
-   detail.textContent='Veuillez réessayer votre dépôt.';
+   if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
+   const paymentConfirmed=modal.classList.contains('is-payment-confirmed-credit-pending');
+   modal.classList.remove('is-pending','is-approved','is-credited','is-payment-confirmed-credit-pending','is-not-confirmed');
+   modal.classList.add('is-timeout');
+   title.textContent=paymentConfirmed?'PAIEMENT CONFIRMÉ':'VÉRIFICATION EN COURS';
+   intro.textContent=paymentConfirmed?'Votre paiement Mobile Money est confirmé. Le crédit 1XBET n’est pas encore confirmé.':'Le délai maximal de vérification de 30 secondes est atteint. Le statut peut encore être actualisé dans votre historique.';
+   detail.textContent='Ne recommencez pas le dépôt si votre compte Mobile Money a été débité. Consultez votre historique ou contactez le support DulonBet.';
    modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
-  },40000));
+   box.replaceChildren();
+   const note=document.createElement('p');
+   note.textContent=paymentConfirmed?'Paiement reçu. Crédit 1XBET en cours de vérification.':'Vérification en cours côté serveur. Ne relancez pas le paiement.';
+   box.appendChild(note);
+  },30000));
  }
  modal.classList.remove('is-approved','is-credited','is-failed','is-pending','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending');
  if(credited){
@@ -6828,7 +6834,6 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   intro.textContent='Votre paiement Mobile Money a été confirmé et votre compte 1XBET a été crédité.';
   detail.textContent='ID-1XBET - CRÉDITÉ';
  }else if(confirmed||normalized==='payment_confirmed_credit_pending'){
-  if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-payment-confirmed-credit-pending');
   title.textContent='PAIEMENT CONFIRMÉ';
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
@@ -6848,13 +6853,12 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
   intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
   detail.textContent='Veuillez réessayer votre dépôt.';
- }else if(attempt>=13){
-  if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
-  modal.classList.add('is-failed','is-not-confirmed');
-  title.textContent='PAIEMENT NON CONFIRMÉ';
-  modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
-  intro.textContent='Vous n’avez pas confirmé le paiement sur votre téléphone.';
-  detail.textContent='Veuillez réessayer votre dépôt.';
+ }else if(attempt>=10){
+  modal.classList.add('is-pending');
+  title.textContent='VÉRIFICATION EN COURS';
+  modal.querySelector('.payment-modal-dismiss').textContent='SUIVI';
+  intro.textContent='La vérification prend plus de temps que prévu.';
+  detail.textContent='Ne recommencez pas le dépôt si votre compte Mobile Money a été débité.';
  }else{
   modal.classList.add('is-pending');
   title.textContent='PAIEMENT ENCOURS';

@@ -11757,6 +11757,65 @@ body.coupon-unlocked-view #coupon .daily-coupon-chance-value{
 }
 </style>
 
+
+<script id="dulonbet-client-idle-home">
+(function(){
+  const IDLE_LIMIT = 5 * 60 * 1000;
+  let lastActivity = Date.now();
+  let timer = null;
+
+  function isAdminView(){
+    return !!(window.dulonAdminAuthorized ||
+      document.getElementById('admin')?.classList.contains('active') ||
+      document.getElementById('login')?.classList.contains('active'));
+  }
+
+  function operationIsInProgress(){
+    const payment = document.getElementById('dulon-payment-tracking-modal');
+    if(payment && payment.classList.contains('is-open') && payment.classList.contains('is-pending')) return true;
+
+    const withdrawal = document.getElementById('dulon-withdrawal-status');
+    if(withdrawal && !withdrawal.hidden && withdrawal.classList.contains('is-pending')) return true;
+
+    const activePanel = document.querySelector('body.operation-view .panel.active');
+    if(activePanel && activePanel.querySelector('form button[type="submit"]:disabled')) return true;
+
+    return false;
+  }
+
+  function returnToHomeIfIdle(){
+    if(!document.body.classList.contains('operation-view') || isAdminView()) return;
+    if(operationIsInProgress()){
+      lastActivity = Date.now();
+      return;
+    }
+    if(Date.now() - lastActivity >= IDLE_LIMIT){
+      if(typeof window.goHome === 'function') window.goHome();
+      else {
+        document.querySelectorAll('.panel.active').forEach(panel => panel.classList.remove('active'));
+        document.body.classList.remove('operation-view');
+        document.body.classList.add('home-view');
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      lastActivity = Date.now();
+    }
+  }
+
+  function recordActivity(){
+    if(!isAdminView()) lastActivity = Date.now();
+  }
+
+  ['pointerdown','keydown','input','change','touchstart','wheel','scroll'].forEach(type => {
+    document.addEventListener(type, recordActivity, {passive:true});
+  });
+
+  timer = window.setInterval(returnToHomeIfIdle, 1000);
+  window.addEventListener('pagehide', function(){
+    if(timer) window.clearInterval(timer);
+  });
+})();
+</script>
+
 </body>
 </html>
 

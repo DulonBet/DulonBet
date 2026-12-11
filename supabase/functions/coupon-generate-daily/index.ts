@@ -110,24 +110,19 @@ Deno.serve(async (req: Request) => {
         .map((row: any) => {
           const fixture = fixtureMap.get(Number(row.fixture.id));
           const bookmaker = (row.bookmakers ?? []).find((b: any) => Number(b?.id) === BOOKMAKER_ID);
-          const market = (bookmaker?.bets ?? []).find((b: any) => /match winner/i.test(String(b?.name ?? "")));
-          if (!market) return null;
-          const values = market.values ?? [];
-          const odds: Record<string, number> = {};
-          for (const label of ["Home", "Draw", "Away"]) {
-            const item = values.find((v: any) => String(v?.value ?? "").toLowerCase() === label.toLowerCase());
-            const odd = Number(item?.odd);
-            if (Number.isFinite(odd)) odds[label] = odd;
-          }
-          const doubleChance = (bookmaker?.bets ?? []).find((b: any) => /^double chance$/i.test(String(b?.name ?? "")));
-          const dcValues = doubleChance?.values ?? [];
-          const dcLabels: Array<[string,string]> = [["1X","Home/Draw"],["12","Home/Away"],["X2","Draw/Away"]];
-          for (const [key, label] of dcLabels) {
-            const item = dcValues.find((v: any) => String(v?.value ?? "").replace(/\s/g,"").toLowerCase() === label.replace(/\s/g,"").toLowerCase());
-            const odd = Number(item?.odd);
-            if (Number.isFinite(odd)) odds[key] = odd;
-          }
-          if (!Object.keys(odds).length) return null;
+          if (!bookmaker) return null;
+          // Tous les marchés présents dans les données du bookmaker sont conservés.
+          const markets = (bookmaker.bets ?? []).map((bet: any) => ({
+            name: String(bet?.name ?? "").trim(),
+            values: (bet?.values ?? []).map((value: any) => ({
+              value: String(value?.value ?? "").trim(),
+              odd: Number(value?.odd),
+              handicap: String(value?.handicap ?? "").trim(),
+              suspended: value?.suspended === true,
+              main: value?.main === true
+            })).filter((value: any) => value.value && Number.isFinite(value.odd) && value.odd > 1 && !value.suspended)
+          })).filter((market: any) => market.name && market.values.length >= 2);
+          if (!markets.length) return null;
           const kickoff = new Date(fixture.fixture.date);
           const localTime = new Intl.DateTimeFormat("fr-FR", { timeZone: "Africa/Porto-Novo", hour: "2-digit", minute: "2-digit", hour12: false }).format(kickoff).replace(":", "H");
           return {
@@ -137,7 +132,7 @@ Deno.serve(async (req: Request) => {
             league: String(fixture.league?.name ?? "Football"),
             time: localTime,
             kickoff: kickoff.toISOString(),
-            odds
+            markets
           };
         }).filter(Boolean)
         .sort((a: any, b: any) => a.kickoff.localeCompare(b.kickoff))
@@ -177,18 +172,47 @@ Deno.serve(async (req: Request) => {
       const homePct = pct(prediction.percent.home);
       const drawPct = pct(prediction.percent.draw);
       const awayPct = pct(prediction.percent.away);
-      const choices = [
-        { label: "Home", pick: "Temps réglementaire, 1X2 : V1", pick_type: "home_win", confidence: homePct, odd: Number(fixture.odds?.Home) },
-        { label: "Draw", pick: "Temps réglementaire, 1X2 : N", pick_type: "draw", confidence: drawPct, odd: Number(fixture.odds?.Draw) },
-        { label: "Away", pick: "Temps réglementaire, 1X2 : V2", pick_type: "away_win", confidence: awayPct, odd: Number(fixture.odds?.Away) },
-        { label: "1X", pick: "Double chance : 1X (domicile ou nul)", pick_type: "home_or_draw", confidence: Math.min(100, homePct + drawPct), odd: Number(fixture.odds?.["1X"]) },
-        { label: "12", pick: "Double chance : 12 (domicile ou extérieur)", pick_type: "home_or_away", confidence: Math.min(100, homePct + awayPct), odd: Number(fixture.odds?.["12"]) },
-        { label: "X2", pick: "Double chance : X2 (nul ou extérieur)", pick_type: "draw_or_away", confidence: Math.min(100, drawPct + awayPct), odd: Number(fixture.odds?.["X2"]) }
-      ];
+      // Probabilités implicites normalisées par marché et par ligne.
+      // Toute sélection est issue d'une cote effectivement retournée par le bookmaker.
+      const choices: any[] = [];
+      for (const market of (fixture.markets ?? [])) {
+        const groups = new Map<string, any[]>();
+        for (const value of (market.values ?? [])) {
+          const rawLine = String(value.handicap ?? "").trim();
+          const lineKey = rawLine ? rawLine.replace(/[+-]/g, "").replace(",", ".") : "standard";
+          if (!groups.has(lineKey)) groups.set(lineKey, []);
+          groups.get(lineKey)!.push(value);
+        }
+        for (const values of groups.values()) {
+          const unique = new Map<string, any>();
+          for (const value of values) {
+            const key = String(value.value).toLowerCase().replace(/\\s+/g, " ").trim();
+            const previous = unique.get(key);
+            if (!previous || (value.main === true && previous.main !== true)) unique.set(key, value);
+          }
+          const outcomes = [...unique.values()].filter((value: any) => Number.isFinite(Number(value.odd)) && Number(value.odd) > 1);
+          if (outcomes.length < 2) continue;
+          const impliedTotal = outcomes.reduce((sum: number, value: any) => sum + 1 / Number(value.odd), 0);
+          if (!(impliedTotal > 0)) continue;
+          for (const value of outcomes) {
+            const odd = Number(value.odd);
+            const confidence = (1 / odd) / impliedTotal * 100;
+            const marketName = String(market.name ?? "Marché").trim();
+            const selection = String(value.value ?? "").trim();
+            const handicap = String(value.handicap ?? "").trim();
+            const marketKey = marketName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+            const pickType = marketKey + ":" + selection.toLowerCase().replace(/[^a-z0-9]+/g, "_") + (handicap ? ":" + handicap : "");
+            choices.push({
+              pick: marketName + " : " + selection + (handicap ? " (" + handicap + ")" : ""),
+              pick_type: pickType, confidence, odd
+            });
+          }
+        }
+      }
       const eligibleChoices = choices.filter((choice) =>
         Number.isFinite(choice.odd) && choice.confidence >= MIN_CONFIDENCE &&
         choice.odd >= MIN_ODD && choice.odd <= MAX_ODD
-      ).sort((a, b) => b.confidence - a.confidence);
+      ).sort((a, b) => b.confidence - a.confidence || a.odd - b.odd);
       const best = eligibleChoices[0];
       if (!best) {
         if (choices.some((choice) => choice.confidence >= MIN_CONFIDENCE)) rejectedOdds++;
@@ -261,7 +285,7 @@ Deno.serve(async (req: Request) => {
       })),
       totalLabel: selected.length + " sélections combinées",
       totalOdd: totalOdd.toFixed(3),
-      disclaimer: "Cotes issues du bookmaker 1xBet via API-Football et vérifiées au moment de la génération. Les pronostics restent incertains et aucun gain n’est garanti."
+      disclaimer: "Marchés et cotes disponibles chez 1xBet via API-Football au moment de la génération. La confiance est estimée à partir des probabilités implicites normalisées des issues de chaque marché. Les pronostics restent incertains et aucun gain n’est garanti."
     };
     const resultRows = selected.map(match => ({
       coupon_date: date, home: match.home, away: match.away,

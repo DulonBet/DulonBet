@@ -183,7 +183,7 @@ Deno.serve(async (req: Request) => {
         for (const values of groups.values()) {
           const unique = new Map<string, any>();
           for (const value of values) {
-            const key = String(value.value).toLowerCase().replace(/\\s+/g, " ").trim();
+            const key = String(value.value).toLowerCase().trim();
             const previous = unique.get(key);
             if (!previous || (value.main === true && previous.main !== true)) unique.set(key, value);
           }

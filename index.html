@@ -5,7 +5,15 @@
 <meta charset="utf-8"/>
 <script id="dulonbet-panel-route-early">
 (function(){
+  // Au démarrage, ne pas restaurer une rubrique client visitée avant la fermeture.
+  // On conserve les paramètres de l'URL et les sessions d'authentification.
+  const initialPanel = window.location.hash.slice(1).toLowerCase();
+  if (['deposit','withdraw','login','coupon'].includes(initialPanel)) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
   const panel = window.location.hash.slice(1).toLowerCase();
+  // Le routage d'administration reste disponible, notamment depuis les notifications.
   if (['deposit','withdraw','login','admin','coupon'].includes(panel)) {
     document.documentElement.classList.add('dulon-route-pending');
   }

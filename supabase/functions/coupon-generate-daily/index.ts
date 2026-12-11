@@ -167,11 +167,8 @@ Deno.serve(async (req: Request) => {
     const batchMatches: any[] = [];
 
     for (const fixture of batchCandidates) {
-      const prediction = await predictionsFor(Number(fixture.fixture_id)).catch(() => { predictionErrors++; return null; });
-      if (!prediction?.percent) { missingPredictions++; continue; }
-      const homePct = pct(prediction.percent.home);
-      const drawPct = pct(prediction.percent.draw);
-      const awayPct = pct(prediction.percent.away);
+      // Les cotes des marchés suffisent à calculer une probabilité implicite normalisée.
+      // Un match reste analysable même si l'API de prédictions ne fournit aucun pourcentage.
       // Probabilités implicites normalisées par marché et par ligne.
       // Toute sélection est issue d'une cote effectivement retournée par le bookmaker.
       const choices: any[] = [];

@@ -4127,7 +4127,7 @@ body.operation-view #withdraw .operations-promo strong{
 #dulon-payment-tracking-modal.is-pending .payment-modal-dismiss{background:#2459b7}
 #dulon-payment-tracking-modal.is-payment-confirmed-credit-pending .payment-modal-card{border:1px solid rgba(217,119,6,.28);box-shadow:0 24px 80px rgba(0,0,0,.22)}
 #dulon-payment-tracking-modal.is-payment-confirmed-credit-pending [data-payment-title]{color:#b45309}
-#dulon-payment-tracking-modal.is-payment-confirmed-credit-pending .payment-spinner{background:#fff7ed}
+#dulon-payment-tracking-modal.is-payment-confirmed-credit-pending .payment-spinner{display:none!important;background:#fff7ed}
 #dulon-payment-tracking-modal.is-payment-confirmed-credit-pending .payment-spinner:before{border-color:#fed7aa;border-top-color:#d97706}
 #dulon-payment-tracking-modal.is-payment-confirmed-credit-pending .payment-modal-dismiss{background:#d97706;color:#fff}
 #dulon-payment-tracking-modal [data-payment-title]{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:0 0 28px;color:#14284b;font-weight:850}
@@ -6827,7 +6827,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
   intro.textContent='Votre paiement Mobile Money a été confirmé et votre compte 1XBET a été crédité.';
   detail.textContent='ID-1XBET - CRÉDITÉ';
- }else if(normalized==='payment_confirmed_credit_pending'){
+ }else if(confirmed||normalized==='payment_confirmed_credit_pending'){
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   modal.classList.add('is-payment-confirmed-credit-pending');
   title.textContent='PAIEMENT CONFIRMÉ';

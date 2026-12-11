@@ -255,6 +255,7 @@ Deno.serve(async (req: Request) => {
       matches: selected.map((match, index) => ({
         label: "MATCH " + String(index + 1).padStart(2, "0"),
         home: match.home, away: match.away, time: match.time,
+        date: match.kickoff, kickoff: match.kickoff,
         pick: match.pick, pick_type: match.pick_type, odd: match.odd,
         fixture_id: match.fixture_id, confidence: match.confidence + "%"
       })),

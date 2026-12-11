@@ -28,6 +28,9 @@ function settle(pickType: string, home: number, away: number, halfHome: number |
     case "home_win": return home > away ? "won" : "lost";
     case "away_win": return away > home ? "won" : "lost";
     case "draw": return home === away ? "won" : "lost";
+    case "home_or_draw": return home >= away ? "won" : "lost";
+    case "home_or_away": return home !== away ? "won" : "lost";
+    case "draw_or_away": return home <= away ? "won" : "lost";
     case "btts_yes": return home > 0 && away > 0 ? "won" : "lost";
     case "btts_no": return home === 0 || away === 0 ? "won" : "lost";
     case "over_1_5": return home + away >= 2 ? "won" : "lost";
@@ -96,7 +99,7 @@ Deno.serve(async (req: Request) => {
     if (!validDate(activeDate)) return response({ error: "Date du coupon invalide." }, 422, origin);
     const activeRows = couponData.matches.map((match: any) => {
       const pickType = String(match?.pick_type ?? "").trim();
-      if (!["home_win", "away_win", "draw", "btts_yes", "btts_no", "over_1_5", "under_1_5", "over_2_5", "under_2_5", "over_2_0", "total_over_2", "home_win_any_half"].includes(pickType)) return null;
+      if (!["home_win", "away_win", "draw", "btts_yes", "btts_no", "over_1_5", "under_1_5", "over_2_5", "under_2_5", "over_2_0", "total_over_2", "home_win_any_half", "home_or_draw", "home_or_away", "draw_or_away"].includes(pickType)) return null;
       if (!String(match?.home ?? "").trim() || !String(match?.away ?? "").trim()) return null;
       return {
         coupon_date: activeDate, home: String(match.home).trim(), away: String(match.away).trim(),

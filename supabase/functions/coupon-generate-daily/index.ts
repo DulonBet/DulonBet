@@ -119,6 +119,14 @@ Deno.serve(async (req: Request) => {
             const odd = Number(item?.odd);
             if (Number.isFinite(odd)) odds[label] = odd;
           }
+          const doubleChance = (bookmaker?.bets ?? []).find((b: any) => /^double chance$/i.test(String(b?.name ?? "")));
+          const dcValues = doubleChance?.values ?? [];
+          const dcLabels: Array<[string,string]> = [["1X","Home/Draw"],["12","Home/Away"],["X2","Draw/Away"]];
+          for (const [key, label] of dcLabels) {
+            const item = dcValues.find((v: any) => String(v?.value ?? "").replace(/\s/g,"").toLowerCase() === label.replace(/\s/g,"").toLowerCase());
+            const odd = Number(item?.odd);
+            if (Number.isFinite(odd)) odds[key] = odd;
+          }
           if (!Object.keys(odds).length) return null;
           const kickoff = new Date(fixture.fixture.date);
           const localTime = new Intl.DateTimeFormat("fr-FR", { timeZone: "Africa/Porto-Novo", hour: "2-digit", minute: "2-digit", hour12: false }).format(kickoff).replace(":", "H");
@@ -166,10 +174,16 @@ Deno.serve(async (req: Request) => {
     for (const fixture of batchCandidates) {
       const prediction = await predictionsFor(Number(fixture.fixture_id)).catch(() => { predictionErrors++; return null; });
       if (!prediction?.percent) { missingPredictions++; continue; }
+      const homePct = pct(prediction.percent.home);
+      const drawPct = pct(prediction.percent.draw);
+      const awayPct = pct(prediction.percent.away);
       const choices = [
-        { label: "Home", pick: "Temps réglementaire, 1X2 : V1", pick_type: "home_win", confidence: pct(prediction.percent.home), odd: Number(fixture.odds?.Home) },
-        { label: "Draw", pick: "Temps réglementaire, 1X2 : N", pick_type: "draw", confidence: pct(prediction.percent.draw), odd: Number(fixture.odds?.Draw) },
-        { label: "Away", pick: "Temps réglementaire, 1X2 : V2", pick_type: "away_win", confidence: pct(prediction.percent.away), odd: Number(fixture.odds?.Away) }
+        { label: "Home", pick: "Temps réglementaire, 1X2 : V1", pick_type: "home_win", confidence: homePct, odd: Number(fixture.odds?.Home) },
+        { label: "Draw", pick: "Temps réglementaire, 1X2 : N", pick_type: "draw", confidence: drawPct, odd: Number(fixture.odds?.Draw) },
+        { label: "Away", pick: "Temps réglementaire, 1X2 : V2", pick_type: "away_win", confidence: awayPct, odd: Number(fixture.odds?.Away) },
+        { label: "1X", pick: "Double chance : 1X (domicile ou nul)", pick_type: "home_or_draw", confidence: Math.min(100, homePct + drawPct), odd: Number(fixture.odds?.["1X"]) },
+        { label: "12", pick: "Double chance : 12 (domicile ou extérieur)", pick_type: "home_or_away", confidence: Math.min(100, homePct + awayPct), odd: Number(fixture.odds?.["12"]) },
+        { label: "X2", pick: "Double chance : X2 (nul ou extérieur)", pick_type: "draw_or_away", confidence: Math.min(100, drawPct + awayPct), odd: Number(fixture.odds?.["X2"]) }
       ];
       const eligibleChoices = choices.filter((choice) =>
         Number.isFinite(choice.odd) && choice.confidence >= MIN_CONFIDENCE &&
@@ -237,6 +251,7 @@ Deno.serve(async (req: Request) => {
     const coupon = {
       date: dateLabel(date),
       league: "Football",
+      time: "heures locales du Bénin",
       matches: selected.map((match, index) => ({
         label: "MATCH " + String(index + 1).padStart(2, "0"),
         home: match.home, away: match.away, time: match.time,

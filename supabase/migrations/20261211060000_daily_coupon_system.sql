@@ -32,12 +32,9 @@ alter table public.dulonbet_coupon_results
 alter table public.dulonbet_coupon_results
   add constraint dulonbet_coupon_results_pick_type_check
   check (pick_type = any (array[
-    'home_win','away_win','draw',
-    'btts_yes','btts_no',
-    'over_1_5','under_1_5',
-    'over_2_5','under_2_5',
-    'over_2_0','total_over_2',
-    'home_win_any_half'
+    'home_win','away_win','draw','home_or_draw','home_or_away','draw_or_away',
+    'btts_yes','btts_no','over_1_5','under_1_5','over_2_5','under_2_5',
+    'over_2_0','total_over_2','home_win_any_half'
   ]::text[]));
 
 create index if not exists dulonbet_coupon_results_pending_idx

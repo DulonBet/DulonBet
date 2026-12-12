@@ -6801,7 +6801,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
   modal.classList.add('is-pending','is-open');
   if(title)title.textContent='PAIEMENT EN COURS';
-  if(intro)intro.textContent='';
+  if(intro)intro.textContent='Valider votre paiement mobile sur votre téléphone';
   if(detail)detail.textContent='';
   if(dismiss)dismiss.textContent='SUIVI';
   originalShowDepositVerification(box,reference,token,'payment_confirmed_credit_pending',message,attempt);

@@ -6824,20 +6824,25 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    modal.classList.add('is-open');
    return;
   }
-  // La confirmation FeexPay et le crédit 1XBET restent suivis en interne.
-  // Aucun popup intermédiaire n'est montré au client.
-  modal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+  // FeexPay est confirmé, mais le crédit 1XBET attend encore sa réponse.
+  // Conserver le tableau PAIEMENT EN COURS; supprimer uniquement la phrase intermédiaire.
+  modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+  modal.classList.add('is-pending','is-open');
+  if(title)title.textContent='PAIEMENT EN COURS';
+  if(intro)intro.textContent='';
+  if(detail)detail.textContent='';
+  if(dismiss)dismiss.textContent='SUIVI';
   originalShowDepositVerification(box,reference,token,'payment_confirmed_credit_pending',message,attempt);
   return;
  }
- // Tant que le statut final n'est pas connu, garder le suivi entièrement interne.
- modal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+ // Garder le tableau PAIEMENT EN COURS visible pendant le suivi initial.
+ modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+ modal.classList.add('is-pending','is-open');
  originalShowDepositVerification(box,reference,token,status,message,attempt);
  if(attempt===0){
   delete modal.dataset.paymentTimedOut;
   if(modal.dataset.paymentTimeout)window.clearTimeout(Number(modal.dataset.paymentTimeout));
   modal.dataset.paymentTimeout=String(window.setTimeout(function(){
-   // Le délai de suivi ne doit pas afficher un message intermédiaire au client.
    modal.dataset.paymentTimedOut='1';
    if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
   },30000));
@@ -6935,8 +6940,8 @@ async function submitTx(e,type){
   box.style.display='none';box.dataset.paymentReference='initiating-'+newDulonBetKey();box.textContent='';
   const paymentModal=document.getElementById('dulon-payment-tracking-modal');
   if(paymentModal){
-   paymentModal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
-   paymentModal.classList.add('is-pending');
+   paymentModal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+   paymentModal.classList.add('is-pending','is-open');
    paymentModal.dataset.paymentTimedOut='0';
    const paymentTitle=paymentModal.querySelector('[data-payment-title]');
    const paymentIntro=paymentModal.querySelector('[data-payment-intro]');

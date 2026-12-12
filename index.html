@@ -6803,20 +6803,21 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.dataset.paymentStateReference=reference;
  }
  if(paymentConfirmed){
-  // FeexPay est confirmé : l'interface client se termine ici.
+  // Le message de crédit réussi est réservé au statut explicite « credited » renvoyé par le serveur.
+  const xbetCredited=incoming==='credited';
   // Le crédit 1XBET reste traité côté serveur par le webhook / verify, sans dépendre du popup.
   modal.dataset.paymentVerifiedReference=reference;
   if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
   if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
   delete modal.dataset.paymentTimedOut;
-  modal.classList.remove('is-pending','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
-  modal.classList.add('is-approved');
+  modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+  modal.classList.add(xbetCredited?'is-credited':'is-approved');
   const title=modal.querySelector('[data-payment-title]');
   const intro=modal.querySelector('[data-payment-intro]');
   const detail=modal.querySelector('[data-payment-detail]');
   if(title)title.textContent='PAIEMENT CONFIRMÉ';
-  if(intro)intro.textContent='Votre paiement Mobile Money a bien été confirmé.';
-  if(detail)detail.textContent='Votre demande de dépôt a bien été reçue.';
+  if(intro)intro.textContent=xbetCredited?'Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.':'Votre paiement Mobile Money a bien été confirmé.';
+  if(detail)detail.textContent=xbetCredited?'':'Votre demande de dépôt a bien été reçue.';
   const dismiss=modal.querySelector('.payment-modal-dismiss');
   if(dismiss)dismiss.textContent='FERMER';
   box.replaceChildren();
@@ -6835,7 +6836,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   const pendingDetail=modal.querySelector('[data-payment-detail]');
   const pendingButton=modal.querySelector('.payment-modal-dismiss');
   if(pendingTitle)pendingTitle.textContent='PAIEMENT EN COURS';
-  if(pendingIntro)pendingIntro.textContent='Votre demande de paiement Mobile Money a été transmise.';
+  if(pendingIntro)pendingIntro.textContent='Valider votre demande de Paiement Mobile sur votre téléphone';
   if(pendingDetail)pendingDetail.textContent='Consultez votre téléphone pour autoriser le paiement.';
   if(pendingButton)pendingButton.textContent='SUIVI';
  }
@@ -6964,7 +6965,7 @@ async function submitTx(e,type){
    const paymentDetail=paymentModal.querySelector('[data-payment-detail]');
    const paymentButton=paymentModal.querySelector('.payment-modal-dismiss');
    if(paymentTitle)paymentTitle.textContent='PAIEMENT EN COURS';
-   if(paymentIntro)paymentIntro.textContent='Préparation de votre demande de paiement Mobile Money.';
+   if(paymentIntro)paymentIntro.textContent='Valider votre demande de Paiement Mobile sur votre téléphone';
    if(paymentDetail)paymentDetail.textContent='Patientez et gardez votre téléphone à proximité.';
    if(paymentButton)paymentButton.textContent='SUIVI';
   }
@@ -9247,6 +9248,15 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
 })();
 </script>
 
+
+
+<style id="dulon-payment-credited-green-layout">
+#dulon-payment-tracking-modal.is-credited .payment-modal-card{border:1px solid #86efac;box-shadow:0 24px 80px rgba(22,163,74,.16)}
+#dulon-payment-tracking-modal.is-credited [data-payment-title]{color:#15803d;margin-bottom:22px}
+#dulon-payment-tracking-modal.is-credited [data-payment-intro]{color:#166534}
+#dulon-payment-tracking-modal.is-credited .payment-spinner{margin:8px auto 22px}
+#dulon-payment-tracking-modal.is-credited .payment-modal-dismiss{background:#15803d;color:#fff}
+</style>
 
 <div id="dulon-payment-tracking-modal" role="dialog" aria-modal="true" aria-labelledby="dulon-payment-modal-title">
  <div class="payment-modal-card">

@@ -6821,55 +6821,25 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    const note=document.createElement('p');
    note.textContent=xbetCredited?'Paiement confirmé et compte 1XBET crédité.':'Paiement confirmé, crédit 1XBET à vérifier.';
    box.appendChild(note);
-   if(attempt===0)modal.classList.add('is-open');
+   modal.classList.add('is-open');
    return;
   }
-  // FeexPay est confirmé, mais le crédit 1XBET est encore en traitement.
-  // Garder la fenêtre ouverte et continuer les vérifications jusqu'au statut crédité ou à un échec explicite.
-  modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
-  modal.classList.add('is-pending','is-open');
-  if(title)title.textContent='PAIEMENT EN COURS';
-  if(intro)intro.textContent='Votre demande de paiement a bien été reçue.';
-  if(detail)detail.textContent='';
-  if(dismiss)dismiss.textContent='SUIVI';
+  // La confirmation FeexPay et le crédit 1XBET restent suivis en interne.
+  // Aucun popup intermédiaire n'est montré au client.
+  modal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
   originalShowDepositVerification(box,reference,token,'payment_confirmed_credit_pending',message,attempt);
-  if(attempt===0)modal.classList.add('is-open');
+  return;
  }
+ // Tant que le statut final n'est pas connu, garder le suivi entièrement interne.
+ modal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
  originalShowDepositVerification(box,reference,token,status,message,attempt);
- if(attempt===0){
-  modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
-  modal.classList.add('is-pending','is-open');
-  const pendingTitle=modal.querySelector('[data-payment-title]');
-  const pendingIntro=modal.querySelector('[data-payment-intro]');
-  const pendingDetail=modal.querySelector('[data-payment-detail]');
-  const pendingButton=modal.querySelector('.payment-modal-dismiss');
-  if(pendingTitle)pendingTitle.textContent='PAIEMENT EN COURS';
-  if(pendingIntro)pendingIntro.textContent='Valider votre demande de Paiement Mobile sur votre téléphone';
-  if(pendingDetail)pendingDetail.textContent='Consultez votre téléphone pour autoriser le paiement.';
-  if(pendingButton)pendingButton.textContent='SUIVI';
- }
- const title=modal.querySelector('[data-payment-title]');
- const intro=modal.querySelector('[data-payment-intro]');
- const detail=modal.querySelector('[data-payment-detail]');
- const normalized=incoming;
- const failed=['rejected','failed','failure','cancelled','canceled','expired','declined','refused','unsuccessful','not_paid','payment_failed'].includes(normalized);
  if(attempt===0){
   delete modal.dataset.paymentTimedOut;
   if(modal.dataset.paymentTimeout)window.clearTimeout(Number(modal.dataset.paymentTimeout));
   modal.dataset.paymentTimeout=String(window.setTimeout(function(){
-   if(!modal.classList.contains('is-open')||modal.classList.contains('is-approved')||modal.classList.contains('is-failed'))return;
+   // Le délai de suivi ne doit pas afficher un message intermédiaire au client.
    modal.dataset.paymentTimedOut='1';
    if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
-   modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending');
-   modal.classList.add('is-timeout');
-   title.textContent='VÉRIFICATION EN COURS';
-   intro.textContent='Le délai maximal de vérification de 30 secondes est atteint. Le statut peut encore être actualisé dans votre historique.';
-   detail.textContent='Ne recommencez pas le dépôt si votre compte Mobile Money a été débité. Consultez votre historique ou contactez le support DulonBet.';
-   modal.querySelector('.payment-modal-dismiss').textContent='FERMER';
-   box.replaceChildren();
-   const note=document.createElement('p');
-   note.textContent='Vérification en cours côté serveur. Ne relancez pas le paiement.';
-   box.appendChild(note);
   },30000));
  }
 }

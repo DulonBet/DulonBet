@@ -6817,6 +6817,19 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.dataset.paymentTimeout=String(window.setTimeout(function(){
    modal.dataset.paymentTimedOut='1';
    if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
+   // Après 40 secondes, FeexPay est confirmé mais aucun crédit 1XBET n'a été confirmé.
+   const title=modal.querySelector('[data-payment-title]');
+   const intro=modal.querySelector('[data-payment-intro]');
+   const detail=modal.querySelector('[data-payment-detail]');
+   const dismiss=modal.querySelector('.payment-modal-dismiss');
+   modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-payment-confirmed-credit-pending','is-timeout');
+   modal.classList.add('is-credit-failed','is-open');
+   if(title)title.textContent='PAIEMENT CONFIRMÉ';
+   if(intro)intro.textContent="Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n'a pas été crédité. Contactez le support DulonBet.";
+   if(detail)detail.textContent='';
+   if(dismiss)dismiss.textContent='FERMER';
+   box.replaceChildren();
+   box.style.display='none';
   },40000));
  }
 }

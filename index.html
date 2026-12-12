@@ -6795,11 +6795,30 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  const modal=document.getElementById('dulon-payment-tracking-modal');
  if(!modal)return;
  if(modal.dataset.paymentTimedOut==='1'&&attempt>0)return;
- originalShowDepositVerification(box,reference,token,status,message,attempt);
+ let effectiveStatus=status;
+ const incoming=String(status||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
+ const incomingCredited=incoming==='credited';
+ const incomingConfirmed=['approved','successful','success','paid','completed'].includes(incoming);
+ const incomingCreditFailed=['xbet_credit_failed','credit_failed','not_credited'].includes(incoming);
+ if(attempt===0&&modal.dataset.paymentStateReference!==reference){
+  delete modal.dataset.paymentVerifiedReference;
+  delete modal.dataset.paymentCreditedReference;
+  modal.dataset.paymentStateReference=reference;
+ }
+ if(modal.dataset.paymentCreditedReference===reference){
+  effectiveStatus='credited';
+ }else if(modal.dataset.paymentVerifiedReference===reference&&!incomingCreditFailed){
+  effectiveStatus='payment_confirmed_credit_pending';
+ }
+ if(incomingCredited||incomingConfirmed||incoming==='payment_confirmed_credit_pending'){
+  modal.dataset.paymentVerifiedReference=reference;
+ }
+ if(incomingCredited)modal.dataset.paymentCreditedReference=reference;
+ originalShowDepositVerification(box,reference,token,effectiveStatus,message,attempt);
  const title=modal.querySelector('[data-payment-title]');
  const intro=modal.querySelector('[data-payment-intro]');
  const detail=modal.querySelector('[data-payment-detail]');
- const normalized=String(status||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
+ const normalized=String(effectiveStatus||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
  const credited=normalized==='credited';
  const confirmed=['approved','successful','success','paid','completed'].includes(normalized);
  const failed=['rejected','failed','failure','cancelled','canceled','expired','declined','refused','unsuccessful','not_paid','payment_failed'].includes(normalized);

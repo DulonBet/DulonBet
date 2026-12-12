@@ -6756,7 +6756,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
    }catch(err){
     showDepositVerification(box,reference,token,'processing','',attempt+1);
    }
-  },3000);
+  },normalized==='payment_confirmed_credit_pending'?1000:3000);
   box.dataset.pollTimer=String(timer);
  }
 }

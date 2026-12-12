@@ -6790,10 +6790,9 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    if(intro)intro.textContent=xbetCredited?'Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.':'Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n’a pas été crédité. Contactez le support DulonBet.';
    if(detail)detail.textContent='';
    if(dismiss)dismiss.textContent='FERMER';
+   // Aucun second tableau ni message de suivi sous le formulaire.
    box.replaceChildren();
-   const note=document.createElement('p');
-   note.textContent=xbetCredited?'Paiement confirmé et compte 1XBET crédité.':'Paiement confirmé, crédit 1XBET à vérifier.';
-   box.appendChild(note);
+   box.style.display='none';
    modal.classList.add('is-open');
    return;
   }
@@ -6921,8 +6920,8 @@ async function submitTx(e,type){
    const paymentDetail=paymentModal.querySelector('[data-payment-detail]');
    const paymentButton=paymentModal.querySelector('.payment-modal-dismiss');
    if(paymentTitle)paymentTitle.textContent='PAIEMENT EN COURS';
-   if(paymentIntro)paymentIntro.textContent='Valider votre demande de Paiement Mobile sur votre téléphone';
-   if(paymentDetail)paymentDetail.textContent='Patientez et gardez votre téléphone à proximité.';
+   if(paymentIntro)paymentIntro.textContent='Valider votre paiement mobile sur votre téléphone';
+   if(paymentDetail)paymentDetail.textContent='';
    if(paymentButton)paymentButton.textContent='SUIVI';
   }
   try{

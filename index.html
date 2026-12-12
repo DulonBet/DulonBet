@@ -6747,9 +6747,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
   return;
  }
  if(normalized==='payment_confirmed_credit_pending'){
-  const pending=document.createElement('p');
-  pending.textContent='Paiement Mobile Money confirmé. Le crédit 1XBET est encore en cours de vérification. Ne relancez pas le dépôt.';
-  box.appendChild(pending);
+  // Aucun message intermédiaire de vérification : on conserve la fenêtre en attente jusqu'au résultat final.
  }
  if(normalized==='approved'){
   const done=document.createElement('p');
@@ -6830,9 +6828,9 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   // Garder la fenêtre ouverte et continuer les vérifications jusqu'au statut crédité ou à un échec explicite.
   modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
   modal.classList.add('is-pending','is-open');
-  if(title)title.textContent='PAIEMENT CONFIRMÉ';
-  if(intro)intro.textContent='Votre paiement Mobile Money a été confirmé. Confirmation du crédit 1XBET en cours…';
-  if(detail)detail.textContent='Ne relancez pas le dépôt. La confirmation de votre compte 1XBET est en cours.';
+  if(title)title.textContent='PAIEMENT EN COURS';
+  if(intro)intro.textContent='Votre demande de paiement a bien été reçue.';
+  if(detail)detail.textContent='';
   if(dismiss)dismiss.textContent='SUIVI';
   originalShowDepositVerification(box,reference,token,'payment_confirmed_credit_pending',message,attempt);
   if(attempt===0)modal.classList.add('is-open');

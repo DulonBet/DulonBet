@@ -6935,8 +6935,8 @@ async function submitTx(e,type){
   box.style.display='none';box.dataset.paymentReference='initiating-'+newDulonBetKey();box.textContent='';
   const paymentModal=document.getElementById('dulon-payment-tracking-modal');
   if(paymentModal){
-   paymentModal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
-   paymentModal.classList.add('is-pending','is-open');
+   paymentModal.classList.remove('is-open','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+   paymentModal.classList.add('is-pending');
    paymentModal.dataset.paymentTimedOut='0';
    const paymentTitle=paymentModal.querySelector('[data-payment-title]');
    const paymentIntro=paymentModal.querySelector('[data-payment-intro]');

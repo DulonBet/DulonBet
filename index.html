@@ -6732,40 +6732,19 @@ async function callFeexPay(action,payload){
 function originalShowDepositVerification(box,reference,token,status,message,attempt=0){
  if(attempt===0)box.dataset.paymentReference=reference;
  else if(box.dataset.paymentReference!==reference)return;
+ // Le suivi secondaire sous le formulaire ne doit jamais s'afficher :
+ // le seul tableau visible est le modal PAIEMENT EN COURS / PAIEMENT CONFIRMÉ.
  box.replaceChildren();
+ box.style.display='none';
  const normalized=String(status||'processing').toLowerCase();
- if(['xbet_credit_failed','credit_failed','not_credited'].includes(normalized)){
-  const failed=document.createElement('p');
-  failed.textContent='Paiement Mobile Money confirmé, mais le compte 1XBET n’a pas été crédité.';
-  box.appendChild(failed);
-  return;
- }
- if(normalized==='credited'){
-  const done=document.createElement('p');
-  done.textContent='Paiement confirmé et compte 1XBET rechargé avec succès.';
-  box.appendChild(done);
-  return;
- }
- if(normalized==='payment_confirmed_credit_pending'){
-  // Aucun message intermédiaire de vérification : on conserve la fenêtre en attente jusqu'au résultat final.
- }
- if(normalized==='approved'){
-  const done=document.createElement('p');
-  done.textContent='Paiement confirmé. Votre dépôt est en cours de prise en compte.';
-  box.appendChild(done);
-  return;
- }
  if(normalized==='rejected'||normalized==='failed'){
+  box.style.display='block';
   const failed=document.createElement('p');
   failed.textContent='Le paiement n’a pas été confirmé. Aucun dépôt n’a été crédité. Vous pouvez effectuer une nouvelle demande.';
   box.appendChild(failed);
   return;
  }
- if(attempt===0){
-  const note=document.createElement('p');
-  note.textContent='Consultez votre téléphone pour autoriser le paiement Mobile Money.';
-  box.appendChild(note);
- }
+ // Toutes les vérifications FeexPay et du crédit 1XBET continuent en arrière-plan.
  if(attempt<10){
   const timer=window.setTimeout(async()=>{
    try{
@@ -6775,18 +6754,12 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
     const displayStatus=creditStatus==='credited'?'credited':(['failed','error','rejected','not_credited','failed_to_credit'].includes(creditStatus)?'xbet_credit_failed':(paymentConfirmed?'payment_confirmed_credit_pending':(creditStatus==='unknown'?'xbet_credit_unknown':(result.status||'processing'))));
     showDepositVerification(box,reference,token,displayStatus,result.message||'',attempt+1);
    }catch(err){
-    // Continue les vérifications automatiques même si un contrôle ponctuel échoue.
     showDepositVerification(box,reference,token,'processing','',attempt+1);
    }
   },3000);
   box.dataset.pollTimer=String(timer);
-  return;
  }
- const pending=document.createElement('p');
- pending.textContent='Le statut du paiement n’est pas encore disponible. Si aucune demande Mobile Money n’est apparue sur votre téléphone, vous pouvez effectuer une nouvelle demande. Si votre compte a été débité, contactez le support avant de payer à nouveau.';
- box.appendChild(pending);
 }
-
 
 function showDepositVerification(box,reference,token,status,message,attempt=0){
  const modal=document.getElementById('dulon-payment-tracking-modal');

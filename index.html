@@ -6795,7 +6795,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  const modal=document.getElementById('dulon-payment-tracking-modal');
  if(!modal)return;
  if(modal.dataset.paymentTimedOut==='1'&&attempt>0)return;
- const incoming=String(status||'processing').trim().toLowerCase().replace(/[\\s-]+/g,'_');
+ const incoming=String(status||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
  const paymentConfirmed=['approved','successful','success','paid','completed','credited','payment_confirmed_credit_pending','xbet_credit_failed','credit_failed','not_credited'].includes(incoming);
  if(attempt===0&&modal.dataset.paymentStateReference!==reference){
   delete modal.dataset.paymentVerifiedReference;

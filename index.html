@@ -6805,7 +6805,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   delete modal.dataset.paymentCreditedReference;
   modal.dataset.paymentStateReference=reference;
  }
- if(modal.dataset.paymentCreditedReference===reference){
+ if(incomingCredited||modal.dataset.paymentCreditedReference===reference){
   effectiveStatus='credited';
  }else if(modal.dataset.paymentVerifiedReference===reference&&!incomingCreditFailed){
   effectiveStatus='payment_confirmed_credit_pending';

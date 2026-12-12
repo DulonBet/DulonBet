@@ -6827,6 +6827,18 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   return;
  }
  originalShowDepositVerification(box,reference,token,status,message,attempt);
+ if(attempt===0){
+  modal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+  modal.classList.add('is-pending','is-open');
+  const pendingTitle=modal.querySelector('[data-payment-title]');
+  const pendingIntro=modal.querySelector('[data-payment-intro]');
+  const pendingDetail=modal.querySelector('[data-payment-detail]');
+  const pendingButton=modal.querySelector('.payment-modal-dismiss');
+  if(pendingTitle)pendingTitle.textContent='PAIEMENT EN COURS';
+  if(pendingIntro)pendingIntro.textContent='Votre demande de paiement Mobile Money a été transmise.';
+  if(pendingDetail)pendingDetail.textContent='Consultez votre téléphone pour autoriser le paiement.';
+  if(pendingButton)pendingButton.textContent='SUIVI';
+ }
  const title=modal.querySelector('[data-payment-title]');
  const intro=modal.querySelector('[data-payment-intro]');
  const detail=modal.querySelector('[data-payment-detail]');
@@ -6942,6 +6954,20 @@ async function submitTx(e,type){
   // Un seul tableau de suivi est affiché : celui des statuts du dépôt.
   // Aucun tableau provisoire en minuscules ni délai artificiel de 2 secondes.
   box.style.display='none';box.dataset.paymentReference='initiating-'+newDulonBetKey();box.textContent='';
+  const paymentModal=document.getElementById('dulon-payment-tracking-modal');
+  if(paymentModal){
+   paymentModal.classList.remove('is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+   paymentModal.classList.add('is-pending','is-open');
+   paymentModal.dataset.paymentTimedOut='0';
+   const paymentTitle=paymentModal.querySelector('[data-payment-title]');
+   const paymentIntro=paymentModal.querySelector('[data-payment-intro]');
+   const paymentDetail=paymentModal.querySelector('[data-payment-detail]');
+   const paymentButton=paymentModal.querySelector('.payment-modal-dismiss');
+   if(paymentTitle)paymentTitle.textContent='PAIEMENT EN COURS';
+   if(paymentIntro)paymentIntro.textContent='Préparation de votre demande de paiement Mobile Money.';
+   if(paymentDetail)paymentDetail.textContent='Patientez et gardez votre téléphone à proximité.';
+   if(paymentButton)paymentButton.textContent='SUIVI';
+  }
   try{
    const result=await callFeexPay('initiate',{
     amount_fcfa:amount,xbet_id:xbetId,phone,network:chosen,country,
@@ -6958,6 +6984,7 @@ async function submitTx(e,type){
    f.reset();
   }catch(err){
    console.error('FeexPay initiate:',err);
+   if(paymentModal)paymentModal.classList.remove('is-open','is-pending');
    box.style.display='block';
    box.textContent='La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.';
   }finally{

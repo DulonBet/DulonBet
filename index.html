@@ -6745,7 +6745,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
   return;
  }
  // Toutes les vérifications FeexPay et du crédit 1XBET continuent en arrière-plan.
- if(attempt<10){
+ if(attempt<13){
   const timer=window.setTimeout(async()=>{
    try{
     const result=await callFeexPay('verify',{reference,token});
@@ -6817,7 +6817,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
   modal.dataset.paymentTimeout=String(window.setTimeout(function(){
    modal.dataset.paymentTimedOut='1';
    if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
-  },30000));
+  },40000));
  }
 }
 function showWithdrawalStatus(state, reference='', amount=0, message=''){

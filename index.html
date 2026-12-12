@@ -9251,11 +9251,20 @@ html[data-theme="dark"] #adminStatusModal tr:hover td{
 
 
 <style id="dulon-payment-credited-green-layout">
-#dulon-payment-tracking-modal.is-credited .payment-modal-card{border:1px solid #86efac;box-shadow:0 24px 80px rgba(22,163,74,.16)}
-#dulon-payment-tracking-modal.is-credited [data-payment-title]{color:#15803d;margin-bottom:22px}
-#dulon-payment-tracking-modal.is-credited [data-payment-intro]{color:#166534}
-#dulon-payment-tracking-modal.is-credited .payment-spinner{margin:8px auto 22px}
-#dulon-payment-tracking-modal.is-credited .payment-modal-dismiss{background:#15803d;color:#fff}
+/* Même présentation verte pour paiement Mobile Money confirmé, quel que soit l'opérateur.
+   Le texte distingue toujours paiement confirmé et crédit 1XBET effectivement confirmé. */
+#dulon-payment-tracking-modal.is-credited .payment-modal-card,
+#dulon-payment-tracking-modal.is-approved .payment-modal-card{border:1px solid #86efac;box-shadow:0 24px 80px rgba(22,163,74,.16)}
+#dulon-payment-tracking-modal.is-credited [data-payment-title],
+#dulon-payment-tracking-modal.is-approved [data-payment-title]{color:#15803d;margin-bottom:22px}
+#dulon-payment-tracking-modal.is-credited [data-payment-intro],
+#dulon-payment-tracking-modal.is-approved [data-payment-intro]{color:#166534}
+#dulon-payment-tracking-modal.is-credited .payment-spinner,
+#dulon-payment-tracking-modal.is-approved .payment-spinner{display:grid!important;margin:8px auto 22px;background:#e8f8ef}
+#dulon-payment-tracking-modal.is-credited .payment-spinner:before,
+#dulon-payment-tracking-modal.is-approved .payment-spinner:before{content:"✓";width:42px;height:42px;border:0;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;animation:none}
+#dulon-payment-tracking-modal.is-credited .payment-modal-dismiss,
+#dulon-payment-tracking-modal.is-approved .payment-modal-dismiss{background:#15803d;color:#fff}
 </style>
 
 <div id="dulon-payment-tracking-modal" role="dialog" aria-modal="true" aria-labelledby="dulon-payment-modal-title">

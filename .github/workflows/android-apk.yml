@@ -6,6 +6,7 @@ on:
     paths:
       - "android-app/**"
       - ".github/workflows/android-apk.yml"
+      - "icons/dulonbet-app.svg"
   workflow_dispatch:
 
 permissions:
@@ -24,32 +25,58 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Validate and restore Android signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android-app/dulonbet-release.jks
+          test -s android-app/dulonbet-release.jks
+          keytool -list -keystore android-app/dulonbet-release.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "ANDROID_KEYSTORE_PATH=$GITHUB_WORKSPACE/android-app/dulonbet-release.jks" >> "$GITHUB_ENV"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Build installable debug APK
+      - name: Build signed release APK
         working-directory: android-app
-        run: gradle --no-daemon assembleDebug
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
 
       - name: Rename APK
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk DulonBet-Android.apk
+        run: cp android-app/app/build/outputs/apk/release/app-release.apk DulonBet-Android.apk
+
+      - name: Verify APK signature
+        run: |
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose --print-certs DulonBet-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DulonBet-Android-APK
+          name: DulonBet-Android-Release-APK
           path: DulonBet-Android.apk
           retention-days: 30
 
-      - name: Publish APK to cloud release
+      - name: Publish signed APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v1.0.${{ github.run_number }}
-          name: DulonBet Android v1.0.${{ github.run_number }}
+          tag_name: android-v2.0.${{ github.run_number }}
+          name: DulonBet Android v2.0.${{ github.run_number }}
           body: |
-            Première version Android de DulonBet.
-            APK de test installable, connecté au site officiel https://dulonbet.com.
+            Version Android signée de DulonBet.
+            Connectée au site officiel https://dulonbet.com.
+            Les mises à jour de cette version doivent conserver la même clé de signature.
           files: DulonBet-Android.apk
           make_latest: true

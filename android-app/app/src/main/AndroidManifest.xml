@@ -8,8 +8,8 @@
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
         android:label="DulonBet"
-        android:icon="@drawable/ic_launcher"
-        android:roundIcon="@drawable/ic_launcher"
+        android:icon="@drawable/ic_launcher_google"
+        android:roundIcon="@drawable/ic_launcher_google"
         android:theme="@style/AppTheme"
         android:supportsRtl="true">
         <activity

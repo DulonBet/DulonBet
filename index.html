@@ -5,15 +5,16 @@
 <meta charset="utf-8"/>
 <script id="dulonbet-panel-route-early">
 (function(){
-  // Au démarrage de l'application, toute rubrique client doit repartir de l'accueil.
-  // On efface donc tout hash de navigation, quel que soit le panneau précédemment ouvert.
-  // L'exception #admin est conservée pour les liens d'accès admin et notifications.
-  const initialPanel = window.location.hash.slice(1).toLowerCase();
-  if (window.location.hash && initialPanel !== 'admin') {
+  // Préserver la rubrique demandée dans l'URL afin qu'un rechargement
+  // restaure la même page au lieu de renvoyer systématiquement à l'accueil.
+  const validPanels = ['deposit','withdraw','login','admin','coupon'];
+  const panel = window.location.hash.slice(1).toLowerCase();
+
+  // Nettoyer uniquement les fragments inconnus, sans toucher aux routes valides.
+  if (window.location.hash && !validPanels.includes(panel)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
-  const panel = window.location.hash.slice(1).toLowerCase();
   if (panel === 'admin') {
     document.documentElement.classList.add('dulon-route-pending');
   }

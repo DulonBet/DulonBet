@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <script id="dulonbet-history-loader-early">
 (function(){
-  document.documentElement.classList.add('dulon-route-pending');
+  const root=document.documentElement;
+  root.classList.add('dulon-route-pending');
+  const style=document.createElement('style');
+  style.id='dulonbet-history-first-paint-guard';
+  style.textContent='html.dulon-route-pending body > :not(#dulon-route-loader){display:none!important;visibility:hidden!important} html.dulon-route-pending #dulon-route-loader{display:flex!important;visibility:visible!important}';
+  (document.head||root).appendChild(style);
   window.addEventListener('load',function(){
-    document.documentElement.classList.remove('dulon-route-pending');
+    root.classList.remove('dulon-route-pending');
   },{once:true});
 })();
 </script>

@@ -4206,6 +4206,10 @@ body.operation-view #withdraw .operations-promo strong{
 #dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{color:#111827;text-align:center;white-space:pre-line}
 #dulon-payment-tracking-modal.is-credit-failed [data-payment-detail]{display:block}
 #dulon-payment-tracking-modal.is-credit-failed .payment-modal-dismiss{background:#dc2626;color:#fff}
+#dulon-payment-tracking-modal.is-invalid-id [data-payment-title]{color:#dc2626!important;font-size:clamp(19px,4.5vw,29px);line-height:1.3;text-align:center}
+#dulon-payment-tracking-modal.is-invalid-id .payment-modal-card::before{width:52px;height:52px;font-size:40px;border-width:3px;margin-bottom:22px}
+#dulon-payment-tracking-modal.is-invalid-id [data-payment-intro]{color:#111827;text-align:center;white-space:pre-line;line-height:1.65}
+#dulon-payment-tracking-modal.is-invalid-id .payment-modal-dismiss{background:#dc2626;color:#fff;font-weight:800}
 </style>
 
 <style id="dulon-mobile-drawer-style">
@@ -6746,7 +6750,7 @@ function originalShowDepositVerification(box,reference,token,status,message,atte
     const result=await callFeexPay('verify',{reference,token});
     const creditStatus=String(result.xbet_credit_status||'').trim().toLowerCase();
     const paymentConfirmed=['approved','successful','success','paid','completed'].includes(String(result.status||'').trim().toLowerCase());
-    const displayStatus=creditStatus==='credited'?'credited':(['failed','error','rejected','not_credited','failed_to_credit'].includes(creditStatus)?'xbet_credit_failed':(paymentConfirmed?'payment_confirmed_credit_pending':(creditStatus==='unknown'?'xbet_credit_unknown':(result.status||'processing'))));
+    const displayStatus=creditStatus==='credited'?'credited':(result.xbet_credit_reason==='invalid_id'?'invalid_id':(['failed','error','rejected','not_credited','failed_to_credit'].includes(creditStatus)?'xbet_credit_failed':(paymentConfirmed?'payment_confirmed_credit_pending':(creditStatus==='unknown'?'xbet_credit_unknown':(result.status||'processing')))));
     showDepositVerification(box,reference,token,displayStatus,result.message||'',attempt+1);
    }catch(err){
     showDepositVerification(box,reference,token,'processing','',attempt+1);
@@ -6761,7 +6765,7 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  if(!modal)return;
  if(modal.dataset.paymentTimedOut==='1'&&attempt>0)return;
  const incoming=String(status||'processing').trim().toLowerCase().replace(/[\s-]+/g,'_');
- const paymentConfirmed=['approved','successful','success','paid','completed','credited','payment_confirmed_credit_pending','xbet_credit_failed','credit_failed','not_credited'].includes(incoming);
+ const paymentConfirmed=['approved','successful','success','paid','completed','credited','payment_confirmed_credit_pending','xbet_credit_failed','credit_failed','not_credited','invalid_id'].includes(incoming);
  if(attempt===0&&modal.dataset.paymentStateReference!==reference){
   delete modal.dataset.paymentVerifiedReference;
   delete modal.dataset.paymentCreditedReference;
@@ -6769,7 +6773,8 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
  }
  if(paymentConfirmed){
   const xbetCredited=incoming==='credited';
-  const creditFailed=['xbet_credit_failed','credit_failed','not_credited'].includes(incoming);
+  const invalidId=incoming==='invalid_id';
+  const creditFailed=['xbet_credit_failed','credit_failed','not_credited','invalid_id'].includes(incoming);
   modal.dataset.paymentVerifiedReference=reference;
   const title=modal.querySelector('[data-payment-title]');
   const intro=modal.querySelector('[data-payment-intro]');
@@ -6779,10 +6784,11 @@ function showDepositVerification(box,reference,token,status,message,attempt=0){
    if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}
    if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
    delete modal.dataset.paymentTimedOut;
-   modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-payment-confirmed-credit-pending','is-timeout');
+   modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-invalid-id','is-payment-confirmed-credit-pending','is-timeout');
    modal.classList.add(xbetCredited?'is-credited':'is-credit-failed');
-   if(title)title.textContent='PAIEMENT CONFIRMÉ';
-   if(intro)intro.textContent=xbetCredited?'Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.':'Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n’a pas été crédité. Contactez le support DulonBet.';
+   if(invalidId)modal.classList.add('is-invalid-id');
+   if(title)title.textContent=invalidId?'ID-1XBET NON CRÉDITÉ — ID ERRONÉ':'PAIEMENT CONFIRMÉ';
+   if(intro)intro.textContent=xbetCredited?'Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.':(invalidId?'Votre paiement a été reçu, mais le crédit de votre compte 1XBET a échoué.\n\nMotif : ID-1XBET invalide.\n\nVeuillez contacter le support pour régulariser votre dépôt.':'Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n’a pas été crédité. Contactez le support DulonBet.');
    if(detail)detail.textContent='';
    if(dismiss)dismiss.textContent='FERMER';
    // Aucun second tableau ni message de suivi sous le formulaire.

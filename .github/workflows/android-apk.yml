@@ -8,7 +8,6 @@ on:
       - "android-app/**"
       - ".github/workflows/android-apk.yml"
       - "icons/dulonbet-app.svg"
-      - "icons/dulonbet-google.svg"
   workflow_dispatch:
 
 permissions:
@@ -26,8 +25,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
           mkdir -p android-app/app/src/main/res/drawable-nodpi
-          rsvg-convert -w 512 -h 512 icons/dulonbet-google.svg -o android-app/app/src/main/res/drawable-nodpi/ic_launcher_google.png
-          test -s android-app/app/src/main/res/drawable-nodpi/ic_launcher_google.png
+          rsvg-convert -w 512 -h 512 icons/dulonbet-app.svg -o android-app/app/src/main/res/drawable-nodpi/ic_launcher_dulonbet.png
+          test -s android-app/app/src/main/res/drawable-nodpi/ic_launcher_dulonbet.png
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4

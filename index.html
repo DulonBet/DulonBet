@@ -18,7 +18,7 @@
     // afficher le HTML initial (qui correspond à l'accueil).
     const style = document.createElement('style');
     style.id = 'dulonbet-route-first-paint-guard';
-    style.textContent = 'html[data-dulon-initial-panel] body #home-view{display:none!important} html[data-dulon-initial-panel="deposit"] body #deposit,html[data-dulon-initial-panel="withdraw"] body #withdraw,html[data-dulon-initial-panel="coupon"] body #coupon,html[data-dulon-initial-panel="login"] body #login,html[data-dulon-initial-panel="admin"] body #admin{display:block!important}';
+    style.textContent = 'html[data-dulon-initial-panel] body > header.dulon-header-hd,html[data-dulon-initial-panel] body > #dulon-install-banner,html[data-dulon-initial-panel] body main > .operations-brand,html[data-dulon-initial-panel] body #home-view{display:none!important;visibility:hidden!important} html[data-dulon-initial-panel="deposit"] body #deposit,html[data-dulon-initial-panel="withdraw"] body #withdraw,html[data-dulon-initial-panel="coupon"] body #coupon,html[data-dulon-initial-panel="login"] body #login,html[data-dulon-initial-panel="admin"] body #admin{display:block!important;visibility:visible!important}';
     (document.head || root).appendChild(style);
   }
 })();

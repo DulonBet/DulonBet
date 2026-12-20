@@ -8,7 +8,7 @@
   root.classList.add('dulon-route-pending');
   const style=document.createElement('style');
   style.id='dulonbet-history-first-paint-guard';
-  style.textContent='html.dulon-route-pending body > :not(#dulon-route-loader){display:none!important;visibility:hidden!important} html.dulon-route-pending #dulon-route-loader{display:flex!important;visibility:visible!important}';
+  style.textContent='html.dulon-route-pending body,html.dulon-route-pending body *{animation:none!important;transition:none!important;scroll-behavior:auto!important} html.dulon-route-pending #dulon-route-loader{display:flex!important;visibility:visible!important;position:fixed!important;top:8px!important;left:50%!important;transform:translateX(-50%)!important;z-index:2147483000!important;width:26px!important;height:26px!important;align-items:center!important;justify-content:center!important;background:transparent!important;pointer-events:none!important} html.dulon-route-pending #dulon-route-loader .dulon-loader-spinner{animation:dulonRouteSpin .8s linear infinite!important}';
   (document.head||root).appendChild(style);
   window.addEventListener('load',function(){
     root.classList.remove('dulon-route-pending');

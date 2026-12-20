@@ -228,44 +228,25 @@ body.home-view>footer.home-footer{flex:0 0 auto!important;display:block!importan
 @media(max-width:560px){.history-content-panel{padding-bottom:8px!important}}
 /* Maintenir le pied de page en bas sans étirer le panneau de contenu */
 body.home-view>footer.home-footer{margin-top:auto!important}
-/* Écran de chargement identique à celui de l'accueil DulonBet */
-html.dulon-route-pending body{display:block!important;background:#0c2857!important}
-html.dulon-route-pending body > :not(#dulon-route-loader){visibility:hidden!important}
-html.dulon-route-pending #dulon-route-loader{
-  position:fixed!important;inset:0!important;z-index:2147483000!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:18px!important;padding:24px!important;
-  background:linear-gradient(145deg,#071b3d 0%,#0c2857 58%,#173f78 100%)!important;
-  color:#fff!important;text-align:center!important;visibility:visible!important;
-}
+/* Petit indicateur en haut : l'historique reste visible pendant son chargement */
 #dulon-route-loader{display:none}
-#dulon-route-loader .dulon-loader-logo{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:relative!important;z-index:1!important;flex:0 0 82px!important;
-  width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;
-  object-fit:contain!important;border-radius:20px;
-  filter:drop-shadow(0 8px 20px rgba(0,0,0,.22))!important;
-}
-#dulon-route-loader .dulon-loader-title{
-  margin:0;color:#fff;font-size:23px;line-height:1.2;font-weight:900;letter-spacing:.2px
-}
-#dulon-route-loader .dulon-loader-copy{
-  margin:0;color:#d7e6ff;font-size:14px;font-weight:600
+html.dulon-route-pending #dulon-route-loader{
+  display:flex!important;position:fixed!important;top:8px!important;left:50%!important;
+  transform:translateX(-50%)!important;z-index:2147483000!important;
+  width:26px!important;height:26px!important;align-items:center!important;
+  justify-content:center!important;background:transparent!important;pointer-events:none!important;
 }
 #dulon-route-loader .dulon-loader-spinner{
-  width:34px;height:34px;border:3px solid rgba(255,255,255,.25);
-  border-top-color:#fff;border-radius:50%;animation:dulonRouteSpin .8s linear infinite
+  display:block;width:22px;height:22px;border:3px solid rgba(142,218,255,.25);
+  border-top-color:#8edaff;border-radius:50%;animation:dulonRouteSpin .8s linear infinite
 }
 @keyframes dulonRouteSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#dulon-route-loader .dulon-loader-spinner{animation:none}}
 </style>
 </head>
 <body class="home-view">
-<div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement de l’historique ID-1XBET DulonBet">
-  <img class="dulon-loader-logo" src="/icons/dulonbet-app.svg" alt="Logo DulonBet" width="82" height="82" loading="eager" decoding="sync" fetchpriority="high">
-  <p class="dulon-loader-title">DulonBet</p>
+<div id="dulon-route-loader" role="status" aria-live="polite" aria-label="Chargement de l’historique">
   <span class="dulon-loader-spinner" aria-hidden="true"></span>
-  <p class="dulon-loader-copy">Chargement de votre page…</p>
 </div>
 
 <div aria-label="DulonBet" class="operations-brand">

@@ -15,7 +15,9 @@
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
-  if (panel === 'admin') {
+  // Bloquer le premier affichage intermédiaire pour toutes les pages internes.
+  // Le panneau demandé sera révélé une fois le DOM prêt et la route restaurée.
+  if (validPanels.includes(panel)) {
     document.documentElement.classList.add('dulon-route-pending');
   }
 })();

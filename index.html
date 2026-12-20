@@ -5,20 +5,21 @@
 <meta charset="utf-8"/>
 <script id="dulonbet-panel-route-early">
 (function(){
-  // Préserver la rubrique demandée dans l'URL afin qu'un rechargement
-  // restaure la même page au lieu de renvoyer systématiquement à l'accueil.
   const validPanels = ['deposit','withdraw','login','admin','coupon'];
   const panel = window.location.hash.slice(1).toLowerCase();
-
-  // Nettoyer uniquement les fragments inconnus, sans toucher aux routes valides.
   if (window.location.hash && !validPanels.includes(panel)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
-
-  // Bloquer le premier affichage intermédiaire pour toutes les pages internes.
-  // Le panneau demandé sera révélé une fois le DOM prêt et la route restaurée.
   if (validPanels.includes(panel)) {
-    document.documentElement.classList.add('dulon-route-pending');
+    const root = document.documentElement;
+    root.classList.add('dulon-route-pending');
+    root.setAttribute('data-dulon-initial-panel', panel);
+    // Appliquer le masquage immédiatement, avant que le navigateur puisse
+    // afficher le HTML initial (qui correspond à l'accueil).
+    const style = document.createElement('style');
+    style.id = 'dulonbet-route-first-paint-guard';
+    style.textContent = 'html.dulon-route-pending body > :not(#dulon-route-loader){display:none!important;visibility:hidden!important} html.dulon-route-pending #dulon-route-loader{display:flex!important;visibility:visible!important} html[data-dulon-initial-panel] #home-view{display:none!important}';
+    (document.head || root).appendChild(style);
   }
 })();
 </script>
@@ -11449,6 +11450,7 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
       writePanelUrl(getActivePanel(), true);
     } finally {
       restoringFromHistory = false;
+      document.documentElement.removeAttribute('data-dulon-initial-panel');
       document.documentElement.classList.remove('dulon-route-pending');
     }
   }

@@ -5,6 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#0c2857" name="theme-color"/>
+<script id="dulonbet-route-boot">
+(function(){
+  // Masquer l'accueil dès le début du chargement si une page interne est demandée.
+  // La route exacte sera restaurée par le script de navigation en fin de document.
+  var panel=String(window.location.hash||'').slice(1).toLowerCase();
+  if(['deposit','withdraw','login','admin','coupon'].indexOf(panel)!==-1){
+    document.documentElement.classList.add('dulon-route-boot');
+  }
+})();
+</script>
+<style id="dulonbet-route-boot-style">
+html.dulon-route-boot #home-view{display:none!important}
+</style>
 <title>DulonBet | Dépôt et Retrait 1xBet via Mobile Money</title>
 <meta name="application-name" content="DulonBet">
 <meta name="description" content="DulonBet : une plateforme automatisée pour effectuer vos dépôts et retraits 1xBet via Mobile Money, simplement et rapidement.">

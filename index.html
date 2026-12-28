@@ -7,16 +7,30 @@
 <meta content="#0c2857" name="theme-color"/>
 <script id="dulonbet-route-boot">
 (function(){
-  // Masquer l'accueil dès le début du chargement si une page interne est demandée.
-  // La route exacte sera restaurée par le script de navigation en fin de document.
+  // Résout la route avant le premier affichage du body pour éviter le flash de l'accueil.
   var panel=String(window.location.hash||'').slice(1).toLowerCase();
-  if(['deposit','withdraw','login','admin','coupon'].indexOf(panel)!==-1){
+  var path=String(window.location.pathname||'/').toLowerCase().replace(/\\/+$/,'')||'/';
+  var aliases={'/depot':'deposit','/deposit':'deposit','/retrait':'withdraw','/withdraw':'withdraw','/connexion':'login','/login':'login','/coupon':'coupon','/admin':'login'};
+  if(!panel&&aliases[path])panel=aliases[path];
+  if(['deposit','withdraw','login','coupon'].indexOf(panel)!==-1){
     document.documentElement.classList.add('dulon-route-boot');
+    document.documentElement.setAttribute('data-dulon-boot-panel',panel);
+  }else if(panel==='admin'){
+    document.documentElement.classList.add('dulon-route-boot');
+    document.documentElement.setAttribute('data-dulon-boot-panel','login');
   }
 })();
 </script>
 <style id="dulonbet-route-boot-style">
-html.dulon-route-boot #home-view{display:none!important}
+html.dulon-route-boot body.home-view #home-view{display:none!important}
+html.dulon-route-boot body.home-view #deposit.panel,
+html.dulon-route-boot body.home-view #withdraw.panel,
+html.dulon-route-boot body.home-view #login.panel,
+html.dulon-route-boot body.home-view #coupon.panel{display:none!important}
+html.dulon-route-boot[data-dulon-boot-panel="deposit"] body.home-view #deposit.panel,
+html.dulon-route-boot[data-dulon-boot-panel="withdraw"] body.home-view #withdraw.panel,
+html.dulon-route-boot[data-dulon-boot-panel="login"] body.home-view #login.panel,
+html.dulon-route-boot[data-dulon-boot-panel="coupon"] body.home-view #coupon.panel{display:block!important}
 </style>
 <style id="dulonbet-stop-page-flicker">
 /* Supprime les clignotements et animations décoratives sur toutes les pages. */
@@ -11567,7 +11581,8 @@ html[data-theme="dark"] body.operation-view #withdraw details.procedure summary{
       writePanelUrl(getActivePanel(), true);
     } finally {
       restoringFromHistory = false;
-      document.documentElement.classList.remove('dulon-route-pending');
+      document.documentElement.classList.remove('dulon-route-pending','dulon-route-boot');
+      document.documentElement.removeAttribute('data-dulon-boot-panel');
     }
   }
 

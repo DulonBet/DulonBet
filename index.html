@@ -6789,7 +6789,27 @@ function showDepositVerification(box,reference,token,status,message,attempt=0,xb
    if(invalidId)modal.classList.add('is-invalid-id');
    if(reviewRequired)modal.classList.add('is-review-required');
    if(title)title.textContent=invalidId?'ID-1XBET NON CRÉDITÉ — ID ERRONÉ':(reviewRequired?'DÉPÔT NON CRÉDITÉ':'PAIEMENT CONFIRMÉ');
-   if(intro){if(xbetCredited)intro.textContent='Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.';else if(invalidId){const safeId=String(xbetId||'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));intro.innerHTML='<span class="invalid-id-copy">Le Mobcash a rejeté l’ID :</span><strong class="invalid-id-value">'+(safeId||'ID indisponible')+'</strong><span class="invalid-id-copy">Veuillez changer votre ID-1XBET pour effectuer vos opérations sur la plateforme DulonBet.</span>';}else if(reviewRequired)intro.innerHTML='<span class="review-required-copy">Votre paiement a été reçu, mais votre ID-1XBET n\'a pas été crédité.</span><span class="review-required-reason">Motif : Demander une vérification</span><span class="review-required-copy">Veuillez contacter le support pour régulariser votre dépôt.</span>';else intro.textContent='Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n’a pas été crédité. Contactez le support DulonBet.';}
+   if(intro){
+    if(xbetCredited){
+     intro.textContent='Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.';
+    }else if(invalidId){
+     intro.replaceChildren();
+     const rejectedLabel=document.createElement('span');
+     rejectedLabel.className='invalid-id-copy';
+     rejectedLabel.textContent='Le Mobcash a rejeté l’ID :';
+     const rejectedValue=document.createElement('strong');
+     rejectedValue.className='invalid-id-value';
+     rejectedValue.textContent=String(xbetId||'ID indisponible');
+     const rejectedHelp=document.createElement('span');
+     rejectedHelp.className='invalid-id-copy';
+     rejectedHelp.textContent='Veuillez changer votre ID-1XBET pour effectuer vos opérations sur la plateforme DulonBet.';
+     intro.append(rejectedLabel,rejectedValue,rejectedHelp);
+    }else if(reviewRequired){
+     intro.innerHTML='<span class="review-required-copy">Votre paiement a été reçu, mais votre ID-1XBET n\'a pas été crédité.</span><span class="review-required-reason">Motif : Demander une vérification</span><span class="review-required-copy">Veuillez contacter le support pour régulariser votre dépôt.</span>';
+    }else{
+     intro.textContent='Votre paiement Mobile Money a été confirmé, mais votre ID-1XBET n’a pas été crédité. Contactez le support DulonBet.';
+    }
+   }
    if(detail)detail.textContent='';
    if(dismiss)dismiss.textContent='FERMER';
    // Aucun second tableau ni message de suivi sous le formulaire.

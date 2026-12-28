@@ -6765,6 +6765,7 @@ async function callFeexPay(action,payload){
  if(!response.ok && response.status!==202){
   const error=new Error(data.error||'Le service de paiement a refusé la demande.');
   error.code=String(data.code||'');
+  error.status=response.status;
   error.xbetId=String(payload?.xbet_id||'');
   throw error;
  }
@@ -7025,7 +7026,7 @@ async function submitTx(e,type){
    f.reset();
   }catch(err){
    console.error('FeexPay initiate:',err);
-   if(err&&err.code==='XBET_ID_BLOCKED'){
+   if(err&&(err.code==='XBET_ID_BLOCKED'||err.status===403)){
     showBlockedXbetMessage(err.xbetId||xbetId);
    }else{
     if(paymentModal)paymentModal.classList.remove('is-open','is-pending');
@@ -7106,7 +7107,7 @@ async function submitTx(e,type){
    }
   }else{
    const responseMessage=String(result.message||result.error||result.reason||result.code||'');
-   const blocked=result.code==='XBET_ID_BLOCKED'||/blocked|bloqu[ée]|id[_ -]?1xbet[_ -]?(blocked|bloqu[ée])|xbet[_ -]?id[_ -]?blocked/i.test(responseMessage);
+   const blocked=result.code==='XBET_ID_BLOCKED'||response.status===403||/blocked|bloqu[ée]|id[_ -]?1xbet[_ -]?(blocked|bloqu[ée])|xbet[_ -]?id[_ -]?blocked/i.test(responseMessage);
    if(type==='Retrait'){
     if(blocked){
      showBlockedXbetMessage(xbetId);

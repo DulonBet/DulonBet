@@ -18,6 +18,23 @@
 <style id="dulonbet-route-boot-style">
 html.dulon-route-boot #home-view{display:none!important}
 </style>
+<style id="dulonbet-stop-page-flicker">
+/* Supprime les clignotements et animations décoratives sur toutes les pages. */
+html,html * ,html *::before,html *::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+/* Conserve uniquement les indicateurs qui signalent réellement une opération en cours. */
+#dulon-payment-tracking-modal:not(.is-credited):not(.is-invalid-id) .payment-spinner:before{
+ animation:dulonPaymentSpin .9s linear infinite!important;
+}
+.withdrawal-status-modal:not(.is-approved):not(.is-failed):not(.is-blocked) .withdrawal-status-symbol span{
+ animation:withdrawalStatusSpin .8s linear infinite!important;
+}
+/* Supprime la barre animée de rechargement, source de clignotement en haut de page. */
+html.dulon-home-loading body::before{display:none!important;content:none!important}
+</style>
 <title>DulonBet | Dépôt et Retrait 1xBet via Mobile Money</title>
 <meta name="application-name" content="DulonBet">
 <meta name="description" content="DulonBet : une plateforme automatisée pour effectuer vos dépôts et retraits 1xBet via Mobile Money, simplement et rapidement.">

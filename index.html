@@ -9,7 +9,7 @@
 (function(){
   // Résout la route avant le premier affichage du body pour éviter le flash de l'accueil.
   var panel=String(window.location.hash||'').slice(1).toLowerCase();
-  var path=String(window.location.pathname||'/').toLowerCase().replace(/\\/+$/,'')||'/';
+  var path=String(window.location.pathname||'/').toLowerCase().replace(/\/+$/,'')||'/';
   var aliases={'/depot':'deposit','/deposit':'deposit','/retrait':'withdraw','/withdraw':'withdraw','/connexion':'login','/login':'login','/coupon':'coupon','/admin':'login'};
   if(!panel&&aliases[path])panel=aliases[path];
   if(['deposit','withdraw','login','coupon'].indexOf(panel)!==-1){

@@ -6902,7 +6902,14 @@ function showWithdrawalStatus(state, reference='', amount=0, message=''){
   title.textContent='PAIEMENT NON CONFIRMÉ';
   intro.textContent='Le résultat de la validation 1XBET est incertain.';
   detail.textContent=message||'Ne recommence pas le retrait. Contacte l’administrateur en donnant cette référence.';
-  button.textContent='COMPRIS';
+  button.textContent='FERMER';
+  button.disabled=false;
+ }else if(state==='blocked'){
+  modal.classList.add('is-failed','is-rejected');
+  title.textContent='ID-1XBET BLOQUÉ';
+  intro.textContent='Retrait impossible : cet ID-1XBET est bloqué.';
+  detail.textContent=message||'Contacte le support DulonBet pour plus d’informations.';
+  button.textContent='FERMER';
   button.disabled=false;
  }else{
   modal.classList.add('is-pending');
@@ -7062,8 +7069,15 @@ async function submitTx(e,type){
     f.reset();
    }
   }else{
-   if(type==='Retrait')showWithdrawalStatus('warning','',amount,'La réponse du service ne contient pas de référence. Ne relance pas la demande; contacte l’administrateur.');
-   else box.textContent='Demande non confirmée. Réessaie plus tard.';
+   const responseMessage=String(result.message||result.error||result.reason||result.code||'');
+   const blocked=/blocked|bloqu[ée]|id[_ -]?1xbet[_ -]?(blocked|bloqu[ée])|xbet[_ -]?id[_ -]?blocked/i.test(responseMessage)||response.status===403;
+   if(type==='Retrait'){
+    if(blocked){
+     showWithdrawalStatus('blocked','',amount,'Cet ID-1XBET est bloqué sur DulonBet. Tu ne peux pas effectuer de retrait avec cet identifiant. Contacte le support si tu penses qu’il s’agit d’une erreur.');
+    }else{
+     showWithdrawalStatus('warning','',amount,'La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.');
+    }
+   }else box.textContent='Demande non confirmée. Réessaie plus tard.';
   }
   if(!response.ok && !result.reference){
    console.error('onexbet-payout HTTP status',response.status);
@@ -10907,6 +10921,7 @@ html:not([data-theme="dark"]) body.home-view .home-help-cta{
 </style>
 <div id="dulon-withdrawal-status" class="withdrawal-status-modal" role="dialog" aria-modal="true" aria-labelledby="dulon-withdrawal-status-title" aria-hidden="true" hidden>
  <div class="withdrawal-status-card">
+  <button type="button" class="withdrawal-status-x" aria-label="Fermer la fenêtre" onclick="closeWithdrawalStatus()">×</button>
   <div class="withdrawal-status-symbol" aria-hidden="true"><span></span></div>
   <h2 id="dulon-withdrawal-status-title" data-withdrawal-title>Retrait en cours</h2>
   <p class="withdrawal-status-intro" data-withdrawal-intro>Ta demande est transmise.</p>
@@ -10920,6 +10935,10 @@ html:not([data-theme="dark"]) body.home-view .home-help-cta{
 .withdrawal-status-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,18,43,.72);backdrop-filter:blur(5px)}
 .withdrawal-status-modal[hidden]{display:none!important}
 .withdrawal-status-card{width:min(100%,430px);padding:30px 22px 24px;border-radius:24px;background:#fff;color:#14284b;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.28);animation:withdrawalStatusIn .22s ease-out}
+.withdrawal-status-card{position:relative}
+.withdrawal-status-x{position:absolute;right:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:#edf3fc;color:#17345f;font-size:29px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.withdrawal-status-x:focus-visible{outline:3px solid #20b9f4;outline-offset:2px}
+.withdrawal-status-card h2{padding:0 24px}
 @keyframes withdrawalStatusIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .withdrawal-status-symbol{width:68px;height:68px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;background:#e8f0ff}
 .withdrawal-status-symbol span{width:27px;height:27px;border:3px solid #2459b7;border-right-color:transparent;border-radius:50%;animation:withdrawalStatusSpin .8s linear infinite}

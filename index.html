@@ -6725,6 +6725,31 @@ function newDulonBetKey(){
  if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID();
  return 'db-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
 }
+function showBlockedXbetMessage(xbetId){
+ const modal=document.getElementById('dulon-payment-tracking-modal');
+ if(!modal)return;
+ const box=document.getElementById('deposit-success');
+ if(box){if(box.dataset.pollTimer){window.clearTimeout(Number(box.dataset.pollTimer));delete box.dataset.pollTimer;}box.replaceChildren();box.style.display='none';}
+ if(modal.dataset.paymentTimeout){window.clearTimeout(Number(modal.dataset.paymentTimeout));delete modal.dataset.paymentTimeout;}
+ delete modal.dataset.paymentTimedOut;
+ modal.classList.remove('is-pending','is-approved','is-credited','is-failed','is-not-confirmed','is-credit-failed','is-review-required','is-payment-confirmed-credit-pending','is-timeout');
+ modal.classList.add('is-credit-failed','is-invalid-id','is-open');
+ const title=modal.querySelector('[data-payment-title]');
+ const intro=modal.querySelector('[data-payment-intro]');
+ const detail=modal.querySelector('[data-payment-detail]');
+ const dismiss=modal.querySelector('.payment-modal-dismiss');
+ if(title)title.textContent='ID-1XBET NON VALIDE';
+ if(intro){
+  intro.replaceChildren();
+  const label=document.createElement('span');label.className='invalid-id-copy';label.textContent='Le Mobcash a rejeté l’ID :';
+  const value=document.createElement('strong');value.className='invalid-id-value';value.textContent=String(xbetId||'ID indisponible');
+  const help=document.createElement('span');help.className='invalid-id-copy';help.textContent='Veuillez changer votre ID-1XBET pour effectuer vos opérations sur la plateforme DulonBet.';
+  intro.append(label,value,help);
+ }
+ if(detail)detail.textContent='';
+ if(dismiss)dismiss.textContent='FERMER';
+ modal.dataset.paymentVerifiedReference='blocked-'+String(xbetId||'unknown');
+}
 async function callFeexPay(action,payload){
  const client=window.dulonSupabaseClient;
  if(!client)throw new Error('Le service de paiement est indisponible. Recharge la page.');
@@ -6737,7 +6762,12 @@ async function callFeexPay(action,payload){
  });
  let data={};
  try{data=await response.json()}catch(_){}
- if(!response.ok && response.status!==202)throw new Error(data.error||'Le service de paiement a refusé la demande.');
+ if(!response.ok && response.status!==202){
+  const error=new Error(data.error||'Le service de paiement a refusé la demande.');
+  error.code=String(data.code||'');
+  error.xbetId=String(payload?.xbet_id||'');
+  throw error;
+ }
  return data;
 }
 function originalShowDepositVerification(box,reference,token,status,message,attempt=0){
@@ -6995,9 +7025,13 @@ async function submitTx(e,type){
    f.reset();
   }catch(err){
    console.error('FeexPay initiate:',err);
-   if(paymentModal)paymentModal.classList.remove('is-open','is-pending');
-   box.style.display='block';
-   box.textContent='La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.';
+   if(err&&err.code==='XBET_ID_BLOCKED'){
+    showBlockedXbetMessage(err.xbetId||xbetId);
+   }else{
+    if(paymentModal)paymentModal.classList.remove('is-open','is-pending');
+    box.style.display='block';
+    box.textContent='La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.';
+   }
   }finally{
    if(submit){submit.disabled=false;submit.textContent='Payer et recharger';}
   }
@@ -7072,10 +7106,10 @@ async function submitTx(e,type){
    }
   }else{
    const responseMessage=String(result.message||result.error||result.reason||result.code||'');
-   const blocked=/blocked|bloqu[ée]|id[_ -]?1xbet[_ -]?(blocked|bloqu[ée])|xbet[_ -]?id[_ -]?blocked/i.test(responseMessage)||response.status===403;
+   const blocked=result.code==='XBET_ID_BLOCKED'||/blocked|bloqu[ée]|id[_ -]?1xbet[_ -]?(blocked|bloqu[ée])|xbet[_ -]?id[_ -]?blocked/i.test(responseMessage);
    if(type==='Retrait'){
     if(blocked){
-     showWithdrawalStatus('blocked','',amount,'Cet ID-1XBET est bloqué sur DulonBet. Tu ne peux pas effectuer de retrait avec cet identifiant. Contacte le support si tu penses qu’il s’agit d’une erreur.');
+     showBlockedXbetMessage(xbetId);
     }else{
      showWithdrawalStatus('warning','',amount,'La réponse du service de paiement n’est pas disponible pour le moment. Le paiement n’est pas confirmé dans DulonBet. Si ton compte Mobile Money a été débité, contacte le support avant toute nouvelle tentative.');
     }

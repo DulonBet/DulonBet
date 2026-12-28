@@ -22,24 +22,15 @@
 })();
 </script>
 <style id="dulonbet-route-boot-style">
-/* Dès le premier affichage, masque l'accueil et garde le panneau demandé visible. */
-html.dulon-route-boot body #home-view{display:none!important}
-html.dulon-route-boot body #deposit.panel,
-html.dulon-route-boot body #withdraw.panel,
-html.dulon-route-boot body #login.panel,
-html.dulon-route-boot body #coupon.panel{display:none!important}
-html.dulon-route-boot[data-dulon-boot-panel="deposit"] body #deposit.panel,
-html.dulon-route-boot[data-dulon-boot-panel="withdraw"] body #withdraw.panel,
-html.dulon-route-boot[data-dulon-boot-panel="login"] body #login.panel,
-html.dulon-route-boot[data-dulon-boot-panel="coupon"] body #coupon.panel{display:block!important}
-/* Petit indicateur circulaire pendant la restauration de la page demandée. */
-html.dulon-route-boot::after{
-  content:"";position:fixed;top:14px;right:14px;width:17px;height:17px;
-  border:3px solid #c8dcf5;border-top-color:#1769d2;border-radius:50%;
-  z-index:2147483647;pointer-events:none;
-  animation:dulonRouteBootSpin .75s linear infinite!important;
-}
-@keyframes dulonRouteBootSpin{to{transform:rotate(360deg)}}
+html.dulon-route-boot body.home-view #home-view{display:none!important}
+html.dulon-route-boot body.home-view #deposit.panel,
+html.dulon-route-boot body.home-view #withdraw.panel,
+html.dulon-route-boot body.home-view #login.panel,
+html.dulon-route-boot body.home-view #coupon.panel{display:none!important}
+html.dulon-route-boot[data-dulon-boot-panel="deposit"] body.home-view #deposit.panel,
+html.dulon-route-boot[data-dulon-boot-panel="withdraw"] body.home-view #withdraw.panel,
+html.dulon-route-boot[data-dulon-boot-panel="login"] body.home-view #login.panel,
+html.dulon-route-boot[data-dulon-boot-panel="coupon"] body.home-view #coupon.panel{display:block!important}
 </style>
 <style id="dulonbet-stop-page-flicker">
 /* Supprime les clignotements et animations décoratives sur toutes les pages. */

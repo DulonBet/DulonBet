@@ -320,13 +320,26 @@ Deno.serve(async (req) => {
     if ((await sha256(token)) !== attempt.token_hash) return json({ error: "Accès refusé." }, 403);
 
     const { data: tx, error: txError } = await supabase.from("dulonbet_transactions")
-      .select("reference,operation_type,amount_fcfa,phone,status,provider_reference,provider_status")
+      .select("reference,operation_type,amount_fcfa,phone,status,provider_reference,provider_status,xbet_credit_status")
       .eq("reference", reference).maybeSingle();
     if (txError || !tx) return json({ error: "Transaction introuvable." }, 404);
     if (tx.operation_type !== "Dépôt") return json({ error: "Cette vérification ne concerne pas un dépôt." }, 400);
     if (tx.status === "approved") {
-      await triggerXbetCredit(reference);
-      return json({ reference, status: "approved", message: "Paiement déjà confirmé. Crédit 1XBET en cours de traitement." });
+      if (!tx.xbet_credit_status || tx.xbet_credit_status === "not_started") {
+        await triggerXbetCredit(reference);
+      }
+      const { data: refreshed } = await supabase.from("dulonbet_transactions")
+        .select("xbet_credit_status")
+        .eq("reference", reference).maybeSingle();
+      const creditStatus = norm(refreshed?.xbet_credit_status || tx.xbet_credit_status || "not_started").toLowerCase();
+      return json({
+        reference,
+        status: creditStatus === "credited" ? "credited" : "approved",
+        xbet_credit_status: creditStatus,
+        message: creditStatus === "credited"
+          ? "Crédit 1XBET confirmé."
+          : "Paiement déjà confirmé. Crédit 1XBET en cours de traitement.",
+      });
     }
     if (["rejected", "failed"].includes(String(tx.status).toLowerCase())) {
       return json({ reference, status: tx.status, message: "Cette demande est déjà clôturée." });
@@ -416,7 +429,18 @@ Deno.serve(async (req) => {
       }
       await recordEvent(reference, updated ? "PAYMENT_CONFIRMED" : "PAYMENT_ALREADY_PROCESSED", status, {});
       await triggerXbetCredit(reference);
-      return json({ reference, status: "approved", message: "FeexPay confirme le paiement reçu. Crédit 1XBET en cours de traitement." });
+      const { data: refreshed } = await supabase.from("dulonbet_transactions")
+        .select("xbet_credit_status")
+        .eq("reference", reference).maybeSingle();
+      const creditStatus = norm(refreshed?.xbet_credit_status || "not_started").toLowerCase();
+      return json({
+        reference,
+        status: creditStatus === "credited" ? "credited" : "approved",
+        xbet_credit_status: creditStatus,
+        message: creditStatus === "credited"
+          ? "Crédit 1XBET confirmé."
+          : "FeexPay confirme le paiement reçu. Crédit 1XBET en cours de traitement.",
+      });
     }
 
     if (status === "FAILED") {

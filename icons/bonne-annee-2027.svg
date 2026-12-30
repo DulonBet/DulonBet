@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="250" viewBox="0 0 320 250">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#8eeaff"/><stop offset="1" stop-color="#0876ed"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2a6"/><stop offset=".5" stop-color="#ffc52d"/><stop offset="1" stop-color="#b66b00"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke-linecap="round">
+ <g stroke="#18bfff" stroke-width="3"><path d="M45 58l-8-18m8 18l-18-4m18 4l-8 18m8-18l17-10m-17 10l17 11"/><path d="M267 42l-7-17m7 17l-17-4m17 4l17-12m-17 12l10 16m-10-16l-2 20"/></g>
+ <g stroke="#ffc52d" stroke-width="3"><path d="M91 25l-5-13m5 13l-14-3m14 3l10-12m-10 12l8 13"/><path d="M235 83l-5-13m5 13l-14-3m14 3l10-12m-10 12l8 13"/></g>
+</g>
+<g fill="#ffc52d"><circle cx="30" cy="98" r="3"/><circle cx="292" cy="112" r="3"/><path d="M65 111l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 10-1z"/><path d="M258 119l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/></g>
+<g filter="url(#shadow)" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">
+ <text x="160" y="91" font-size="39" font-style="italic" fill="#fff" stroke="#08275d" stroke-width="7" paint-order="stroke">Bonne</text>
+ <text x="160" y="132" font-size="39" font-style="italic" fill="#37d9ff" stroke="#08275d" stroke-width="7" paint-order="stroke">année</text>
+ <text x="160" y="213" font-size="82" letter-spacing="1" fill="url(#gold)" stroke="#092b67" stroke-width="9" paint-order="stroke">2027</text>
+</g>
+<path d="M45 225 Q155 242 275 221" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+</svg>
